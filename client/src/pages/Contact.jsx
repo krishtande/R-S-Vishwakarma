@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle2, MessageCircle, Building } from 'lucide-react';
+import { CONTACT_CONFIG, getTelHref, getWhatsAppHref } from '../config/contactConfig';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
@@ -31,9 +32,9 @@ const Contact = () => {
   const contactCards = [
     { icon: <Building size={28} />, title: 'Office', desc: 'B11 bhulabhai park 3, Mansarovar road, ioc road, chandkheda, Ahmedabad 382424', link: 'https://www.google.com/maps/search/?api=1&query=B11+bhulabhai+park+3,+Mansarovar+road,+ioc+road,+chandkheda,+Ahmedabad+382424' },
     { icon: <MapPin size={28} />, title: 'Workshop', desc: 'Survey No.311/2, Nr. Madhav Homes & Nr. Small Under Pass, Sardar Patel Ring Rd, Zundal, Gujarat 382424', link: 'https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424' },
-    { icon: <Phone size={28} />, title: 'Call Us', desc: '+91 8808728154\n+91 9925482498', link: 'tel:+918808728154' },
-    { icon: <MessageCircle size={28} />, title: 'WhatsApp', desc: '+91 8808728154\nChat with our team', link: 'https://wa.me/918808728154' },
-    { icon: <Mail size={28} />, title: 'Email Us', desc: 'Rsvishwakarmacompany@gmail.com\nWe reply within 24 hours', link: 'mailto:Rsvishwakarmacompany@gmail.com' }
+    { icon: <Phone size={28} />, title: 'Call Us', desc: `${CONTACT_CONFIG.primaryPhoneDisplay}\n${CONTACT_CONFIG.secondaryPhoneDisplay}`, link: getTelHref() },
+    { icon: <MessageCircle size={28} />, title: 'WhatsApp', desc: `${CONTACT_CONFIG.primaryPhoneDisplay}\nChat with our team`, link: getWhatsAppHref() },
+    { icon: <Mail size={28} />, title: 'Email Us', desc: `${CONTACT_CONFIG.email}\nWe reply within 24 hours`, link: `mailto:${CONTACT_CONFIG.email}` }
   ];
 
   return (

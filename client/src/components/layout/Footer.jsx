@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, MessageCircle, Building } from 'lucide-react';
+import { CONTACT_CONFIG, getTelHref, getWhatsAppHref } from '../../config/contactConfig';
 
 const Footer = () => {
   return (
@@ -12,9 +13,9 @@ const Footer = () => {
             Crafting premium, timeless furniture for modern living spaces. Quality, elegance, and durability in every piece.
           </p>
           <div className="flex gap-4 pt-2">
-            <a href="tel:+918808728154" aria-label="Call R.S. Vishwakarma & Company" title="Call +91 8808728154" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Phone size={18} /></a>
-            <a href="https://wa.me/918808728154" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat" title="WhatsApp Chat" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MessageCircle size={18} /></a>
-            <a href="mailto:Rsvishwakarmacompany@gmail.com" aria-label="Email Us" title="Email Rsvishwakarmacompany@gmail.com" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Mail size={18} /></a>
+            <a href={getTelHref()} aria-label="Call R.S. Vishwakarma & Company" title={`Call ${CONTACT_CONFIG.primaryPhoneDisplay}`} className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Phone size={18} /></a>
+            <a href={getWhatsAppHref()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat" title="WhatsApp Chat" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MessageCircle size={18} /></a>
+            <a href={`mailto:${CONTACT_CONFIG.email}`} aria-label="Email Us" title={`Email ${CONTACT_CONFIG.email}`} className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Mail size={18} /></a>
             <a href="https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424" target="_blank" rel="noopener noreferrer" aria-label="Workshop Directions" title="Workshop Map" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MapPin size={18} /></a>
           </div>
         </div>
@@ -58,15 +59,15 @@ const Footer = () => {
             </li>
             <li className="flex items-center gap-3">
               <Phone className="text-accent flex-shrink-0" size={20} />
-              <span>Call: <a href="tel:+918808728154" className="hover:text-accent transition-colors">+91 8808728154</a>, <a href="tel:+919925482498" className="hover:text-accent transition-colors">9925482498</a></span>
+              <span>Call: <a href={getTelHref(CONTACT_CONFIG.primaryPhone)} className="hover:text-accent transition-colors">{CONTACT_CONFIG.primaryPhoneDisplay}</a>, <a href={getTelHref(CONTACT_CONFIG.secondaryPhone)} className="hover:text-accent transition-colors">{CONTACT_CONFIG.secondaryPhoneShort}</a></span>
             </li>
             <li className="flex items-center gap-3">
               <MessageCircle className="text-accent flex-shrink-0" size={20} />
-              <a href="https://wa.me/918808728154" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">WhatsApp: +91 8808728154</a>
+              <a href={getWhatsAppHref()} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">WhatsApp: {CONTACT_CONFIG.primaryPhoneDisplay}</a>
             </li>
             <li className="flex items-center gap-3">
               <Mail className="text-accent flex-shrink-0" size={20} />
-              <a href="mailto:Rsvishwakarmacompany@gmail.com" className="hover:text-accent transition-colors">Rsvishwakarmacompany@gmail.com</a>
+              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-accent transition-colors">{CONTACT_CONFIG.email}</a>
             </li>
           </ul>
         </div>

@@ -1,10 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, Sofa, FileText } from 'lucide-react';
+import { getTelHref, getWhatsAppHref } from '../../config/contactConfig';
 
 const MobileBottomBar = () => {
   const location = useLocation();
-  const phoneNumber = '+918808728154';
-  const whatsappUrl = `https://wa.me/918808728154?text=${encodeURIComponent('Hello R.S. Vishwakarma & Company! I would like to inquire about your furniture and interior design services.')}`;
+  const whatsappUrl = getWhatsAppHref();
 
   // Hide on admin routes
   if (location.pathname.startsWith('/admin')) {
@@ -18,7 +18,7 @@ const MobileBottomBar = () => {
       <div className="flex items-center justify-around gap-1 max-w-md mx-auto">
         {/* Direct Call Button */}
         <a
-          href={`tel:${phoneNumber}`}
+          href={getTelHref()}
           className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl text-dark hover:bg-gray-50 active:scale-95 transition-all text-center"
         >
           <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-0.5 shadow-sm">

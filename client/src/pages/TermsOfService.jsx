@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { FileCheck2, MapPin } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
+import { CONTACT_CONFIG } from '../config/contactConfig';
 
 const terms = [
   {
@@ -21,7 +22,7 @@ const terms = [
   },
   {
     title: '5. Jurisdiction & Inquiries',
-    body: 'All custom contracts and services are operated from our Ahmedabad office (Chandkheda) and Zundal Workshop, Gujarat, India. For clarifications, contact +91 8808728154 or Rsvishwakarmacompany@gmail.com.',
+    body: `All custom contracts and services are operated from our Ahmedabad office (Chandkheda) and Zundal Workshop, Gujarat, India. For clarifications, contact ${CONTACT_CONFIG.primaryPhoneDisplay} or ${CONTACT_CONFIG.email}.`,
   },
 ];
 

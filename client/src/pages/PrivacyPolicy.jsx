@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ShieldCheck, Mail, Phone } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
+import { CONTACT_CONFIG, getTelHref } from '../config/contactConfig';
 
 const sections = [
   {
@@ -21,7 +22,7 @@ const sections = [
   },
   {
     title: '5. Contact Regarding Your Data',
-    body: 'To request updates or deletion of your inquiry records, please reach out to us at Rsvishwakarmacompany@gmail.com or call +91 8808728154.',
+    body: `To request updates or deletion of your inquiry records, please reach out to us at ${CONTACT_CONFIG.email} or call ${CONTACT_CONFIG.primaryPhoneDisplay}.`,
   },
 ];
 
@@ -55,14 +56,14 @@ const PrivacyPolicy = () => {
           <div className="bg-bg rounded-2xl p-6 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center border border-gray-200/70">
             <div className="flex items-center gap-3 text-sm text-dark font-medium">
               <Mail size={18} className="text-accent" />
-              <a href="mailto:Rsvishwakarmacompany@gmail.com" className="hover:text-primary transition-colors">
-                Rsvishwakarmacompany@gmail.com
+              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-primary transition-colors">
+                {CONTACT_CONFIG.email}
               </a>
             </div>
             <div className="flex items-center gap-3 text-sm text-dark font-medium">
               <Phone size={18} className="text-accent" />
-              <a href="tel:+918808728154" className="hover:text-primary transition-colors">
-                +91 8808728154
+              <a href={getTelHref()} className="hover:text-primary transition-colors">
+                {CONTACT_CONFIG.primaryPhoneDisplay}
               </a>
             </div>
           </div>

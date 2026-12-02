@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import TiltCard from '../components/ui/TiltCard';
+import { getWhatsAppHref } from '../config/contactConfig';
 
 const getRelativeUrl = (url) => {
   if (!url) return '';
@@ -353,7 +354,7 @@ const Projects = () => {
               
               <div className="flex flex-wrap justify-center gap-3">
                 <a
-                  href={`https://wa.me/918808728154?text=${encodeURIComponent(`Hello! I saw your project "${selectedProject.title}" on your website and would like to consult with you for similar interior/furniture work.`)}`}
+                  href={getWhatsAppHref(`Hello! I saw your project "${selectedProject.title}" on your website and would like to consult with you for similar interior/furniture work.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-all"

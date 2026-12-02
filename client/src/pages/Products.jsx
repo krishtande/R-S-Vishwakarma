@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ShoppingBag, Search, Filter, X, Eye, SlidersHorizontal, MessageCircle } from 'lucide-react';
 import TiltCard from '../components/ui/TiltCard';
+import { getWhatsAppHref } from '../config/contactConfig';
 
 const getRelativeUrl = (url) => {
   if (!url) return '';
@@ -400,7 +401,7 @@ const Products = () => {
                         {/* Direct Mobile Action Buttons */}
                         <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-100">
                           <a
-                            href={`https://wa.me/918808728154?text=${encodeURIComponent(`Hello! I want to inquire about "${product.name}" (₹${product.price?.toLocaleString() || 0}) from R.S. Vishwakarma & Co.`)}`}
+                            href={getWhatsAppHref(`Hello! I want to inquire about "${product.name}" (₹${product.price?.toLocaleString() || 0}) from R.S. Vishwakarma & Co.`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-1.5 bg-green-50 hover:bg-green-100 text-[#1da851] py-2 px-2 rounded-xl text-xs font-bold transition-colors"
@@ -524,7 +525,7 @@ const Products = () => {
                   
                   <div className="mt-auto pt-4 flex flex-col sm:flex-row gap-3">
                     <a
-                      href={`https://wa.me/918808728154?text=${encodeURIComponent(`Hello! I want to inquire about "${quickViewProduct.name}" (₹${quickViewProduct.price?.toLocaleString() || 0}) from R.S. Vishwakarma & Co.`)}`}
+                      href={getWhatsAppHref(`Hello! I want to inquire about "${quickViewProduct.name}" (₹${quickViewProduct.price?.toLocaleString() || 0}) from R.S. Vishwakarma & Co.`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 bg-[#25D366] hover:bg-[#20ba59] text-white text-center py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 transition-all"

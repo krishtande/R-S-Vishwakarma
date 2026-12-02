@@ -40,7 +40,7 @@ const ManageBlogs = lazy(() => import('./pages/admin/ManageBlogs'));
 import ScrollProgress from './components/ui/ScrollProgress';
 import BackgroundGlow from './components/ui/BackgroundGlow';
 import PageTransition from './components/ui/PageTransition';
-import WhatsAppFloatingButton from './components/ui/WhatsAppFloatingButton';
+import FloatingContactButtons from './components/ui/FloatingContactButtons';
 import MobileBottomBar from './components/ui/MobileBottomBar';
 
 const PageLoader = () => (
@@ -124,7 +124,7 @@ function AppContent() {
         </Suspense>
       </main>
       {!isAdminRoute && <Footer />}
-      {!isAdminRoute && <WhatsAppFloatingButton />}
+      {!isAdminRoute && <FloatingContactButtons />}
       {!isAdminRoute && <MobileBottomBar />}
     </div>
   );

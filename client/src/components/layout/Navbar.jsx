@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Search, MapPin, Phone, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import MagneticButton from '../ui/MagneticButton';
+import { CONTACT_CONFIG, getTelHref, getWhatsAppHref } from '../../config/contactConfig';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -182,13 +183,13 @@ const Navbar = () => {
                       <div className="flex items-center gap-3">
                         <Phone size={16} className="text-accent flex-shrink-0" />
                         <div className="flex flex-col gap-1">
-                          <a href="tel:+918808728154" className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">+91 8808728154</a>
-                          <a href="tel:+919925482498" className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">+91 9925482498</a>
+                          <a href={getTelHref(CONTACT_CONFIG.primaryPhone)} className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">{CONTACT_CONFIG.primaryPhoneDisplay}</a>
+                          <a href={getTelHref(CONTACT_CONFIG.secondaryPhone)} className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">{CONTACT_CONFIG.secondaryPhoneDisplay}</a>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
                         <Mail size={16} className="text-accent flex-shrink-0" />
-                        <a href="mailto:Rsvishwakarmacompany@gmail.com" className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">Rsvishwakarmacompany@gmail.com</a>
+                        <a href={`mailto:${CONTACT_CONFIG.email}`} className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">{CONTACT_CONFIG.email}</a>
                       </div>
                     </div>
                   </div>
@@ -282,13 +283,13 @@ const Navbar = () => {
               <div className="border-t border-gray-100 pt-3 space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                   <a
-                    href="tel:+918808728154"
+                    href={getTelHref()}
                     className="flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-700 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"
                   >
                     <Phone size={14} /> Call Now
                   </a>
                   <a
-                    href={`https://wa.me/918808728154?text=${encodeURIComponent('Hello R.S. Vishwakarma & Company! I want to discuss a project.')}`}
+                    href={getWhatsAppHref('Hello R.S. Vishwakarma & Company! I want to discuss a project.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 bg-green-50 hover:bg-green-100 text-[#1da851] py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"

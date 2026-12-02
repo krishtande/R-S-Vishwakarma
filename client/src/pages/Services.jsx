@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
 import { companyServices } from '../data/servicesData';
+import { CONTACT_CONFIG, getTelHref } from '../config/contactConfig';
 
 const iconMap = {
   Sofa, PenTool, Building2, Zap, Palette, Paintbrush,
@@ -72,10 +73,10 @@ const Services = () => {
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href="tel:+918808728154"
+              href={getTelHref()}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white hover:text-dark font-semibold text-sm transition-colors"
             >
-              <Phone size={16} /> +91 8808728154
+              <Phone size={16} /> {CONTACT_CONFIG.primaryPhoneDisplay}
             </a>
             <Link
               to="/quote"
