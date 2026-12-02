@@ -187,7 +187,7 @@ This project is configured for single-service deployment on **Render** using `re
 2. **Render Environment Variables:**
    - `NODE_ENV` is set to `production` in `render.yaml`
    - `JWT_SECRET` uses `generateValue: true` so Render auto-generates a secure secret
-   - Add `MONGODB_URI` in Render Dashboard for persistent data storage (otherwise the app falls back to temporary in-memory data that resets when the Render service restarts)
-   - Optionally add `FRONTEND_URL` and Cloudinary variables (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`)
+   - `MONGODB_URI`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` use `sync: false` in `render.yaml` so Render prompts you to enter them privately in the dashboard (never stored in Git)
+   - Optionally add `FRONTEND_URL`, Cloudinary variables (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`), and email variables (`EMAIL_USER`, `EMAIL_PASS`) if needed
 3. **Health Check:**
    - Render / uptime monitors can ping `GET /api/health`, which returns `{ "success": true, "status": "ok", ... }`.
