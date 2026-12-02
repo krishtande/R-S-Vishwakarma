@@ -178,6 +178,57 @@ const Contact = () => {
             </form>
           </div>
         </div>
+
+        {/* Interactive Location Map Section */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <div className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+            <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-accent">Head Office</p>
+                <h4 className="text-lg font-heading font-bold text-dark">Chandkheda, Ahmedabad</h4>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=B11+bhulabhai+park+3,+Mansarovar+road,+ioc+road,+chandkheda,+Ahmedabad+382424"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-primary hover:text-accent uppercase tracking-wider"
+              >
+                Open Map
+              </a>
+            </div>
+            <iframe
+              title="R. S. Vishwakarma Head Office Map"
+              src="https://maps.google.com/maps?q=B11%20Bhulabhai%20Park%203%2C%20Chandkheda%2C%20Ahmedabad%20382424&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              className="w-full h-64 sm:h-72 border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
+          <div className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+            <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-accent">Manufacturing Workshop</p>
+                <h4 className="text-lg font-heading font-bold text-dark">Zundal, Sardar Patel Ring Rd</h4>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-primary hover:text-accent uppercase tracking-wider"
+              >
+                Open Map
+              </a>
+            </div>
+            <iframe
+              title="R. S. Vishwakarma Workshop Map"
+              src="https://maps.google.com/maps?q=Sardar%20Patel%20Ring%20Rd%2C%20Zundal%2C%20Gujarat%20382424&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              className="w-full h-64 sm:h-72 border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

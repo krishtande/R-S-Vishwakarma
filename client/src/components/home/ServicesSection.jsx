@@ -1,63 +1,12 @@
 import { motion } from 'framer-motion';
-import { Sofa, PenTool, Building2, Zap, Palette, Paintbrush, Droplets, Hammer, GlassWater, Blinds, Wind } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Sofa, PenTool, Building2, Zap, Palette, Paintbrush, Droplets, Hammer, GlassWater, Blinds, Wind, ArrowRight } from 'lucide-react';
+import { companyServices } from '../../data/servicesData';
 
-const services = [
-  {
-    icon: <Sofa size={32} />,
-    title: "Furniture Work",
-    items: ["Modular Kitchen", "Wardrobe", "TV Unit", "Office Furniture", "Sofa", "Bed", "Dining Table", "Reception Counter", "CNC Furniture", "Custom Furniture"]
-  },
-  {
-    icon: <PenTool size={32} />,
-    title: "Interior Design",
-    items: ["2D Planning", "3D Design", "Space Planning", "Material Selection", "Custom Interior", "Commercial Interior"]
-  },
-  {
-    icon: <Building2 size={32} />,
-    title: "Construction",
-    items: ["Residential", "Commercial", "Renovation", "Structural Work", "Civil Work", "Waterproofing"]
-  },
-  {
-    icon: <Zap size={32} />,
-    title: "Electrical",
-    items: ["Complete Wiring", "Panel Installation", "Lighting Design", "Smart Home", "CCTV", "Fire Alarm"]
-  },
-  {
-    icon: <Palette size={32} />,
-    title: "POP & Gypsum",
-    items: ["False Ceiling", "Cove Lighting", "Designer Ceiling", "Wall Panel", "Decorative Moulding"]
-  },
-  {
-    icon: <Paintbrush size={32} />,
-    title: "Painting",
-    items: ["Texture Paint", "PU Polish", "Duco Finish", "Wall Paint", "Wood Polish"]
-  },
-  {
-    icon: <Droplets size={32} />,
-    title: "Plumbing",
-    items: ["Bathroom", "Kitchen", "CP Fittings", "Drainage", "Water Line"]
-  },
-  {
-    icon: <Hammer size={32} />,
-    title: "Fabrication",
-    items: ["MS Work", "SS Work", "Railing", "Gate", "Pergola"]
-  },
-  {
-    icon: <GlassWater size={32} />,
-    title: "Glass Work",
-    items: ["Toughened Glass", "Shower Partition", "Glass Door", "Office Partition"]
-  },
-  {
-    icon: <Blinds size={32} />,
-    title: "Curtain",
-    items: ["Curtain Design", "Blind", "Motorized Curtain"]
-  },
-  {
-    icon: <Wind size={32} />,
-    title: "AC Work",
-    items: ["Copper Piping", "Installation", "VRV", "Ducting"]
-  }
-];
+const iconMap = {
+  Sofa, PenTool, Building2, Zap, Palette, Paintbrush,
+  Droplets, Hammer, GlassWater, Blinds, Wind,
+};
 
 const fadeUpVariant = {
   hidden: { opacity: 0, y: 30 },
@@ -79,33 +28,45 @@ const ServicesSection = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              variants={fadeUpVariant}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ delay: (index % 4) * 0.1, duration: 0.6 }}
-              className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 group relative overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="relative z-10">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-50 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-dark group-hover:text-accent transition-colors duration-500 text-dark border border-gray-100">
-                  {service.icon}
+          {companyServices.map((service, index) => {
+            const Icon = iconMap[service.iconName] || Sofa;
+            return (
+              <motion.div
+                key={service.id}
+                variants={fadeUpVariant}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ delay: (index % 4) * 0.1, duration: 0.6 }}
+                className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 group relative overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="relative z-10">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-50 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-dark group-hover:text-accent transition-colors duration-500 text-dark border border-gray-100">
+                    <Icon size={32} />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark mb-3 sm:mb-4">{service.title}</h3>
+                  <div className="flex flex-wrap gap-1.5 sm:block sm:space-y-2">
+                    {service.items.map((item, i) => (
+                      <span key={i} className="text-gray-600 text-xs sm:text-sm sm:flex sm:items-center sm:gap-2 bg-gray-50 sm:bg-transparent px-2.5 py-1 sm:px-0 sm:py-0 rounded-md">
+                        <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></span>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark mb-3 sm:mb-4">{service.title}</h3>
-                <div className="flex flex-wrap gap-1.5 sm:block sm:space-y-2">
-                  {service.items.map((item, i) => (
-                    <span key={i} className="text-gray-600 text-xs sm:text-sm sm:flex sm:items-center sm:gap-2 bg-gray-50 sm:bg-transparent px-2.5 py-1 sm:px-0 sm:py-0 rounded-md">
-                      <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></span>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-2 bg-dark text-white px-8 py-4 rounded-full font-semibold hover:bg-primary transition-colors shadow-lg text-sm"
+          >
+            Explore All Services <ArrowRight size={18} />
+          </Link>
         </div>
       </div>
     </section>

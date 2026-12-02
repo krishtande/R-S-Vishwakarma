@@ -32,6 +32,9 @@ connectDB();
 
 const app = express();
 
+// Trust upstream reverse proxy headers (Cloudflare Tunnel / Render) for rate limiting & IPs
+app.set('trust proxy', 1);
+
 // Serve static uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 

@@ -112,8 +112,9 @@ const ManageMessages = () => {
     if (activeTab === 'Messages' && type !== 'Message') return false;
     
     return (
-      m.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-      m.email.toLowerCase().includes(searchTerm.toLowerCase())
+      (m.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
+      (m.email || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (m.phone || '').toLowerCase().includes(searchTerm.toLowerCase())
     );
   });
 

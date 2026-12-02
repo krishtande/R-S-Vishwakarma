@@ -68,6 +68,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
+    { name: 'Services', path: '/services' },
     { name: 'Products', path: '/products' },
     { name: 'Projects', path: '/projects' },
     { name: 'Gallery', path: '/gallery' },

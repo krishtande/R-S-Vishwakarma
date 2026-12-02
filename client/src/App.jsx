@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
@@ -10,6 +10,7 @@ import Home from './pages/Home';
 
 // Lazy load other user pages for faster initial load & code splitting
 const About = lazy(() => import('./pages/About'));
+const Services = lazy(() => import('./pages/Services'));
 const Products = lazy(() => import('./pages/Products'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Gallery = lazy(() => import('./pages/Gallery'));
@@ -17,6 +18,9 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Quote = lazy(() => import('./pages/Quote'));
 const Blogs = lazy(() => import('./pages/Blogs'));
 const BlogDetails = lazy(() => import('./pages/BlogDetails'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Lazy load admin pages
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
@@ -46,9 +50,37 @@ const PageLoader = () => (
   </div>
 );
 
+const ROUTE_TITLES = {
+  '/': 'R. S. Vishwakarma & Company - Luxury Furniture & Interior Construction',
+  '/about': 'About Us | R. S. Vishwakarma & Company',
+  '/services': 'Turnkey Services | R. S. Vishwakarma & Company',
+  '/products': 'Furniture Collection | R. S. Vishwakarma & Company',
+  '/projects': 'Completed Projects | R. S. Vishwakarma & Company',
+  '/gallery': 'Interior Gallery | R. S. Vishwakarma & Company',
+  '/blogs': 'Design Journal & Blog | R. S. Vishwakarma & Company',
+  '/contact': 'Contact & Showroom | R. S. Vishwakarma & Company',
+  '/quote': 'Request Free Estimate | R. S. Vishwakarma & Company',
+  '/privacy': 'Privacy Policy | R. S. Vishwakarma & Company',
+  '/terms': 'Terms of Service | R. S. Vishwakarma & Company',
+  '/admin': 'Admin Login | R. S. Vishwakarma & Company',
+};
+
 function AppContent() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (ROUTE_TITLES[location.pathname]) {
+      document.title = ROUTE_TITLES[location.pathname];
+    } else if (location.pathname.startsWith('/blogs/')) {
+      document.title = 'Article | R. S. Vishwakarma & Company';
+    } else if (location.pathname.startsWith('/admin')) {
+      document.title = 'Admin Portal | R. S. Vishwakarma & Company';
+    } else {
+      document.title = 'R. S. Vishwakarma & Company';
+    }
+  }, [location.pathname]);
 
   return (
     <div className="flex flex-col min-h-screen relative">
@@ -61,6 +93,7 @@ function AppContent() {
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<PageTransition><Home /></PageTransition>} />
               <Route path="/about" element={<PageTransition><About /></PageTransition>} />
+              <Route path="/services" element={<PageTransition><Services /></PageTransition>} />
               <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
               <Route path="/projects" element={<PageTransition><Projects /></PageTransition>} />
               <Route path="/gallery" element={<PageTransition><Gallery /></PageTransition>} />
@@ -68,6 +101,8 @@ function AppContent() {
               <Route path="/quote" element={<PageTransition><Quote /></PageTransition>} />
               <Route path="/blogs" element={<PageTransition><Blogs /></PageTransition>} />
               <Route path="/blogs/:id" element={<PageTransition><BlogDetails /></PageTransition>} />
+              <Route path="/privacy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
+              <Route path="/terms" element={<PageTransition><TermsOfService /></PageTransition>} />
 
               {/* Admin Routes */}
               <Route path="/admin" element={<PageTransition><AdminLogin /></PageTransition>} />
@@ -83,6 +118,7 @@ function AppContent() {
                 <Route path="employees" element={<ManageEmployees />} />
                 <Route path="blogs" element={<ManageBlogs />} />
               </Route>
+              <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
             </Routes>
           </AnimatePresence>
         </Suspense>

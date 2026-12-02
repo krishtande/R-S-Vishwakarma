@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Globe, Camera, MessageSquare, Mail, Phone, MapPin, MessageCircle, Building } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageCircle, Building } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -12,9 +12,10 @@ const Footer = () => {
             Crafting premium, timeless furniture for modern living spaces. Quality, elegance, and durability in every piece.
           </p>
           <div className="flex gap-4 pt-2">
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Globe size={18} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Camera size={18} /></a>
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MessageSquare size={18} /></a>
+            <a href="tel:+918808728154" aria-label="Call R.S. Vishwakarma & Company" title="Call +91 8808728154" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Phone size={18} /></a>
+            <a href="https://wa.me/918808728154" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat" title="WhatsApp Chat" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MessageCircle size={18} /></a>
+            <a href="mailto:Rsvishwakarmacompany@gmail.com" aria-label="Email Us" title="Email Rsvishwakarmacompany@gmail.com" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Mail size={18} /></a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424" target="_blank" rel="noopener noreferrer" aria-label="Workshop Directions" title="Workshop Map" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MapPin size={18} /></a>
           </div>
         </div>
 
@@ -23,6 +24,7 @@ const Footer = () => {
           <h4 className="text-xl font-heading mb-6">Quick Links</h4>
           <ul className="space-y-3 text-gray-400">
             <li><Link to="/about" className="hover:text-accent transition-colors">About Us</Link></li>
+            <li><Link to="/services" className="hover:text-accent transition-colors">Our Services</Link></li>
             <li><Link to="/projects" className="hover:text-accent transition-colors">Our Projects</Link></li>
             <li><Link to="/products" className="hover:text-accent transition-colors">Furniture Collection</Link></li>
             <li><Link to="/blogs" className="hover:text-accent transition-colors">Blog & News</Link></li>

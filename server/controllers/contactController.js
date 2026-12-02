@@ -1,16 +1,48 @@
 import ContactMessage from '../models/ContactMessage.js';
+import nodemailer from 'nodemailer';
 import { isDbConnected } from '../config/db.js';
 import { mockMessages } from '../utils/mockStore.js';
+
+const notifyLeadByEmail = async ({ name, email, phone, message, type }) => {
+    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+        return;
+    }
+
+    try {
+        const transporter = nodemailer.createTransport({
+            host: process.env.SMTP_HOST,
+            port: Number(process.env.SMTP_PORT || 587),
+            secure: process.env.SMTP_SECURE === 'true',
+            auth: {
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS,
+            },
+        });
+
+        await transporter.sendMail({
+            from: process.env.SMTP_FROM || process.env.SMTP_USER,
+            to: process.env.NOTIFY_EMAIL || 'Rsvishwakarmacompany@gmail.com',
+            subject: `[R.S. Vishwakarma Website] New ${type || 'Message'} from ${name}`,
+            text: `Name: ${name}\nEmail: ${email || 'N/A'}\nPhone: ${phone || 'N/A'}\nType: ${type || 'Message'}\n\nMessage:\n${message}`,
+        });
+    } catch (err) {
+        console.warn('Email notification skipped:', err.message);
+    }
+};
 
 // @desc    Submit a contact message
 // @route   POST /api/messages
 // @access  Public
 export const submitMessage = async (req, res) => {
     try {
-        const { name, email, phone, message, type } = req.body;
+        const name = (req.body.name || '').trim();
+        const email = (req.body.email || '').trim();
+        const phone = (req.body.phone || '').trim();
+        const message = (req.body.message || '').trim();
+        const type = req.body.type === 'Quote' ? 'Quote' : 'Message';
 
-        if (!name || (!email && !phone)) {
-            return res.status(400).json({ success: false, message: 'Please provide name and contact info' });
+        if (!name || (!email && !phone) || !message) {
+            return res.status(400).json({ success: false, message: 'Please provide name, contact info, and a message' });
         }
 
         if (!isDbConnected()) {
@@ -20,12 +52,13 @@ export const submitMessage = async (req, res) => {
                 email,
                 phone,
                 message,
-                type: type || 'Message',
-                status: 'New',
+                type,
+                status: 'Pending',
                 isRead: false,
                 createdAt: new Date().toISOString()
             };
             mockMessages.unshift(newMsg);
+            notifyLeadByEmail(newMsg);
             return res.status(201).json({
                 success: true,
                 message: 'Your inquiry has been submitted successfully. Our team will contact you soon.',
@@ -33,7 +66,8 @@ export const submitMessage = async (req, res) => {
             });
         }
 
-        const newMessage = await ContactMessage.create({ name, email, phone, message, type: type || 'Message' });
+        const newMessage = await ContactMessage.create({ name, email, phone, message, type });
+        notifyLeadByEmail({ name, email, phone, message, type });
         res.status(201).json({ success: true, data: newMessage });
     } catch (error) {
         res.status(400).json({ success: false, message: error.message });

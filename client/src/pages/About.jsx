@@ -15,8 +15,8 @@ const About = () => {
 
   const stats = [
     { icon: <Clock size={32} />, value: "20+", label: "Years Experience" },
-    { icon: <CheckCircle size={32} />, value: "1500+", label: "Projects Completed" },
-    { icon: <Users size={32} />, value: "50+", label: "Master Craftsmen" },
+    { icon: <CheckCircle size={32} />, value: "500+", label: "Projects Completed" },
+    { icon: <Users size={32} />, value: "62+", label: "Skilled Artisans" },
     { icon: <Award size={32} />, value: "100%", label: "Client Satisfaction" },
   ];
 
@@ -156,7 +156,7 @@ const About = () => {
                 <div className="w-12 h-[2px] bg-accent"></div>
                 <h4 className="text-accent font-bold tracking-widest uppercase text-2xl md:text-3xl inline-block">The Art of Wood</h4>
               </div>
-              <h2 className="text-5xl md:text-6xl font-heading font-bold text-white mb-6 leading-tight">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-dark mb-6 leading-tight">
                 Uncompromising Craftsmanship
               </h2>
               <p className="text-gray-600 text-lg font-light leading-relaxed mb-6">
@@ -200,7 +200,7 @@ const About = () => {
         <div className="container mx-auto px-6 md:px-12">
           <div className="text-center mb-16">
             <h4 className="text-accent font-bold tracking-widest uppercase text-2xl md:text-3xl inline-block mb-4">Behind The Scenes</h4>
-            <h2 className="text-5xl md:text-6xl font-heading font-bold text-white">The Workshop</h2>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-dark">The Workshop</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -7,12 +7,32 @@ const AdminLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Basic Auth Check
+  // Verify Admin JWT on mount
   useEffect(() => {
+    let active = true;
     const token = localStorage.getItem('adminToken');
     if (!token) {
       navigate('/admin');
+      return;
     }
+
+    fetch('/api/auth/verify', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => {
+        if (active && res.status === 401) {
+          localStorage.removeItem('adminToken');
+          localStorage.removeItem('adminInfo');
+          navigate('/admin');
+        }
+      })
+      .catch(() => {
+        // Keep current session if network request temporarily fails
+      });
+
+    return () => {
+      active = false;
+    };
   }, [navigate]);
 
   const handleLogout = () => {

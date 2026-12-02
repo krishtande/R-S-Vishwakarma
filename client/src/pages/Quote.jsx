@@ -1,22 +1,41 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle2, ClipboardList, User, Mail, Phone, MessageSquare, ChevronDown, ShieldCheck, Clock, Award, Hammer } from 'lucide-react';
 
+const ALLOWED_INTERESTS = ['Custom Furniture', 'Interior Design', 'Bulk Order', 'Repair & Restoration', 'Other'];
+
 const Quote = () => {
+  const [searchParams] = useSearchParams();
+  const initialProduct = searchParams.get('product') || searchParams.get('project') || '';
+  const initialInterest = searchParams.get('interest') || '';
+
   const [formData, setFormData] = useState({ 
     name: '', 
     email: '', 
     phone: '',
-    interest: 'Custom Furniture',
-    message: '' 
+    interest: ALLOWED_INTERESTS.includes(initialInterest) ? initialInterest : 'Custom Furniture',
+    message: initialProduct ? `Interested in: ${initialProduct}\nDimensions / Quantity: ` : '' 
   });
   const [status, setStatus] = useState(''); // 'idle' | 'loading' | 'success' | 'error'
+
+  useEffect(() => {
+    const product = searchParams.get('product') || searchParams.get('project') || '';
+    const interest = searchParams.get('interest') || '';
+    if (product || interest) {
+      setFormData((prev) => ({
+        ...prev,
+        interest: ALLOWED_INTERESTS.includes(interest) ? interest : prev.interest,
+        message: product && !prev.message ? `Interested in: ${product}\nDimensions / Quantity: ` : prev.message,
+      }));
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('loading');
     try {
-      const finalMessage = `Phone: ${formData.phone}\nInterested In: ${formData.interest}\n\nDetails: ${formData.message}`;
+      const finalMessage = `Interested In: ${formData.interest}\n\nDetails: ${formData.message}`;
       
       const res = await fetch('/api/messages', {
         method: 'POST',
@@ -24,6 +43,7 @@ const Quote = () => {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           message: finalMessage,
           type: 'Quote'
         })

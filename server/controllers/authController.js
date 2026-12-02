@@ -10,7 +10,14 @@ export const authUser = async (req, res) => {
 
     try {
         if (!isDbConnected()) {
-            if ((email === 'admin@rsvishwakarma.com' || email === 'admin@gmail.com') && (password === 'password123' || password === 'admin123')) {
+            const mockEmail = process.env.ADMIN_EMAIL || 'admin@rsvishwakarma.com';
+            const mockPass = process.env.ADMIN_PASSWORD || 'password123';
+            const matchesConfigured = email === mockEmail && password === mockPass;
+            const matchesLegacyMock = !process.env.ADMIN_EMAIL &&
+                (email === 'admin@rsvishwakarma.com' || email === 'admin@gmail.com') &&
+                (password === 'password123' || password === 'admin123');
+
+            if (matchesConfigured || matchesLegacyMock) {
                 return res.json({
                     success: true,
                     _id: 'mock_admin_1',
@@ -20,7 +27,7 @@ export const authUser = async (req, res) => {
                     token: generateToken('mock_admin_1'),
                 });
             }
-            return res.status(401).json({ success: false, message: 'Invalid email or password. (Default: admin@rsvishwakarma.com / password123)' });
+            return res.status(401).json({ success: false, message: 'Invalid email or password' });
         }
 
         const user = await User.findOne({ email }).select('+password');
@@ -72,4 +79,14 @@ export const setupAdmin = async (req, res) => {
     } catch (error) {
         res.status(500).json({ success: false, message: 'Server Error' });
     }
+};
+
+// @desc    Verify active admin JWT session
+// @route   GET /api/auth/verify
+// @access  Private/Admin
+export const verifyAdmin = async (req, res) => {
+    res.json({
+        success: true,
+        user: req.user,
+    });
 };

@@ -505,10 +505,12 @@ const Products = () => {
                         <span className="text-dark font-medium text-sm">{quickViewProduct.dimensions}</span>
                       </div>
                     )}
-                    {quickViewProduct.materials && quickViewProduct.materials.length > 0 && (
+                    {(quickViewProduct.material || (quickViewProduct.materials && quickViewProduct.materials.length > 0)) && (
                       <div className="border-b border-gray-100 pb-3">
                         <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">Materials</span>
-                        <span className="text-dark font-medium text-sm">{quickViewProduct.materials.join(', ')}</span>
+                        <span className="text-dark font-medium text-sm">
+                          {quickViewProduct.material || quickViewProduct.materials.join(', ')}
+                        </span>
                       </div>
                     )}
                     <div className="border-b border-gray-100 pb-3">

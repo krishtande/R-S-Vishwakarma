@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, ArrowRight, X, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, X, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import TiltCard from '../components/ui/TiltCard';
 
 const getRelativeUrl = (url) => {
@@ -60,12 +61,21 @@ const fallbackProjects = [
   }
 ];
 
+const MATERIAL_KEYWORDS = {
+  plywood: ['plywood', 'modular', 'wardrobe', 'kitchen', 'cabinet'],
+  solidwood: ['teak', 'oak', 'sheesham', 'wood', 'carved', 'timber', 'reclaimed'],
+  pvc: ['pvc', 'waterproof', 'vanity', 'washroom'],
+  'mdf-hdhmr': ['mdf', 'hdhmr', 'matte', 'acoustic', 'paneling', 'panel', 'display'],
+};
+
 const Projects = () => {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeMaterial = (searchParams.get('material') || '').toLowerCase();
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -157,6 +167,21 @@ const Projects = () => {
           >
             Explore our curated gallery of premium residential and commercial spaces, where our custom woodwork takes center stage.
           </motion.p>
+
+          {activeMaterial && (
+            <div className="mt-6 flex items-center justify-center gap-3 flex-wrap">
+              <span className="px-4 py-1.5 rounded-full bg-dark text-white text-xs font-bold uppercase tracking-wider">
+                Filter: {activeMaterial.replace('-', ' & ')}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSearchParams({})}
+                className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-dark text-xs font-semibold transition-colors"
+              >
+                Show All Projects
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -169,9 +194,34 @@ const Projects = () => {
                 <div key={item} className="h-[400px] bg-gray-200 animate-pulse rounded-3xl md:rounded-[3rem]"></div>
               ))}
             </div>
-          ) : (
+          ) : (() => {
+            const keywords = MATERIAL_KEYWORDS[activeMaterial] || (activeMaterial ? [activeMaterial] : null);
+            const displayedProjects = keywords
+              ? projects.filter((p) => {
+                  const hay = `${p.title || ''} ${p.description || ''}`.toLowerCase();
+                  return keywords.some((kw) => hay.includes(kw));
+                })
+              : projects;
+
+            if (displayedProjects.length === 0) {
+              return (
+                <div className="text-center py-16 bg-white rounded-3xl border border-gray-100">
+                  <h3 className="text-2xl font-heading font-bold text-dark mb-2">No Matching Projects</h3>
+                  <p className="text-gray-500 mb-6">Try viewing all completed projects across materials.</p>
+                  <button
+                    type="button"
+                    onClick={() => setSearchParams({})}
+                    className="px-6 py-2.5 rounded-full bg-dark text-white text-sm font-semibold hover:bg-primary transition-colors"
+                  >
+                    Show All Projects
+                  </button>
+                </div>
+              );
+            }
+
+            return (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-8 auto-rows-[300px] sm:auto-rows-[400px] md:auto-rows-[500px]">
-              {projects.map((project, index) => {
+              {displayedProjects.map((project, index) => {
                 // Editorial layout spanning: every 3rd item spans full width, others share half
                 const isLarge = project.span || (index % 3 === 0);
                 
@@ -233,7 +283,8 @@ const Projects = () => {
                 );
               })}
             </div>
-          )}
+            );
+          })()}
         </div>
       </section>
 
@@ -300,15 +351,22 @@ const Projects = () => {
                 {selectedProject.description}
               </p>
               
-              <div className="flex justify-center">
+              <div className="flex flex-wrap justify-center gap-3">
                 <a
                   href={`https://wa.me/918808728154?text=${encodeURIComponent(`Hello! I saw your project "${selectedProject.title}" on your website and would like to consult with you for similar interior/furniture work.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-all"
                 >
-                  <MessageCircle size={16} /> Discuss Similar Project on WhatsApp
+                  <MessageCircle size={16} /> Discuss on WhatsApp
                 </a>
+                <Link
+                  to={`/quote?project=${encodeURIComponent(selectedProject.title)}&interest=${encodeURIComponent('Interior Design')}`}
+                  onClick={closeProjectModal}
+                  className="inline-flex items-center gap-2 bg-white text-dark hover:bg-accent hover:text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-all"
+                >
+                  Request Similar Quote <ArrowRight size={15} />
+                </Link>
               </div>
             </div>
           </div>

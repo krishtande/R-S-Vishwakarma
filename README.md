@@ -28,11 +28,14 @@ A full-stack company showcase website and admin management portal for **R. S. Vi
   - Partner brands slider, client testimonials carousel, team showcase, and expandable FAQ section
 - **Company & Portfolio Pages:**
   - **About (`/about`):** Company legacy, craftsmanship details, experience stats, and workshop gallery
+  - **Services (`/services`):** Dedicated showcase of all 11 interior and construction trades with direct estimate links
   - **Products (`/products`):** Live search, category filtering, min/max price filtering, pagination, Quick View modal, and WhatsApp/Quote links
-  - **Projects (`/projects`):** Portfolio showcase with multi-image popup viewer
+  - **Projects (`/projects`):** Portfolio showcase with material query filtering and multi-image popup viewer
   - **Gallery (`/gallery`):** Category-filtered interior gallery (`Residential`, `Commercial`, `Office`, `Hotels`, `Luxury Villas`)
   - **Blog (`/blogs` & `/blogs/:id`):** Markdown articles with tags, view counts, and share button
-  - **Contact (`/contact`) & Quote (`/quote`):** Office and workshop map links, direct call/WhatsApp links, and inquiry/estimate forms (`POST /api/messages`)
+  - **Contact (`/contact`) & Quote (`/quote`):** Office and workshop interactive maps, direct call/WhatsApp links, pre-filled product/service quotes, and inquiry forms (`POST /api/messages`)
+  - **Legal & Fallback Pages (`/privacy`, `/terms`, `*`):** Privacy Policy, Terms of Service, and 404 Not Found navigation page
+- **SEO & Discovery:** Per-route page titles, `HomeAndConstructionBusiness` JSON-LD metadata, `robots.txt`, and `sitemap.xml`
 - **Navigation & Mobile UX:**
   - Live product search suggestions in the top navbar
   - Floating WhatsApp button on desktop and a fixed bottom bar (`Call Now`, `WhatsApp`, `Catalog`, `Get Quote`) on mobile
@@ -156,9 +159,18 @@ Create a `.env` file inside the `server/` folder when configuring your database 
 | `MONGO_URI` | Alternate database connection variable checked by `server/check_db.js` |
 | `JWT_SECRET` | Secret key used to sign and verify Admin JWT tokens |
 | `FRONTEND_URL` | Allowed CORS origin URL for the frontend |
-| `CLOUDINARY_CLOUD_NAME` | Cloudinary account cloud name (`server/config/cloudinary.js`) |
+| `ADMIN_EMAIL` | Optional admin login email override in mock mode |
+| `ADMIN_PASSWORD` | Optional admin login password override in mock mode |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary account cloud name for persistent image uploads |
 | `CLOUDINARY_API_KEY` | Cloudinary API key (`server/config/cloudinary.js`) |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret (`server/config/cloudinary.js`) |
+| `SMTP_HOST` | Optional SMTP server host for email inquiry notifications |
+| `SMTP_PORT` | Optional SMTP port (defaults to `587`) |
+| `SMTP_SECURE` | Set `true` for TLS on SMTP port `465` |
+| `SMTP_USER` | SMTP authentication username |
+| `SMTP_PASS` | SMTP authentication password |
+| `SMTP_FROM` | Sender address used on notification emails |
+| `NOTIFY_EMAIL` | Recipient email receiving new Contact/Quote alerts |
 
 ---
 

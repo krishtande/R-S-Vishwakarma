@@ -23,8 +23,28 @@ const storage = multer.diskStorage({
     }
 });
 
+const ALLOWED_EXTENSIONS = /\.(jpe?g|png|webp|gif|avif)$/i;
+const ALLOWED_MIME_TYPES = new Set([
+    'image/jpeg',
+    'image/jpg',
+    'image/png',
+    'image/webp',
+    'image/gif',
+    'image/avif',
+]);
+
+const imageFileFilter = (req, file, cb) => {
+    const extValid = ALLOWED_EXTENSIONS.test(path.extname(file.originalname || ''));
+    const mimeValid = ALLOWED_MIME_TYPES.has((file.mimetype || '').toLowerCase());
+    if (extValid && mimeValid) {
+        return cb(null, true);
+    }
+    cb(new Error('Only valid image files (JPEG, PNG, WebP, GIF, AVIF) are allowed.'));
+};
+
 export const upload = multer({
     storage,
+    fileFilter: imageFileFilter,
     limits: {
         fileSize: 10 * 1024 * 1024, // 10MB limit
     }
