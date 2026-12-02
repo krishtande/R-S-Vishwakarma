@@ -1,1 +1,179 @@
-# R-S-Vishwakarma
+# R S Vishwakarma Company Website
+
+A full-stack company showcase website and admin management portal for **R. S. Vishwakarma & Company**, built for custom furniture, modular interiors, and architectural construction services.
+
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Folder Structure](#folder-structure)
+- [Run Locally](#run-locally)
+- [Environment Variables](#environment-variables)
+- [Deployment on Render](#deployment-on-render)
+
+---
+
+## Features
+
+### Public Website
+- **Home Page (`/`):**
+  - Parallax hero section with company highlights and project call-to-actions
+  - 11-category services overview (Furniture Work, Interior Design, Construction, Electrical, POP & Gypsum, Painting, Plumbing, Fabrication, Glass Work, Curtain, and AC Work)
+  - Featured products and featured completed projects fetched from the backend API (with built-in fallback data)
+  - 8-step interactive project workflow timeline (Inquiry to Final Handover)
+  - Draggable **Before & After** transformation image slider
+  - Interactive **Furniture by Material** explorer, **Finish Collection** showcase, and **Material Comparison** table
+  - Partner brands slider, client testimonials carousel, team showcase, and expandable FAQ section
+- **Company & Portfolio Pages:**
+  - **About (`/about`):** Company legacy, craftsmanship details, experience stats, and workshop gallery
+  - **Products (`/products`):** Live search, category filtering, min/max price filtering, pagination, Quick View modal, and WhatsApp/Quote links
+  - **Projects (`/projects`):** Portfolio showcase with multi-image popup viewer
+  - **Gallery (`/gallery`):** Category-filtered interior gallery (`Residential`, `Commercial`, `Office`, `Hotels`, `Luxury Villas`)
+  - **Blog (`/blogs` & `/blogs/:id`):** Markdown articles with tags, view counts, and share button
+  - **Contact (`/contact`) & Quote (`/quote`):** Office and workshop map links, direct call/WhatsApp links, and inquiry/estimate forms (`POST /api/messages`)
+- **Navigation & Mobile UX:**
+  - Live product search suggestions in the top navbar
+  - Floating WhatsApp button on desktop and a fixed bottom bar (`Call Now`, `WhatsApp`, `Catalog`, `Get Quote`) on mobile
+
+### Admin Dashboard (`/admin`)
+- JWT-based admin login (`/admin`)
+- Overview dashboard (`/admin/dashboard`) with summary counts and a 7-day inquiries chart (`Recharts`)
+- Full management screens for:
+  - Products & Categories
+  - Projects, Gallery & Before/After Transformations
+  - Testimonials, Employees & Blogs
+  - Customer Messages & Quote Requests
+
+### Backend Resilience
+- Connects to **MongoDB** when `MONGODB_URI` is provided
+- Automatically falls back to an in-memory mock dataset (`server/utils/mockStore.js`) when MongoDB is not running locally, so all APIs continue working out of the box
+
+---
+
+## Tech Stack
+
+**Frontend (`client/`)**
+- **Framework:** React 19, Vite 8
+- **Routing:** React Router DOM 7
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), `Playfair Display` & `Poppins` Google Fonts
+- **UI & Visualization:** Framer Motion, Swiper, Recharts, Lucide React, React Hot Toast, React Hook Form, React Markdown (`remark-gfm`)
+
+**Backend (`server/`)**
+- **Runtime & Framework:** Node.js (ES Modules), Express 5
+- **Database:** MongoDB with Mongoose 9 (plus in-memory fallback dataset)
+- **Authentication & Security:** JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, `helmet`, `cors`, `express-rate-limit`
+- **File Uploads:** `multer` (disk storage under `server/uploads/`)
+
+---
+
+## Folder Structure
+
+```text
+R.S. Vishwakarma & Company/
+├── package.json              # Root build and start scripts (used by Render)
+├── render.yaml               # Render Web Service deployment configuration
+├── client/                   # React + Vite frontend
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js        # Dev proxy for /api and /uploads -> port 5000
+│   ├── public/               # Static assets and favicon
+│   └── src/
+│       ├── App.jsx           # Public & Admin route definitions
+│       ├── index.css         # Tailwind CSS v4 theme colors and fonts
+│       ├── components/
+│       │   ├── admin/        # AdminLayout sidebar & header
+│       │   ├── home/         # Hero, Services, Timeline, BeforeAfter, Material & FAQ sections
+│       │   ├── layout/       # Navbar & Footer
+│       │   └── ui/           # Buttons, cards, loaders, WhatsApp & mobile bars
+│       └── pages/
+│           ├── Home.jsx, About.jsx, Products.jsx, Projects.jsx
+│           ├── Gallery.jsx, Blogs.jsx, BlogDetails.jsx, Contact.jsx, Quote.jsx
+│           └── admin/        # AdminLogin, Dashboard, and Manage* CRUD pages
+└── server/                   # Express + Mongoose backend
+    ├── server.js             # API routes, security middleware & SPA static serving
+    ├── package.json
+    ├── config/               # db.js (MongoDB) and cloudinary.js
+    ├── controllers/          # Business logic for auth, catalog, blogs, dashboard & leads
+    ├── middleware/           # JWT auth protection & Multer file upload setup
+    ├── models/               # Mongoose schemas (User, Product, Category, Project, etc.)
+    ├── routes/               # Express REST API endpoints (/api/*)
+    ├── utils/                # generateToken.js & mockStore.js fallback data
+    ├── uploads/              # Uploaded image storage directory
+    └── seed_*.js             # Optional database seeding helper scripts
+```
+
+---
+
+## Run Locally
+
+### Prerequisites
+- **Node.js** (v20.19+ or v22+ recommended for Vite 8) and **npm**
+- **MongoDB** *(optional — the server runs with an in-memory dataset if no database URI is configured)*
+
+### Option 1: Development Mode (Recommended while coding)
+
+1. **Install and start the backend server (Port `5000`):**
+   ```bash
+   cd server
+   npm install
+   npm start
+   ```
+   *(Use `npm run dev` to run with `nodemon` auto-reload.)*
+
+2. **Open a second terminal, install, and start the frontend (Port `5173`):**
+   ```bash
+   cd client
+   npm install
+   npm run dev
+   ```
+
+3. Open `http://localhost:5173` in your browser. Vite automatically forwards `/api` and `/uploads` requests to `http://localhost:5000`.
+
+### Option 2: Single-Port Production Build (Local Preview)
+
+Run from the root folder:
+```bash
+npm run build
+npm start
+```
+Open `http://localhost:5000` in your browser. Express serves both the built React app (`client/dist`) and the `/api` routes on one port.
+
+*(Note: When running with the in-memory mock dataset without MongoDB, default mock admin login credentials are defined in `server/controllers/authController.js` for local testing. Change these and connect a real database for production use.)*
+
+---
+
+## Environment Variables
+
+Create a `.env` file inside the `server/` folder when configuring your database or production keys. Below are the environment variable **names** used in the codebase (no real values are included):
+
+| Variable Name | Purpose |
+| :--- | :--- |
+| `PORT` | Port number for the Express server (defaults to `5000`) |
+| `NODE_ENV` | Runtime mode (`development` or `production`) |
+| `MONGODB_URI` | MongoDB connection string used by `server/config/db.js` and seed scripts |
+| `MONGO_URI` | Alternate database connection variable checked by `server/check_db.js` |
+| `JWT_SECRET` | Secret key used to sign and verify Admin JWT tokens |
+| `FRONTEND_URL` | Allowed CORS origin URL for the frontend |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary account cloud name (`server/config/cloudinary.js`) |
+| `CLOUDINARY_API_KEY` | Cloudinary API key (`server/config/cloudinary.js`) |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret (`server/config/cloudinary.js`) |
+
+---
+
+## Deployment on Render
+
+This project is configured for single-service deployment on **Render** using `render.yaml` and the root `package.json`:
+
+1. **Service Configuration (`render.yaml`):**
+   - **Type:** `web` (`runtime: node`, `plan: free`)
+   - **Build Command:** `npm run build` — runs `cd client && npm install --include=dev && npm run build` to build the React bundle into `client/dist/`
+   - **Start Command:** `npm start` — runs `cd server && npm start` (`node server.js`), which starts Express and serves both `/api/*` endpoints and the static React SPA (`client/dist/index.html`)
+2. **Render Environment Variables:**
+   - `NODE_ENV` is set to `production` in `render.yaml`
+   - `JWT_SECRET` uses `generateValue: true` so Render auto-generates a secure secret
+   - Add `MONGODB_URI` in Render Dashboard for persistent data storage (otherwise the app falls back to temporary in-memory data that resets when the Render service restarts)
+   - Optionally add `FRONTEND_URL` and Cloudinary variables (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`)
+3. **Health Check:**
+   - Render / uptime monitors can ping `GET /api/health`, which returns `{ "success": true, "status": "ok", ... }`.
