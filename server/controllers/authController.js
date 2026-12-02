@@ -10,14 +10,17 @@ export const authUser = async (req, res) => {
 
     try {
         if (!isDbConnected()) {
-            const mockEmail = process.env.ADMIN_EMAIL || 'admin@rsvishwakarma.com';
-            const mockPass = process.env.ADMIN_PASSWORD || 'password123';
-            const matchesConfigured = email === mockEmail && password === mockPass;
-            const matchesLegacyMock = !process.env.ADMIN_EMAIL &&
-                (email === 'admin@rsvishwakarma.com' || email === 'admin@gmail.com') &&
-                (password === 'password123' || password === 'admin123');
+            const adminEmail = (process.env.ADMIN_EMAIL || '').trim();
+            const adminPassword = process.env.ADMIN_PASSWORD || '';
 
-            if (matchesConfigured || matchesLegacyMock) {
+            if (!adminEmail || !adminPassword) {
+                return res.status(503).json({
+                    success: false,
+                    message: 'Admin credentials are not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD in environment variables.'
+                });
+            }
+
+            if (email === adminEmail && password === adminPassword) {
                 return res.json({
                     success: true,
                     _id: 'mock_admin_1',
@@ -48,33 +51,43 @@ export const authUser = async (req, res) => {
     }
 };
 
-// @desc    Register a new admin (temp route for setup)
+// @desc    Register initial admin using environment configuration
 // @route   POST /api/auth/setup
 // @access  Public
 export const setupAdmin = async (req, res) => {
     try {
-        if (!isDbConnected()) {
-            return res.status(201).json({
-                success: true,
-                message: 'Admin is available in mock mode. Email: admin@rsvishwakarma.com, Password: password123'
+        const adminEmail = (process.env.ADMIN_EMAIL || '').trim();
+        const adminPassword = process.env.ADMIN_PASSWORD || '';
+
+        if (!adminEmail || !adminPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please set ADMIN_EMAIL and ADMIN_PASSWORD in environment variables before setup.'
             });
         }
 
-        const adminExists = await User.findOne({ email: 'admin@rsvishwakarma.com' });
+        if (!isDbConnected()) {
+            return res.status(200).json({
+                success: true,
+                message: 'Server is running in mock mode using configured ADMIN_EMAIL environment credentials.'
+            });
+        }
+
+        const adminExists = await User.findOne({ email: adminEmail });
         if (adminExists) {
             return res.status(400).json({ success: false, message: 'Admin already exists' });
         }
         
         await User.create({
             name: 'Super Admin',
-            email: 'admin@rsvishwakarma.com',
-            password: 'password123',
+            email: adminEmail,
+            password: adminPassword,
             role: 'admin'
         });
         
         res.status(201).json({
             success: true,
-            message: 'Admin created successfully. Email: admin@rsvishwakarma.com, Password: password123'
+            message: `Admin account created for ${adminEmail}.`
         });
     } catch (error) {
         res.status(500).json({ success: false, message: 'Server Error' });

@@ -1,6 +1,4 @@
-import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import bcrypt from 'bcryptjs';
 import connectDB from './config/db.js';
 import User from './models/User.js';
 
@@ -12,26 +10,30 @@ await connectDB();
 
 const seedAdmin = async () => {
     try {
-        // Check if admin already exists
-        const adminExists = await User.findOne({ email: 'admin@rsvishwakarma.com' });
+        const adminEmail = (process.env.ADMIN_EMAIL || '').trim();
+        const adminPassword = process.env.ADMIN_PASSWORD || '';
+
+        if (!adminEmail || !adminPassword) {
+            console.error('Missing ADMIN_EMAIL or ADMIN_PASSWORD environment variables.');
+            process.exit(1);
+        }
+
+        const adminExists = await User.findOne({ email: adminEmail });
 
         if (adminExists) {
             console.log('Admin user already exists.');
             process.exit(0);
         }
 
-        const admin = await User.create({
+        await User.create({
             name: 'Admin User',
-            email: 'admin@rsvishwakarma.com',
-            password: 'admin123',
+            email: adminEmail,
+            password: adminPassword,
             role: 'admin'
         });
 
-        console.log(`Admin User Created Successfully!`);
-        console.log(`Email: admin@rsvishwakarma.com`);
-        console.log(`Password: admin123`);
-        
-        process.exit();
+        console.log(`Admin user created successfully for ${adminEmail}.`);
+        process.exit(0);
     } catch (error) {
         console.error('Error seeding admin user:', error);
         process.exit(1);

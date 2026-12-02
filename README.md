@@ -143,13 +143,13 @@ npm start
 ```
 Open `http://localhost:5000` in your browser. Express serves both the built React app (`client/dist`) and the `/api` routes on one port.
 
-*(Note: When running with the in-memory mock dataset without MongoDB, default mock admin login credentials are defined in `server/controllers/authController.js` for local testing. Change these and connect a real database for production use.)*
+*(Note: Copy `server/.env.example` to `server/.env` and set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `JWT_SECRET` for admin authentication when running locally or in mock mode.)*
 
 ---
 
 ## Environment Variables
 
-Create a `.env` file inside the `server/` folder when configuring your database or production keys. Below are the environment variable **names** used in the codebase (no real values are included):
+Copy `server/.env.example` into `server/.env` when configuring your database, admin credentials, or production keys. Below are the environment variable **names** used in the codebase (no real values are included):
 
 | Variable Name | Purpose |
 | :--- | :--- |
@@ -159,16 +159,18 @@ Create a `.env` file inside the `server/` folder when configuring your database 
 | `MONGO_URI` | Alternate database connection variable checked by `server/check_db.js` |
 | `JWT_SECRET` | Secret key used to sign and verify Admin JWT tokens |
 | `FRONTEND_URL` | Allowed CORS origin URL for the frontend |
-| `ADMIN_EMAIL` | Optional admin login email override in mock mode |
-| `ADMIN_PASSWORD` | Optional admin login password override in mock mode |
+| `ADMIN_EMAIL` | Admin login / seed email address (`authController.js`, `seed_admin.js`) |
+| `ADMIN_PASSWORD` | Admin login / seed password (`authController.js`, `seed_admin.js`) |
 | `CLOUDINARY_CLOUD_NAME` | Cloudinary account cloud name for persistent image uploads |
 | `CLOUDINARY_API_KEY` | Cloudinary API key (`server/config/cloudinary.js`) |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret (`server/config/cloudinary.js`) |
-| `SMTP_HOST` | Optional SMTP server host for email inquiry notifications |
+| `EMAIL_USER` | Default email account for lead notifications when SMTP host is omitted |
+| `EMAIL_PASS` | App password or credential for `EMAIL_USER` |
+| `SMTP_HOST` | Optional custom SMTP server host for email inquiry notifications |
 | `SMTP_PORT` | Optional SMTP port (defaults to `587`) |
 | `SMTP_SECURE` | Set `true` for TLS on SMTP port `465` |
-| `SMTP_USER` | SMTP authentication username |
-| `SMTP_PASS` | SMTP authentication password |
+| `SMTP_USER` | Custom SMTP authentication username (falls back to `EMAIL_USER`) |
+| `SMTP_PASS` | Custom SMTP authentication password (falls back to `EMAIL_PASS`) |
 | `SMTP_FROM` | Sender address used on notification emails |
 | `NOTIFY_EMAIL` | Recipient email receiving new Contact/Quote alerts |
 

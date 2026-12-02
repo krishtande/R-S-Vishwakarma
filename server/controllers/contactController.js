@@ -4,24 +4,30 @@ import { isDbConnected } from '../config/db.js';
 import { mockMessages } from '../utils/mockStore.js';
 
 const notifyLeadByEmail = async ({ name, email, phone, message, type }) => {
-    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
+    const smtpPass = process.env.SMTP_PASS || process.env.EMAIL_PASS;
+    if (!smtpUser || !smtpPass) {
         return;
     }
 
     try {
-        const transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST,
-            port: Number(process.env.SMTP_PORT || 587),
-            secure: process.env.SMTP_SECURE === 'true',
-            auth: {
-                user: process.env.SMTP_USER,
-                pass: process.env.SMTP_PASS,
-            },
-        });
+        const transportConfig = process.env.SMTP_HOST
+            ? {
+                  host: process.env.SMTP_HOST,
+                  port: Number(process.env.SMTP_PORT || 587),
+                  secure: process.env.SMTP_SECURE === 'true',
+                  auth: { user: smtpUser, pass: smtpPass },
+              }
+            : {
+                  service: 'gmail',
+                  auth: { user: smtpUser, pass: smtpPass },
+              };
+
+        const transporter = nodemailer.createTransport(transportConfig);
 
         await transporter.sendMail({
-            from: process.env.SMTP_FROM || process.env.SMTP_USER,
-            to: process.env.NOTIFY_EMAIL || 'Rsvishwakarmacompany@gmail.com',
+            from: process.env.SMTP_FROM || smtpUser,
+            to: process.env.NOTIFY_EMAIL || process.env.EMAIL_USER || smtpUser,
             subject: `[R.S. Vishwakarma Website] New ${type || 'Message'} from ${name}`,
             text: `Name: ${name}\nEmail: ${email || 'N/A'}\nPhone: ${phone || 'N/A'}\nType: ${type || 'Message'}\n\nMessage:\n${message}`,
         });

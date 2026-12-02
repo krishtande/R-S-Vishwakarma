@@ -2,15 +2,22 @@
 node_modules/
 */node_modules/
 
-# Production build
+# Production build & output folders
 client/dist/
 dist/
+build/
+*/build/
 
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 server/.env
+server/.env.*
+!server/.env.example
+client/.env
+client/.env.*
+!client/.env.example
 
 # Logs
 npm-debug.log*

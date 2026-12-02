@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { isDbConnected } from '../config/db.js';
+import { getJwtSecret } from '../utils/jwtSecret.js';
 
 const protect = async (req, res, next) => {
     let token;
@@ -8,7 +9,7 @@ const protect = async (req, res, next) => {
     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
         try {
             token = req.headers.authorization.split(' ')[1];
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'supersecretjwtkey_rsvishwakarma');
+            const decoded = jwt.verify(token, getJwtSecret());
 
             if (!isDbConnected() && decoded.id === 'mock_admin_1') {
                 req.user = { _id: 'mock_admin_1', name: 'Super Admin', role: 'admin' };
