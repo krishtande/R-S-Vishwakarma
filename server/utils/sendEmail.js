@@ -1,0 +1,142 @@
+import nodemailer from 'nodemailer';
+
+const escapeHtml = (value) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+/**
+ * Builds Nodemailer transport configuration exclusively from environment variables.
+ * Supports either custom SMTP (SMTP_HOST/SMTP_PORT/SMTP_SECURE) or Gmail service credentials.
+ */
+export const createEmailTransporter = () => {
+  const smtpUser = (process.env.SMTP_USER || process.env.EMAIL_USER || '').trim();
+  const smtpPass = (process.env.SMTP_PASS || process.env.EMAIL_PASS || '').trim();
+
+  if (!smtpUser || !smtpPass) {
+    return null;
+  }
+
+  const smtpHost = (process.env.SMTP_HOST || process.env.EMAIL_HOST || '').trim();
+  const smtpPort = Number(process.env.SMTP_PORT || process.env.EMAIL_PORT || 587);
+  const smtpSecure =
+    process.env.SMTP_SECURE !== undefined
+      ? process.env.SMTP_SECURE === 'true'
+      : smtpPort === 465;
+
+  const transportConfig = smtpHost
+    ? {
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpSecure,
+        auth: { user: smtpUser, pass: smtpPass },
+      }
+    : {
+        service: (process.env.SMTP_SERVICE || 'gmail').trim(),
+        auth: { user: smtpUser, pass: smtpPass },
+      };
+
+  return nodemailer.createTransport(transportConfig);
+};
+
+/**
+ * Sends a contact/quote email notification to the business owner using env configuration.
+ * Returns { sent: boolean, status: 'sent' | 'not_configured' | 'failed', error?: string }.
+ */
+export const sendContactEmailNotification = async ({
+  name,
+  email,
+  phone,
+  message,
+  type = 'Message',
+}) => {
+  const smtpUser = (process.env.SMTP_USER || process.env.EMAIL_USER || '').trim();
+  const recipient = (
+    process.env.NOTIFY_EMAIL ||
+    process.env.EMAIL_TO ||
+    process.env.ADMIN_EMAIL ||
+    process.env.EMAIL_USER ||
+    smtpUser
+  ).trim();
+
+  if (!recipient) {
+    return { sent: false, status: 'not_configured' };
+  }
+
+  const transporter = createEmailTransporter();
+  if (!transporter) {
+    console.warn(
+      '[Contact Email] Notification skipped: SMTP_USER/EMAIL_USER or SMTP_PASS/EMAIL_PASS not configured.'
+    );
+    return { sent: false, status: 'not_configured' };
+  }
+
+  const fromAddress =
+    (process.env.SMTP_FROM || process.env.EMAIL_FROM || '').trim() ||
+    `"R.S. Vishwakarma & Company" <${smtpUser}>`;
+
+  const subject = `[R.S. Vishwakarma] New ${type} from ${name}`;
+  const submittedAt = new Date().toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+
+  const textBody = [
+    `New ${type} received from your website contact form.`,
+    '',
+    `Name: ${name}`,
+    `Phone: ${phone || 'N/A'}`,
+    `Email: ${email}`,
+    `Type: ${type}`,
+    `Received: ${submittedAt} (IST)`,
+    '',
+    'Message:',
+    message,
+  ].join('\n');
+
+  const safeName = escapeHtml(name);
+  const safePhone = escapeHtml(phone || 'N/A');
+  const safeEmail = escapeHtml(email);
+  const safeType = escapeHtml(type);
+  const safeMessage = escapeHtml(message).replace(/\n/g, '<br />');
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #F9F7F5; border: 1px solid #E8DFD5; border-radius: 12px; overflow: hidden;">
+      <div style="background: #1F1F1F; color: #FFFFFF; padding: 20px 24px; border-bottom: 3px solid #C8A97E;">
+        <h2 style="margin: 0; font-size: 18px; color: #C8A97E;">R.S. Vishwakarma &amp; Company</h2>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #E5E7EB;">New Website ${safeType} Notification</p>
+      </div>
+      <div style="padding: 24px; background: #FFFFFF; color: #333333;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 6px 0; font-weight: bold; width: 110px; color: #5D4037;">Name:</td><td style="padding: 6px 0;">${safeName}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Phone:</td><td style="padding: 6px 0;"><a href="tel:${escapeHtml(phone)}" style="color: #5D4037;">${safePhone}</a></td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Email:</td><td style="padding: 6px 0;"><a href="mailto:${safeEmail}" style="color: #5D4037;">${safeEmail}</a></td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Submitted:</td><td style="padding: 6px 0;">${escapeHtml(submittedAt)} (IST)</td></tr>
+        </table>
+        <div style="margin-top: 18px; padding: 14px 16px; background: #F9F7F5; border-left: 4px solid #C8A97E; border-radius: 6px;">
+          <p style="margin: 0 0 6px; font-weight: bold; font-size: 13px; color: #5D4037;">Message:</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  try {
+    await transporter.sendMail({
+      from: fromAddress,
+      to: recipient,
+      replyTo: email,
+      subject,
+      text: textBody,
+      html: htmlBody,
+    });
+    return { sent: true, status: 'sent' };
+  } catch (err) {
+    console.error('[Contact Email] Failed to send notification:', err.message);
+    return { sent: false, status: 'failed', error: err.message };
+  }
+};

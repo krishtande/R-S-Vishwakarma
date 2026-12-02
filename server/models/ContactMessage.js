@@ -1,35 +1,49 @@
 import mongoose from 'mongoose';
 
-const contactMessageSchema = new mongoose.Schema({
+const contactMessageSchema = new mongoose.Schema(
+  {
     name: {
-        type: String,
-        required: [true, 'Please add a name']
+      type: String,
+      trim: true,
+      minlength: [2, 'Full name must be at least 2 characters'],
+      maxlength: [100, 'Full name cannot exceed 100 characters'],
+      required: [true, 'Please add a name'],
     },
     email: {
-        type: String,
-        required: [true, 'Please add an email']
+      type: String,
+      trim: true,
+      lowercase: true,
+      maxlength: [254, 'Email address is too long'],
+      required: [true, 'Please add an email'],
     },
     phone: {
-        type: String
+      type: String,
+      trim: true,
+      required: [true, 'Please add a phone number'],
     },
     message: {
-        type: String,
-        required: [true, 'Please add a message']
+      type: String,
+      trim: true,
+      minlength: [10, 'Message must be at least 10 characters long'],
+      maxlength: [2000, 'Message cannot exceed 2000 characters'],
+      required: [true, 'Please add a message'],
     },
     isRead: {
-        type: Boolean,
-        default: false
+      type: Boolean,
+      default: false,
     },
     type: {
-        type: String,
-        enum: ['Message', 'Quote'],
-        default: 'Message'
+      type: String,
+      enum: ['Message', 'Quote'],
+      default: 'Message',
     },
     status: {
-        type: String,
-        enum: ['Pending', 'In Progress', 'Completed'],
-        default: 'Pending'
-    }
-}, { timestamps: true });
+      type: String,
+      enum: ['Pending', 'In Progress', 'Completed'],
+      default: 'Pending',
+    },
+  },
+  { timestamps: true }
+);
 
 export default mongoose.model('ContactMessage', contactMessageSchema);

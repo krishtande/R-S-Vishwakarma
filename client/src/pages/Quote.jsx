@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle2, ClipboardList, User, Mail, Phone, MessageSquare, ChevronDown, ShieldCheck, Clock, Award, Hammer } from 'lucide-react';
+import { validateContactForm } from '../utils/contactValidation';
 
 const ALLOWED_INTERESTS = ['Custom Furniture', 'Interior Design', 'Bulk Order', 'Repair & Restoration', 'Other'];
 
@@ -18,6 +19,7 @@ const Quote = () => {
     message: initialProduct ? `Interested in: ${initialProduct}\nDimensions / Quantity: ` : '' 
   });
   const [status, setStatus] = useState(''); // 'idle' | 'loading' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     const product = searchParams.get('product') || searchParams.get('project') || '';
@@ -33,31 +35,47 @@ const Quote = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const finalMessage = `Interested In: ${formData.interest}\n\nDetails: ${formData.message}`;
+    const { isValid, errors } = validateContactForm({
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      message: formData.message,
+    });
+
+    if (!isValid) {
+      setStatus('error');
+      setErrorMessage(Object.values(errors)[0] || 'Please check your details and try again.');
+      return;
+    }
+
     setStatus('loading');
+    setErrorMessage('');
     try {
-      const finalMessage = `Interested In: ${formData.interest}\n\nDetails: ${formData.message}`;
-      
       const res = await fetch('/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
           message: finalMessage,
           type: 'Quote'
         })
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setStatus('success');
+        setErrorMessage('');
         setFormData({ name: '', email: '', phone: '', interest: 'Custom Furniture', message: '' });
         setTimeout(() => setStatus('idle'), 5000);
       } else {
         setStatus('error');
+        setErrorMessage(data.message || 'Something went wrong. Please try again later.');
       }
-    } catch (error) {
+    } catch {
       setStatus('error');
+      setErrorMessage('Unable to reach the server. Please try again later.');
     }
   };
 
@@ -176,7 +194,7 @@ const Quote = () => {
                   className="overflow-hidden"
                 >
                   <div className="p-5 bg-red-50/80 backdrop-blur-sm border border-red-200 text-red-700 rounded-2xl flex items-center gap-4 shadow-sm">
-                    <span className="font-medium">Something went wrong. Please try again later.</span>
+                    <span className="font-medium">{errorMessage || 'Something went wrong. Please try again later.'}</span>
                   </div>
                 </motion.div>
               )}

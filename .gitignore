@@ -33,3 +33,6 @@ Thumbs.db
 # Vite cache
 .vite/
 client/node_modules/.vite/
+
+# Runtime fallback data
+server/data/
