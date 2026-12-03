@@ -206,11 +206,16 @@ const ManageMessages = () => {
                     <td className="px-6 py-4">
                       <div className="font-bold text-dark">{item.name}</div>
                       <div className="text-gray-500 text-xs mt-1 flex flex-col gap-1">
-                        <span className="flex items-center gap-1"><Mail size={10} /> {item.email}</span>
+                        {item.email && <span className="flex items-center gap-1"><Mail size={10} /> {item.email}</span>}
                         {item.phone && <span className="flex items-center gap-1"><Phone size={10} /> {item.phone}</span>}
                       </div>
                     </td>
                     <td className="px-6 py-4 max-w-xs md:max-w-md">
+                      {item.service && (
+                        <span className="inline-block mb-1.5 px-2.5 py-0.5 rounded-full bg-accent/15 text-primary text-[11px] font-bold">
+                          {item.service}
+                        </span>
+                      )}
                       <div className="whitespace-pre-wrap text-gray-600 text-xs overflow-y-auto max-h-24 custom-scrollbar pr-2 leading-relaxed">
                         {item.message}
                       </div>

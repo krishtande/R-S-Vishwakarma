@@ -50,6 +50,7 @@ export const sendContactEmailNotification = async ({
   name,
   email,
   phone,
+  service,
   message,
   type = 'Message',
 }) => {
@@ -78,7 +79,10 @@ export const sendContactEmailNotification = async ({
     (process.env.SMTP_FROM || process.env.EMAIL_FROM || '').trim() ||
     `"R.S. Vishwakarma & Company" <${smtpUser}>`;
 
-  const subject = `[R.S. Vishwakarma] New ${type} from ${name}`;
+  const subject =
+    type === 'Quote' && service
+      ? `[R.S. Vishwakarma] Free Quote Request: ${service} (${name})`
+      : `[R.S. Vishwakarma] New ${type} from ${name}`;
   const submittedAt = new Date().toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
     dateStyle: 'medium',
@@ -86,21 +90,23 @@ export const sendContactEmailNotification = async ({
   });
 
   const textBody = [
-    `New ${type} received from your website contact form.`,
+    `New ${type} received from your website.`,
     '',
     `Name: ${name}`,
     `Phone: ${phone || 'N/A'}`,
-    `Email: ${email}`,
+    `Email: ${email || 'Not provided'}`,
+    ...(service ? [`Service: ${service}`] : []),
     `Type: ${type}`,
     `Received: ${submittedAt} (IST)`,
     '',
-    'Message:',
+    type === 'Quote' ? 'Project Details:' : 'Message:',
     message,
   ].join('\n');
 
   const safeName = escapeHtml(name);
   const safePhone = escapeHtml(phone || 'N/A');
-  const safeEmail = escapeHtml(email);
+  const safeEmail = escapeHtml(email || 'Not provided');
+  const safeService = service ? escapeHtml(service) : '';
   const safeType = escapeHtml(type);
   const safeMessage = escapeHtml(message).replace(/\n/g, '<br />');
 
@@ -114,11 +120,12 @@ export const sendContactEmailNotification = async ({
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
           <tr><td style="padding: 6px 0; font-weight: bold; width: 110px; color: #5D4037;">Name:</td><td style="padding: 6px 0;">${safeName}</td></tr>
           <tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Phone:</td><td style="padding: 6px 0;"><a href="tel:${escapeHtml(phone)}" style="color: #5D4037;">${safePhone}</a></td></tr>
-          <tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Email:</td><td style="padding: 6px 0;"><a href="mailto:${safeEmail}" style="color: #5D4037;">${safeEmail}</a></td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Email:</td><td style="padding: 6px 0;">${email ? `<a href="mailto:${safeEmail}" style="color: #5D4037;">${safeEmail}</a>` : safeEmail}</td></tr>
+          ${safeService ? `<tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Service:</td><td style="padding: 6px 0;"><strong>${safeService}</strong></td></tr>` : ''}
           <tr><td style="padding: 6px 0; font-weight: bold; color: #5D4037;">Submitted:</td><td style="padding: 6px 0;">${escapeHtml(submittedAt)} (IST)</td></tr>
         </table>
         <div style="margin-top: 18px; padding: 14px 16px; background: #F9F7F5; border-left: 4px solid #C8A97E; border-radius: 6px;">
-          <p style="margin: 0 0 6px; font-weight: bold; font-size: 13px; color: #5D4037;">Message:</p>
+          <p style="margin: 0 0 6px; font-weight: bold; font-size: 13px; color: #5D4037;">${type === 'Quote' ? 'Project Details:' : 'Message:'}</p>
           <p style="margin: 0; font-size: 14px; line-height: 1.6;">${safeMessage}</p>
         </div>
       </div>
@@ -129,7 +136,7 @@ export const sendContactEmailNotification = async ({
     await transporter.sendMail({
       from: fromAddress,
       to: recipient,
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject,
       text: textBody,
       html: htmlBody,

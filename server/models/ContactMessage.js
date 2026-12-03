@@ -14,12 +14,22 @@ const contactMessageSchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
       maxlength: [254, 'Email address is too long'],
-      required: [true, 'Please add an email'],
+      required: [
+        function () {
+          return this.type !== 'Quote';
+        },
+        'Please add an email',
+      ],
     },
     phone: {
       type: String,
       trim: true,
       required: [true, 'Please add a phone number'],
+    },
+    service: {
+      type: String,
+      trim: true,
+      maxlength: [100, 'Service name cannot exceed 100 characters'],
     },
     message: {
       type: String,

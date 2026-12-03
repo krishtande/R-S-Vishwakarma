@@ -3,9 +3,15 @@ const PHONE_ALLOWED_REGEX = /^[+\d\s()-]+$/;
 
 /**
  * Validates a single field of the Contact / Quote form.
+ * Options: `{ requireEmail?: boolean, requireService?: boolean, isQuote?: boolean }`.
  * Returns an error string if invalid, or empty string when valid.
  */
-export const validateContactField = (field, rawValue) => {
+export const validateContactField = (field, rawValue, options = {}) => {
+  const {
+    requireEmail = true,
+    requireService = false,
+    isQuote = false,
+  } = options;
   const value = typeof rawValue === 'string' ? rawValue.trim() : '';
 
   switch (field) {
@@ -29,16 +35,33 @@ export const validateContactField = (field, rawValue) => {
     }
     case 'email': {
       const normalized = value.toLowerCase();
-      if (!normalized) return 'Please enter your email address.';
+      if (!normalized) {
+        return requireEmail ? 'Please enter your email address.' : '';
+      }
       if (normalized.length > 254 || !EMAIL_REGEX.test(normalized)) {
         return 'Please enter a valid email address.';
       }
       return '';
     }
+    case 'service': {
+      if (!value) {
+        return requireService ? 'Please select a service.' : '';
+      }
+      if (value.length < 2 || value.length > 100) {
+        return 'Please select a valid service option.';
+      }
+      return '';
+    }
     case 'message': {
-      if (!value) return 'Please enter your message.';
+      if (!value) {
+        return isQuote
+          ? 'Please enter your project details.'
+          : 'Please enter your message.';
+      }
       if (value.length < 10) {
-        return 'Message must be at least 10 characters long.';
+        return isQuote
+          ? 'Project details must be at least 10 characters long.'
+          : 'Message must be at least 10 characters long.';
       }
       if (value.length > 2000) return 'Message cannot exceed 2000 characters.';
       return '';
@@ -49,14 +72,17 @@ export const validateContactField = (field, rawValue) => {
 };
 
 /**
- * Validates the full Contact form object (`name`, `phone`, `email`, `message`).
+ * Validates Contact or Quote submission fields.
  */
-export const validateContactForm = (formData) => {
-  const fields = ['name', 'phone', 'email', 'message'];
+export const validateContactForm = (formData, options = {}) => {
+  const { requireService = false } = options;
+  const fields = requireService
+    ? ['name', 'phone', 'service', 'email', 'message']
+    : ['name', 'phone', 'email', 'message'];
   const errors = {};
 
   for (const field of fields) {
-    const error = validateContactField(field, formData?.[field]);
+    const error = validateContactField(field, formData?.[field], options);
     if (error) {
       errors[field] = error;
     }

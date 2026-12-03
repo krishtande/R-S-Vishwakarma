@@ -59,7 +59,7 @@ const ROUTE_TITLES = {
   '/gallery': 'Interior Gallery | R. S. Vishwakarma & Company',
   '/blogs': 'Design Journal & Blog | R. S. Vishwakarma & Company',
   '/contact': 'Contact & Showroom | R. S. Vishwakarma & Company',
-  '/quote': 'Request Free Estimate | R. S. Vishwakarma & Company',
+  '/quote': 'Request a Free Quote | R. S. Vishwakarma & Company',
   '/privacy': 'Privacy Policy | R. S. Vishwakarma & Company',
   '/terms': 'Terms of Service | R. S. Vishwakarma & Company',
   '/admin': 'Admin Login | R. S. Vishwakarma & Company',

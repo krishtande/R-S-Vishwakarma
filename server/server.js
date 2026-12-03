@@ -64,6 +64,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/messages', contactRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/quotes', contactRoutes);
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/upload', uploadRoutes);

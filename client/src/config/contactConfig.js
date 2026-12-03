@@ -1,10 +1,10 @@
 /**
- * Centralized Contact Configuration for R.S. Vishwakarma & Company
- *
- * Update PRIMARY_PHONE (or SECONDARY_PHONE / COMPANY_EMAIL) here in one place
- * to update Call Now links, floating WhatsApp buttons, Header, Footer,
- * Contact cards, Service/Legal pages, and Product/Project WhatsApp inquiries.
- */
+* Centralized Contact Configuration for R.S. Vishwakarma & Company
+*
+* Update PRIMARY_PHONE (or SECONDARY_PHONE / COMPANY_EMAIL) here in one place
+* to update Call Now links, floating WhatsApp buttons, Header, Footer,
+* Contact cards, Service/Legal pages, and Product/Project WhatsApp inquiries.
+*/
 
 const PRIMARY_PHONE = '+91 8808728154';
 const SECONDARY_PHONE = '+91 9925482498';

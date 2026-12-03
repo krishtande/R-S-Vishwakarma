@@ -66,9 +66,7 @@ const Services = () => {
             const visibleItems = (service.items || []).slice(0, 4);
             const remainingCount =
               (service.items || []).length - visibleItems.length;
-            const quoteHref = `/quote?interest=${encodeURIComponent(
-              service.quoteInterest || 'Interior Design'
-            )}&product=${encodeURIComponent(service.title)}`;
+            const quoteHref = `/quote?service=${encodeURIComponent(service.title)}`;
 
             return (
               <motion.article

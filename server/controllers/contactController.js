@@ -14,7 +14,10 @@ import {
 // @access  Public
 export const submitMessage = async (req, res) => {
   try {
-    const { isValid, errors, sanitized } = validateContactPayload(req.body);
+    const forceType = req.baseUrl === '/api/quotes' ? 'Quote' : undefined;
+    const { isValid, errors, sanitized } = validateContactPayload(req.body, {
+      forceType,
+    });
 
     if (!isValid) {
       const firstError =
@@ -43,10 +46,14 @@ export const submitMessage = async (req, res) => {
 
     const emailResult = await sendContactEmailNotification(sanitized);
 
+    const successMessage =
+      sanitized.type === 'Quote'
+        ? 'Thank you! Your free quote request has been saved and our team will contact you with an estimate soon.'
+        : 'Thank you! Your message has been received and our team will contact you soon.';
+
     return res.status(201).json({
       success: true,
-      message:
-        'Thank you! Your message has been received and our team will contact you soon.',
+      message: successMessage,
       emailSent: emailResult.sent,
       emailStatus: emailResult.status,
       data: savedRecord,
