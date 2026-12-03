@@ -27,9 +27,9 @@ export const createProject = async (req, res) => {
             mockProjects.unshift(newProj);
             return res.status(201).json({ success: true, data: newProj });
         }
-        const { title, description, clientName, location, images, featured, completionDate } = req.body;
+        const { title, category, description, clientName, location, images, featured, completionDate } = req.body;
         const project = await Project.create({ 
-            title, description, clientName, location, images, featured, completionDate 
+            title, category, description, clientName, location, images, featured, completionDate 
         });
         res.status(201).json({ success: true, data: project });
     } catch (error) {

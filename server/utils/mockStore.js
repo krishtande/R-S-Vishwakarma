@@ -143,6 +143,7 @@ export const mockProjects = [
     {
         _id: 'proj_1',
         title: 'Modern Luxury Villa',
+        category: 'Luxury Villas',
         description: 'Complete interior woodwork including a custom floating staircase, walk-in wardrobes, and a magnificent teak dining table for a 10,000 sq ft luxury villa.',
         clientName: 'Singhania Family',
         location: 'Mumbai, Maharashtra',
@@ -156,6 +157,7 @@ export const mockProjects = [
     {
         _id: 'proj_2',
         title: 'Corporate HQ Boardroom',
+        category: 'Office',
         description: 'Designed and installed a massive 20-seater conference table with integrated tech ports, along with acoustic wood paneling.',
         clientName: 'Apex Capital',
         location: 'Pune, Maharashtra',
@@ -169,6 +171,7 @@ export const mockProjects = [
     {
         _id: 'proj_3',
         title: 'Boutique Hotel Lobby',
+        category: 'Hotels',
         description: 'Statement reception desk crafted from reclaimed wood, paired with custom lounge seating that defines the hotel\'s rustic-luxury aesthetic.',
         clientName: 'The Palm Grove Hotel',
         location: 'Goa',
@@ -181,6 +184,7 @@ export const mockProjects = [
     {
         _id: 'proj_4',
         title: 'Heritage Home Restoration',
+        category: 'Residential',
         description: 'Carefully restored 100-year-old carved wooden doors and pillars, maintaining historical integrity while adding modern durability.',
         clientName: 'Rathore Heritage',
         location: 'Jaipur, Rajasthan',
@@ -193,6 +197,7 @@ export const mockProjects = [
     {
         _id: 'proj_5',
         title: 'High-End Retail Store',
+        category: 'Commercial',
         description: 'Custom display cabinets with built-in lighting and a striking cash wrap counter for a luxury watch boutique.',
         clientName: 'Chrono Lux Boutique',
         location: 'Delhi',
@@ -205,11 +210,12 @@ export const mockProjects = [
     {
         _id: 'proj_6',
         title: 'Minimalist Penthouse',
+        category: 'Residential',
         description: 'Space-saving built-in modular furniture with a seamless, handle-less design in matte oak finish.',
         clientName: 'Ananya & Neil',
         location: 'Bangalore, Karnataka',
         images: [
-            'https://images.unsplash.com/photo-1502672260266-1c1c24240f58?auto=format&fit=crop&w=1200&q=80'
+            'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80'
         ],
         featured: true,
         completionDate: '2026-02-14'
