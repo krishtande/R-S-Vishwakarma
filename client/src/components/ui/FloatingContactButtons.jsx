@@ -9,7 +9,7 @@ import {
 const FloatingContactButtons = () => {
   return (
     <div
-      className="fixed bottom-20 right-3.5 md:bottom-8 md:right-8 z-40 flex flex-col items-end gap-2.5 md:gap-3 pointer-events-none"
+      className="fixed bottom-24 right-3.5 md:bottom-8 md:right-8 z-40 flex flex-col items-end gap-2.5 md:gap-3 pointer-events-none"
       aria-label="Quick Contact Actions"
     >
       {/* Floating Call Now Button */}

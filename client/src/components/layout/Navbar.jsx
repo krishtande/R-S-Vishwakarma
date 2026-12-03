@@ -81,12 +81,12 @@ const Navbar = () => {
     <nav className={`fixed w-full z-50 transition-all duration-500 ${isSolid ? 'bg-white/70 backdrop-blur-xl shadow-lg shadow-gray-200/20 py-4 border-b border-white/50' : 'bg-gradient-to-b from-dark/60 to-transparent py-6'}`}>
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
-        <Link to="/" className={`font-heading font-bold flex items-center gap-2 transition-colors duration-300 ${isSolid ? 'text-primary' : 'text-white drop-shadow-md'}`}>
-          <span className="text-xl sm:text-2xl md:text-3xl tracking-tight">R. S. Vishwakarma & Co.</span>
+        <Link to="/" className={`font-heading font-bold flex items-center gap-2 transition-colors duration-300 shrink-0 whitespace-nowrap ${isSolid ? 'text-primary' : 'text-white drop-shadow-md'}`}>
+          <span className="text-lg sm:text-xl lg:text-2xl tracking-tight">R. S. Vishwakarma &amp; Co.</span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-7">
           {navLinks.map((link) => (
             <Link key={link.name} to={link.path} className={`font-medium relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:transition-all after:duration-300 hover:after:w-full transition-colors ${isSolid ? 'text-text hover:text-primary after:bg-primary' : 'text-white hover:text-white after:bg-accent drop-shadow-md'}`}>
               {link.name}
@@ -198,7 +198,7 @@ const Navbar = () => {
             </AnimatePresence>
           </div>
           <MagneticButton>
-            <Link to="/quote" className={`px-6 py-2.5 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 block ${isSolid ? 'bg-primary text-white hover:bg-dark shadow-primary/20' : 'bg-white text-dark hover:bg-accent hover:text-white shadow-black/20'}`}>
+            <Link to="/quote" className={`px-5 lg:px-6 py-2.5 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 block whitespace-nowrap ${isSolid ? 'bg-primary text-white hover:bg-dark shadow-primary/20' : 'bg-white text-dark hover:bg-accent hover:text-white shadow-black/20'}`}>
               Get Quote
             </Link>
           </MagneticButton>

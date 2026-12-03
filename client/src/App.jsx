@@ -83,7 +83,7 @@ function AppContent() {
   }, [location.pathname]);
 
   return (
-    <div className="flex flex-col min-h-screen relative">
+    <div className="flex flex-col min-h-screen relative overflow-x-clip">
       <ScrollProgress />
       <BackgroundGlow />
       {!isAdminRoute && <Navbar />}

@@ -131,7 +131,6 @@ const LazyProjectImage = ({ src, alt, className = '' }) => {
   const [imgSrc, setImgSrc] = useState(src || FALLBACK_PROJECT_IMAGE);
 
   useEffect(() => {
-    setLoaded(false);
     setImgSrc(src || FALLBACK_PROJECT_IMAGE);
   }, [src]);
 
@@ -140,7 +139,7 @@ const LazyProjectImage = ({ src, alt, className = '' }) => {
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gray-200 animate-pulse"
+          className="absolute inset-0 bg-gray-800/40 animate-pulse pointer-events-none"
         />
       )}
       <img
@@ -156,9 +155,7 @@ const LazyProjectImage = ({ src, alt, className = '' }) => {
             setLoaded(true);
           }
         }}
-        className={`${className} transition-opacity duration-500 ${
-          loaded ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={className}
       />
     </>
   );
