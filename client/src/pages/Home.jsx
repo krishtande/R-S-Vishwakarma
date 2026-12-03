@@ -1,14 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ShieldCheck, PenTool, Truck, Clock, Wrench, Star, Quote, MessageSquare, ThumbsUp, ArrowUpRight } from 'lucide-react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay, EffectFade, EffectCoverflow } from 'swiper/modules';
+import { ArrowRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/effect-fade';
-import 'swiper/css/effect-coverflow';
 import HeroSection from '../components/home/HeroSection';
 import ServicesSection from '../components/home/ServicesSection';
 import InteractiveTimeline from '../components/home/InteractiveTimeline';
@@ -20,57 +13,23 @@ import FinishExplorer from '../components/home/FinishExplorer';
 import MaterialComparison from '../components/home/MaterialComparison';
 import LuxuryBrandsSlider from '../components/home/LuxuryBrandsSlider';
 import BeforeAfterSlider from '../components/home/BeforeAfterSlider';
+import CustomerReviewsSection from '../components/home/CustomerReviewsSection';
 
 const Home = () => {
-  const [testimonials, setTestimonials] = useState([]);
-  
-  const fallbackTestimonials = [
-    {
-      _id: 't1',
-      clientName: 'Aarav Singhania',
-      role: 'Homeowner, Mumbai',
-      rating: 5,
-      content: "The craftsmanship is absolutely unparalleled. They transformed our bare apartment into a luxurious haven. Every piece of furniture tells a story of dedication and precision."
-    },
-    {
-      _id: 't2',
-      clientName: 'Nisha Desai',
-      role: 'Interior Designer',
-      rating: 5,
-      content: "As a designer, I am extremely particular about finishes and proportions. R.S. Vishwakarma & Company didn't just meet my expectations; they exceeded them. Their bespoke woodwork is world-class."
-    },
-    {
-      _id: 't3',
-      clientName: 'Vikram Mehta',
-      role: 'Corporate Director',
-      rating: 5,
-      content: "We hired them for our executive boardrooms. The premium teak tables and custom wall paneling completely elevated the professional ambiance of our workspace. Flawless execution."
-    },
-    {
-      _id: 't4',
-      clientName: 'Priya Sharma',
-      role: 'Boutique Hotel Owner',
-      rating: 5,
-      content: "Their attention to detail is what sets them apart. From the magnificent reception desk to the intricate lounge seating, everything was tailored perfectly to our luxury theme."
-    }
-  ];
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [featuredProjects, setFeaturedProjects] = useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [testiRes, prodRes, projRes] = await Promise.all([
-          fetch('/api/testimonials'),
+        const [prodRes, projRes] = await Promise.all([
           fetch('/api/products'),
           fetch('/api/projects')
         ]);
 
-        const testiData = await testiRes.json();
         const prodData = await prodRes.json();
         const projData = await projRes.json();
 
-        if (testiData.success) setTestimonials(testiData.data);
         if (prodData.success) {
           const featuredProd = prodData.data.filter(p => p.featured);
           setFeaturedProducts(featuredProd.length > 0 ? featuredProd.slice(0, 6) : prodData.data.slice(0, 6));
@@ -85,11 +44,6 @@ const Home = () => {
     };
     fetchData();
   }, []);
-
-  const fadeUpVariant = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0 }
-  };
 
   return (
     <div className="w-full overflow-hidden bg-bg relative">
@@ -307,61 +261,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 8. TESTIMONIALS - Frosted Glass Coverflow */}
-      <section className="py-32 bg-bg relative overflow-hidden">
-        <div className="container mx-auto px-6 md:px-12 relative z-10">
-          <div className="text-center mb-20">
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">Testimonials</h4>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark">Client <span className="italic font-light text-primary">Experiences</span></h2>
-          </div>
-
-          <Swiper
-            modules={[Pagination, Autoplay, EffectCoverflow]}
-            effect="coverflow"
-            grabCursor={true}
-            centeredSlides={true}
-            slidesPerView="auto"
-            coverflowEffect={{
-              rotate: 5,
-              stretch: 0,
-              depth: 200,
-              modifier: 1,
-              slideShadows: false,
-            }}
-            pagination={{ clickable: true, dynamicBullets: true }}
-            autoplay={{ delay: 5000, disableOnInteraction: false }}
-            className="testimonials-swiper !pb-24"
-          >
-            {(testimonials.length > 0 ? testimonials : fallbackTestimonials).map((t) => (
-              <SwiperSlide key={t._id} className="max-w-2xl w-full">
-                <div className="bg-white/60 backdrop-blur-3xl p-12 md:p-16 rounded-[3rem] shadow-xl border border-white h-full flex flex-col relative overflow-hidden group hover:shadow-2xl transition-all duration-700">
-                  <div className="absolute -top-10 -right-10 text-primary/5 group-hover:text-accent/10 transition-colors duration-700">
-                    <Quote size={180} />
-                  </div>
-                  
-                  <div className="flex text-accent mb-8 relative z-10">
-                    {[...Array(t.rating)].map((_, idx) => (
-                      <Star key={idx} size={24} fill="currentColor" className="mr-1 drop-shadow-sm" />
-                    ))}
-                  </div>
-                  
-                  <p className="text-gray-700 mb-12 italic flex-1 text-2xl md:text-3xl leading-snug font-heading relative z-10">"{t.content}"</p>
-                  
-                  <div className="flex items-center gap-6 relative z-10">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-dark to-primary flex items-center justify-center font-bold text-white text-2xl shadow-lg border border-white">
-                      {t.clientName.charAt(0)}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-dark text-xl tracking-wide">{t.clientName}</h4>
-                      <span className="text-sm text-gray-500 uppercase tracking-widest">{t.role}</span>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-      </section>
+      {/* 8. CUSTOMER REVIEWS SLIDER */}
+      <CustomerReviewsSection />
 
       {/* 9. TEAM SECTION */}
       <TeamSection />
