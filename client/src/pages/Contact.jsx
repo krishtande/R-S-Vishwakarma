@@ -9,6 +9,8 @@ import {
   AlertCircle,
   MessageCircle,
   Building,
+  Clock,
+  Navigation,
 } from 'lucide-react';
 import {
   CONTACT_CONFIG,
@@ -157,15 +159,15 @@ const Contact = () => {
   const contactCards = [
     {
       icon: <Building size={28} />,
-      title: 'Office',
-      desc: 'B11 bhulabhai park 3, Mansarovar road, ioc road, chandkheda, Ahmedabad 382424',
-      link: 'https://www.google.com/maps/search/?api=1&query=B11+bhulabhai+park+3,+Mansarovar+road,+ioc+road,+chandkheda,+Ahmedabad+382424',
+      title: CONTACT_CONFIG.office.label,
+      desc: CONTACT_CONFIG.office.address,
+      link: CONTACT_CONFIG.office.mapUrl,
     },
     {
       icon: <MapPin size={28} />,
-      title: 'Workshop',
-      desc: 'Survey No.311/2, Nr. Madhav Homes & Nr. Small Under Pass, Sardar Patel Ring Rd, Zundal, Gujarat 382424',
-      link: 'https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424',
+      title: CONTACT_CONFIG.workshop.label,
+      desc: CONTACT_CONFIG.workshop.address,
+      link: CONTACT_CONFIG.workshop.mapUrl,
     },
     {
       icon: <Phone size={28} />,
@@ -184,6 +186,12 @@ const Contact = () => {
       title: 'Email Us',
       desc: `${CONTACT_CONFIG.email}\nWe reply within 24 hours`,
       link: `mailto:${CONTACT_CONFIG.email}`,
+    },
+    {
+      icon: <Clock size={28} />,
+      title: 'Working Hours',
+      desc: `${CONTACT_CONFIG.workingHours.days}\n${CONTACT_CONFIG.workingHours.holiday}`,
+      link: '#contact-locations-map',
     },
   ];
 
@@ -260,18 +268,22 @@ const Contact = () => {
               <h3 className="text-2xl sm:text-3xl font-heading font-bold mb-2 sm:mb-4 drop-shadow-md text-white">
                 Visit Our Workshop
               </h3>
-              <p className="text-gray-200 text-xs sm:text-sm font-light leading-relaxed max-w-sm mb-6 drop-shadow-md">
+              <p className="text-gray-200 text-xs sm:text-sm font-light leading-relaxed max-w-sm mb-4 drop-shadow-md">
                 Experience the texture, smell the rich teak wood, and see the
                 masterful joints up close. A picture speaks a thousand words,
                 but feeling is believing.
               </p>
+              <p className="text-accent text-xs font-semibold mb-6 flex items-center gap-2 drop-shadow-sm">
+                <Clock size={14} className="shrink-0" />
+                <span>{CONTACT_CONFIG.workingHours.summary}</span>
+              </p>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424"
+                href={CONTACT_CONFIG.workshop.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white/20 backdrop-blur-md border border-white/30 hover:bg-white hover:text-dark text-white w-max px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-500 shadow-lg"
+                className="bg-white/20 backdrop-blur-md border border-white/30 hover:bg-white hover:text-dark text-white w-max px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-500 shadow-lg inline-flex items-center gap-2"
               >
-                Get Directions
+                <Navigation size={14} /> Get Directions
               </a>
             </div>
           </div>
@@ -475,64 +487,92 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* Interactive Location Map Section */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <div className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
-            <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-accent">
-                  Head Office
-                </p>
-                <h4 className="text-lg font-heading font-bold text-dark">
-                  Chandkheda, Ahmedabad
-                </h4>
-              </div>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=B11+bhulabhai+park+3,+Mansarovar+road,+ioc+road,+chandkheda,+Ahmedabad+382424"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-primary hover:text-accent uppercase tracking-wider"
-              >
-                Open Map
-              </a>
-            </div>
-            <iframe
-              title="R. S. Vishwakarma Head Office Map"
-              src="https://maps.google.com/maps?q=B11%20Bhulabhai%20Park%203%2C%20Chandkheda%2C%20Ahmedabad%20382424&t=&z=14&ie=UTF8&iwloc=&output=embed"
-              className="w-full h-64 sm:h-72 border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+        {/* Interactive Office & Workshop Google Map Section */}
+        <section
+          id="contact-locations-map"
+          aria-labelledby="locations-heading"
+          className="mt-14 sm:mt-20"
+        >
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2">
+              Visit Us in Person
+            </p>
+            <h2
+              id="locations-heading"
+              className="text-2xl sm:text-4xl font-heading font-bold text-dark mb-2"
+            >
+              Office &amp; Workshop Locations
+            </h2>
+            <p className="text-gray-500 text-sm sm:text-base font-light">
+              {CONTACT_CONFIG.workingHours.days} &bull;{' '}
+              <span className="font-medium text-primary">
+                {CONTACT_CONFIG.workingHours.holiday}
+              </span>
+            </p>
           </div>
 
-          <div className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100">
-            <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-accent">
-                  Manufacturing Workshop
-                </p>
-                <h4 className="text-lg font-heading font-bold text-dark">
-                  Zundal, Sardar Patel Ring Rd
-                </h4>
-              </div>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-primary hover:text-accent uppercase tracking-wider"
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+            {[CONTACT_CONFIG.office, CONTACT_CONFIG.workshop].map((loc) => (
+              <div
+                key={loc.label}
+                className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col"
               >
-                Open Map
-              </a>
-            </div>
-            <iframe
-              title="R. S. Vishwakarma Workshop Map"
-              src="https://maps.google.com/maps?q=Sardar%20Patel%20Ring%20Rd%2C%20Zundal%2C%20Gujarat%20382424&t=&z=14&ie=UTF8&iwloc=&output=embed"
-              className="w-full h-64 sm:h-72 border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+                <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-accent">
+                      {loc.label}
+                    </p>
+                    <h4 className="text-xl font-heading font-bold text-dark">
+                      {loc.shortName}
+                    </h4>
+                  </div>
+                  <a
+                    href={loc.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark hover:bg-primary text-white text-xs font-bold uppercase tracking-wider transition-colors shrink-0 shadow-sm"
+                  >
+                    <Navigation size={13} /> Get Directions
+                  </a>
+                </div>
+
+                <iframe
+                  title={`${CONTACT_CONFIG.companyName} ${loc.label} Map`}
+                  src={loc.embedUrl}
+                  className="w-full h-64 sm:h-72 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+
+                <div className="p-5 sm:p-6 space-y-3.5 text-sm bg-white mt-auto border-t border-gray-100">
+                  <div className="flex items-start gap-3">
+                    <MapPin
+                      size={18}
+                      className="text-accent shrink-0 mt-0.5"
+                    />
+                    <p className="text-gray-700 leading-relaxed font-normal">
+                      {loc.address}
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Clock
+                      size={18}
+                      className="text-accent shrink-0 mt-0.5"
+                    />
+                    <div>
+                      <p className="text-dark font-semibold">
+                        {CONTACT_CONFIG.workingHours.days}
+                      </p>
+                      <p className="text-xs text-primary font-medium mt-0.5">
+                        {CONTACT_CONFIG.workingHours.holiday}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

@@ -176,8 +176,8 @@ const Navbar = () => {
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
                         <MapPin size={16} className="text-accent mt-0.5 flex-shrink-0" />
-                        <a href="https://www.google.com/maps/search/?api=1&query=B11+bhulabhai+park+3,+Mansarovar+road,+ioc+road,+chandkheda,+Ahmedabad+382424" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 hover:text-primary transition-colors leading-relaxed">
-                          B11 bhulabhai park 3, Mansarovar road, ioc road, chandkheda, Ahmedabad 382424
+                        <a href={CONTACT_CONFIG.office.mapUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 hover:text-primary transition-colors leading-relaxed">
+                          {CONTACT_CONFIG.office.address}
                         </a>
                       </div>
                       <div className="flex items-center gap-3">

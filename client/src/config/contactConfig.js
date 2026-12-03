@@ -1,16 +1,35 @@
 /**
-* Centralized Contact Configuration for R.S. Vishwakarma & Company
-*
-* Update PRIMARY_PHONE (or SECONDARY_PHONE / COMPANY_EMAIL) here in one place
-* to update Call Now links, floating WhatsApp buttons, Header, Footer,
-* Contact cards, Service/Legal pages, and Product/Project WhatsApp inquiries.
-*/
+ * Centralized Contact, Location & Working Hours Configuration
+ * for R.S. Vishwakarma & Company
+ *
+ * Update phone numbers, email, addresses, Google Maps links, embed URLs,
+ * and working hours here in one place to update every page and component.
+ */
 
 const PRIMARY_PHONE = '+91 8808728154';
 const SECONDARY_PHONE = '+91 9925482498';
 const COMPANY_EMAIL = 'Rsvishwakarmacompany@gmail.com';
 const DEFAULT_WHATSAPP_MESSAGE =
   'Hello R.S. Vishwakarma & Company! I would like to inquire about your furniture and interior design services.';
+
+const OFFICE_ADDRESS =
+  'B11 Bhulabhai Park 3, Mansarovar Road, IOC Road, Chandkheda, Ahmedabad 382424';
+const OFFICE_MAP_URL = 'https://maps.app.goo.gl/c7BTm2mbSACFJZNY9';
+const OFFICE_MAP_EMBED_URL =
+  'https://maps.google.com/maps?q=B11%20Bhulabhai%20Park%203%2C%20Chandkheda%2C%20Ahmedabad%20382424&t=&z=14&ie=UTF8&iwloc=&output=embed';
+
+const WORKSHOP_ADDRESS =
+  'Survey No.311/2, Nr. Madhav Homes & Nr. Small Under Pass, Sardar Patel Ring Rd, Zundal, Gujarat 382424';
+const WORKSHOP_MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424';
+const WORKSHOP_MAP_EMBED_URL =
+  'https://maps.google.com/maps?q=Sardar%20Patel%20Ring%20Rd%2C%20Zundal%2C%20Gujarat%20382424&t=&z=14&ie=UTF8&iwloc=&output=embed';
+
+const WORKING_HOURS = {
+  days: 'Monday – Sunday (Open on Sundays)',
+  holiday: 'Closed only on Amavas (New Moon Day)',
+  summary: 'Open All Days (Mon – Sun) · Holiday on Amavas',
+};
 
 const sanitizeTel = (phone) => String(phone || '').replace(/[^\d+]/g, '');
 
@@ -30,6 +49,21 @@ export const CONTACT_CONFIG = {
   whatsappNumber: extractWhatsappDigits(PRIMARY_PHONE),
   defaultWhatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
   email: COMPANY_EMAIL,
+  office: {
+    label: 'Head Office',
+    shortName: 'Chandkheda, Ahmedabad',
+    address: OFFICE_ADDRESS,
+    mapUrl: OFFICE_MAP_URL,
+    embedUrl: OFFICE_MAP_EMBED_URL,
+  },
+  workshop: {
+    label: 'Manufacturing Workshop',
+    shortName: 'Zundal, Sardar Patel Ring Rd',
+    address: WORKSHOP_ADDRESS,
+    mapUrl: WORKSHOP_MAP_URL,
+    embedUrl: WORKSHOP_MAP_EMBED_URL,
+  },
+  workingHours: WORKING_HOURS,
 };
 
 /**

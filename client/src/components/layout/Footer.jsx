@@ -16,7 +16,7 @@ const Footer = () => {
             <a href={getTelHref()} aria-label="Call R.S. Vishwakarma & Company" title={`Call ${CONTACT_CONFIG.primaryPhoneDisplay}`} className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Phone size={18} /></a>
             <a href={getWhatsAppHref()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat" title="WhatsApp Chat" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MessageCircle size={18} /></a>
             <a href={`mailto:${CONTACT_CONFIG.email}`} aria-label="Email Us" title={`Email ${CONTACT_CONFIG.email}`} className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><Mail size={18} /></a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424" target="_blank" rel="noopener noreferrer" aria-label="Workshop Directions" title="Workshop Map" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MapPin size={18} /></a>
+            <a href={CONTACT_CONFIG.workshop.mapUrl} target="_blank" rel="noopener noreferrer" aria-label="Workshop Directions" title="Workshop Map" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><MapPin size={18} /></a>
           </div>
         </div>
 
@@ -51,11 +51,11 @@ const Footer = () => {
           <ul className="space-y-4 text-gray-400">
             <li className="flex items-start gap-3">
               <Building className="text-accent mt-1 flex-shrink-0" size={20} />
-              <a href="https://www.google.com/maps/search/?api=1&query=B11+bhulabhai+park+3,+Mansarovar+road,+ioc+road,+chandkheda,+Ahmedabad+382424" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Office: B11 bhulabhai park 3, Mansarovar road, ioc road, chandkheda, Ahmedabad 382424</a>
+              <a href={CONTACT_CONFIG.office.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Office: {CONTACT_CONFIG.office.address}</a>
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="text-accent mt-1 flex-shrink-0" size={20} />
-              <a href="https://www.google.com/maps/search/?api=1&query=Survey+No.311/2,+Nr.+Madhav+Homes+%26+Nr.+Small+Under+Pass,+Sardar+Patel+Ring+Rd,+Zundal,+Gujarat+382424" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Workshop: Survey No.311/2, Nr. Madhav Homes & Nr. Small Under Pass, Sardar Patel Ring Rd, Zundal, Gujarat 382424</a>
+              <a href={CONTACT_CONFIG.workshop.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Workshop: {CONTACT_CONFIG.workshop.address}</a>
             </li>
             <li className="flex items-center gap-3">
               <Phone className="text-accent flex-shrink-0" size={20} />

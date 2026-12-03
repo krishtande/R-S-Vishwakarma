@@ -56,7 +56,7 @@ const TermsOfService = () => {
           <div className="bg-bg rounded-2xl p-6 flex items-start gap-3 text-sm text-gray-600 border border-gray-200/70">
             <MapPin size={18} className="text-accent mt-0.5 shrink-0" />
             <span>
-              Office: B11 Bhulabhai Park 3, Mansarovar Road, IOC Road, Chandkheda, Ahmedabad 382424 · Workshop: Survey No.311/2, Sardar Patel Ring Rd, Zundal, Gujarat 382424
+              Office: {CONTACT_CONFIG.office.address} · Workshop: {CONTACT_CONFIG.workshop.address}
             </span>
           </div>
         </motion.div>
