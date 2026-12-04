@@ -29,11 +29,11 @@ const AdminLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Strictly verify HttpOnly session cookie on mount before rendering admin workspace
+  // Strictly verify HttpOnly session cookie on mount before rendering admin workspace (uses 200 config check to prevent 401 console noise)
   useEffect(() => {
     let active = true;
 
-    fetch(getApiUrl('/api/auth/verify'), {
+    fetch(getApiUrl('/api/auth/config'), {
       credentials: 'include',
     })
       .then(async (res) => {
@@ -43,8 +43,8 @@ const AdminLayout = () => {
           return;
         }
         const data = await parseJsonSafe(res);
-        if (active && data?.success) {
-          setAdminUser(data.user || null);
+        if (active && data?.success && data.authenticated && data.user) {
+          setAdminUser(data.user);
           setAuthState('authenticated');
         } else if (active) {
           navigate('/admin', { replace: true });

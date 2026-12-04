@@ -106,30 +106,25 @@ const AdminLogin = () => {
 
   const otpInputRefs = useRef([]);
 
-  // Redirect if session cookie is already active & fetch public auth config
+  // Redirect if session cookie is already active & fetch public auth config cleanly without 401 console noise
   useEffect(() => {
     let active = true;
-
-    fetch(getApiUrl('/api/auth/verify'), { credentials: 'include' })
-      .then((res) => {
-        if (active && res.ok) {
-          navigate('/admin/dashboard', { replace: true });
-        }
-      })
-      .catch(() => {});
 
     fetch(getApiUrl('/api/auth/config'), { credentials: 'include' })
       .then((res) => (res.ok ? parseJsonSafe(res) : null))
       .then((data) => {
-        if (active && data?.success) {
-          const resolvedId = (envGoogleClientId || data.googleClientId || '').trim();
-          setAuthConfig({
-            googleEnabled: Boolean(resolvedId),
-            googleClientId: resolvedId,
-            emailRecoveryEnabled: Boolean(data.emailRecoveryEnabled),
-            minPasswordLength: data.minPasswordLength || 8,
-          });
+        if (!active || !data?.success) return;
+        if (data.authenticated) {
+          navigate('/admin/dashboard', { replace: true });
+          return;
         }
+        const resolvedId = (envGoogleClientId || data.googleClientId || '').trim();
+        setAuthConfig({
+          googleEnabled: Boolean(resolvedId),
+          googleClientId: resolvedId,
+          emailRecoveryEnabled: Boolean(data.emailRecoveryEnabled),
+          minPasswordLength: data.minPasswordLength || 8,
+        });
       })
       .catch(() => {});
 

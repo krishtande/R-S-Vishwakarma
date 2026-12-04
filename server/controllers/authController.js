@@ -9,6 +9,10 @@ import {
   constantTimeEqual,
 } from '../utils/cookies.js';
 import {
+  extractTokenFromRequest,
+  verifyAdminTokenPayload,
+} from '../middleware/authMiddleware.js';
+import {
   isEmailServiceConfigured,
   sendPasswordResetOtpEmail,
 } from '../utils/sendEmail.js';
@@ -66,15 +70,33 @@ const issueAdminSessionCookie = (req, res, account, rememberMe = false) => {
   return sessionUser;
 };
 
-// @desc    Public auth capability metadata (never exposes secrets or admin emails)
+// @desc    Public auth capability metadata + non-blocking session check (never leaks user info unauthenticated)
 // @route   GET /api/auth/config
 // @access  Public
-export const getAuthConfig = (req, res) => {
+export const getAuthConfig = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
 
+  let authenticated = false;
+  let user = null;
+  try {
+    const token = extractTokenFromRequest(req);
+    if (token) {
+      const resolvedUser = await verifyAdminTokenPayload(token);
+      if (resolvedUser && resolvedUser.role === 'admin') {
+        authenticated = true;
+        user = resolvedUser;
+      }
+    }
+  } catch {
+    authenticated = false;
+    user = null;
+  }
+
   return res.json({
     success: true,
+    authenticated,
+    ...(user ? { user } : {}),
     googleEnabled: Boolean(googleClientId),
     googleClientId,
     emailRecoveryEnabled: isEmailServiceConfigured(),

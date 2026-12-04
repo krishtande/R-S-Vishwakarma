@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -103,7 +103,7 @@ function AppContent() {
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/admin" element={<AdminLogin />} />
-              <Route path="/admin/*" element={<AdminLayout />}>
+              <Route path="/admin" element={<AdminLayout />}>
                 <Route path="dashboard" element={<Dashboard />} />
                 <Route path="services" element={<ManageServices />} />
                 <Route path="products" element={<ManageProducts />} />
@@ -116,6 +116,7 @@ function AppContent() {
                 <Route path="employees" element={<ManageEmployees />} />
                 <Route path="blogs" element={<ManageBlogs />} />
                 <Route path="security" element={<AdminSecurity />} />
+                <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
               </Route>
             </Routes>
           </Suspense>
