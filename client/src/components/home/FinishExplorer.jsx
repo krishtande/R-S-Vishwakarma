@@ -21,10 +21,10 @@ const FinishExplorer = () => {
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
           <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.finishes.badge')}</h4>
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-6">
-            {t('home.finishes.titleStart')} <span className="italic font-light text-primary">{t('home.finishes.titleAccent')}</span>
+          <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
+            {t('home.finishes.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.finishes.titleAccent')}</span>
           </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg font-light">
+          <p className="text-gray-500 dark:text-[#A9A197] max-w-2xl mx-auto text-lg font-light">
             {t('home.finishes.subtitle')}
           </p>
         </div>

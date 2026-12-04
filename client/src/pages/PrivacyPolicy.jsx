@@ -21,17 +21,17 @@ const PrivacyPolicy = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100 space-y-8"
+          className="bg-white dark:bg-[#1B1714] rounded-3xl p-8 md:p-12 shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10 space-y-8"
         >
-          <div className="flex items-center gap-3 text-primary font-semibold text-sm border-b border-gray-100 pb-6">
+          <div className="flex items-center gap-3 text-primary dark:text-accent font-semibold text-sm border-b border-gray-100 dark:border-white/10 pb-6">
             <ShieldCheck className="text-accent shrink-0" size={22} />
             <span>{t('legal.privacy.lastUpdated', { year: new Date().getFullYear() })}</span>
           </div>
 
           {sections.map((section) => (
             <div key={section.title} className="space-y-2">
-              <h2 className="text-2xl font-heading font-bold text-dark">{section.title}</h2>
-              <p className="text-gray-600 leading-relaxed font-light">
+              <h2 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6]">{section.title}</h2>
+              <p className="text-gray-600 dark:text-[#B5ADA3] leading-relaxed font-light">
                 {section.body
                   .replace('{email}', CONTACT_CONFIG.email)
                   .replace('{phone}', CONTACT_CONFIG.primaryPhoneDisplay)}
@@ -39,16 +39,16 @@ const PrivacyPolicy = () => {
             </div>
           ))}
 
-          <div className="bg-bg rounded-2xl p-6 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center border border-gray-200/70">
-            <div className="flex items-center gap-3 text-sm text-dark font-medium">
+          <div className="bg-bg dark:bg-[#161311] rounded-2xl p-6 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center border border-gray-200/70 dark:border-white/10">
+            <div className="flex items-center gap-3 text-sm text-dark dark:text-[#F5EFE6] font-medium">
               <Mail size={18} className="text-accent" />
-              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-primary transition-colors">
+              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-primary dark:hover:text-accent transition-colors">
                 {CONTACT_CONFIG.email}
               </a>
             </div>
-            <div className="flex items-center gap-3 text-sm text-dark font-medium">
+            <div className="flex items-center gap-3 text-sm text-dark dark:text-[#F5EFE6] font-medium">
               <Phone size={18} className="text-accent" />
-              <a href={getTelHref()} className="hover:text-primary transition-colors">
+              <a href={getTelHref()} className="hover:text-primary dark:hover:text-accent transition-colors">
                 {CONTACT_CONFIG.primaryPhoneDisplay}
               </a>
             </div>

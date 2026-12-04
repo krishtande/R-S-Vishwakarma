@@ -65,7 +65,7 @@ const Blogs = () => {
       <div className="container mx-auto px-6 md:px-12 mt-20">
         {loading ? (
           <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary"></div>
+            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary dark:border-accent"></div>
           </div>
         ) : blogs.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -78,7 +78,7 @@ const Blogs = () => {
               return (
                 <div 
                   key={blog._id} 
-                  className="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 group hover:shadow-xl transition-all duration-500 flex flex-col"
+                  className="bg-white dark:bg-[#1B1714] rounded-3xl overflow-hidden shadow-sm dark:shadow-black/40 border border-gray-100 dark:border-white/10 group hover:shadow-xl transition-all duration-500 flex flex-col"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div className="relative h-64 overflow-hidden">
@@ -89,11 +89,11 @@ const Blogs = () => {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                       />
                     ) : (
-                      <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-                        <BookOpen size={48} className="text-gray-300" />
+                      <div className="w-full h-full bg-gray-100 dark:bg-[#241F1B] flex items-center justify-center">
+                        <BookOpen size={48} className="text-gray-300 dark:text-white/20" />
                       </div>
                     )}
-                    <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-primary flex items-center gap-1 shadow-sm">
+                    <div className="absolute top-4 left-4 bg-white/90 dark:bg-[#1B1714]/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-primary dark:text-accent flex items-center gap-1 shadow-sm border border-transparent dark:border-white/10">
                       <Calendar size={12} />
                       {new Date(blog.createdAt).toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </div>
@@ -109,24 +109,24 @@ const Blogs = () => {
                     </div>
                     
                     <Link to={`/blogs/${blog.slug || blog._id}`} className="inline-block">
-                      <h3 className="text-2xl font-heading font-bold text-dark mb-4 leading-tight group-hover:text-primary transition-colors line-clamp-2">
+                      <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4 leading-tight group-hover:text-primary dark:group-hover:text-accent transition-colors line-clamp-2">
                         {title}
                       </h3>
                     </Link>
                     
-                    <p className="text-gray-500 mb-6 line-clamp-3 leading-relaxed font-light">
+                    <p className="text-gray-500 dark:text-[#A9A197] mb-6 line-clamp-3 leading-relaxed font-light">
                       {excerpt}
                     </p>
                     
-                    <div className="mt-auto pt-6 border-t border-gray-100 flex justify-between items-center">
-                      <div className="flex items-center gap-2 text-sm text-gray-500 font-medium">
-                        <User size={16} className="text-gray-400" />
+                    <div className="mt-auto pt-6 border-t border-gray-100 dark:border-white/10 flex justify-between items-center">
+                      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-[#A9A197] font-medium">
+                        <User size={16} className="text-gray-400 dark:text-[#8E857B]" />
                         {author}
                       </div>
                       
                       <Link 
                         to={`/blogs/${blog.slug || blog._id}`} 
-                        className="flex items-center gap-1 text-sm font-bold text-dark group-hover:text-primary transition-colors"
+                        className="flex items-center gap-1 text-sm font-bold text-dark dark:text-[#F5EFE6] group-hover:text-primary dark:group-hover:text-accent transition-colors"
                       >
                         {t('blogs.readMore')} <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                       </Link>
@@ -137,10 +137,10 @@ const Blogs = () => {
             })}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm">
-            <BookOpen size={64} className="mx-auto text-gray-200 mb-4" />
-            <h3 className="text-2xl font-heading font-bold text-dark mb-2">{t('blogs.noArticlesTitle')}</h3>
-            <p className="text-gray-500 max-w-md mx-auto">{t('blogs.noArticlesSubtitle')}</p>
+          <div className="text-center py-20 bg-white dark:bg-[#1B1714] rounded-3xl border border-gray-100 dark:border-white/10 shadow-sm">
+            <BookOpen size={64} className="mx-auto text-gray-200 dark:text-white/15 mb-4" />
+            <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">{t('blogs.noArticlesTitle')}</h3>
+            <p className="text-gray-500 dark:text-[#A9A197] max-w-md mx-auto">{t('blogs.noArticlesSubtitle')}</p>
           </div>
         )}
       </div>

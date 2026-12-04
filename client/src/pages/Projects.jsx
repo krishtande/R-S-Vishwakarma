@@ -335,17 +335,17 @@ const Projects = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl md:text-7xl font-heading font-bold text-dark mb-4 sm:mb-6 leading-tight"
+            className="text-3xl sm:text-5xl md:text-7xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4 sm:mb-6 leading-tight"
           >
             {t('projects.titleStart')}{' '}
-            <span className="italic font-light text-primary">{t('projects.titleAccent')}</span>
+            <span className="italic font-light text-primary dark:text-accent">{t('projects.titleAccent')}</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-gray-500 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-gray-500 dark:text-[#A9A197] text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed"
           >
             {t('projects.pageSubtitle')}
           </motion.p>
@@ -371,16 +371,16 @@ const Projects = () => {
                   aria-pressed={isActive}
                   className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-300 cursor-pointer flex items-center gap-2 ${
                     isActive
-                      ? 'bg-dark text-white border-dark shadow-lg shadow-dark/20'
-                      : 'bg-white text-gray-600 border-gray-200 hover:border-primary hover:text-dark'
+                      ? 'bg-dark dark:bg-accent text-white dark:text-dark border-dark dark:border-accent shadow-lg shadow-dark/20 dark:shadow-black/30'
+                      : 'bg-white dark:bg-[#1B1714] text-gray-600 dark:text-[#D4CCC2] border-gray-200 dark:border-white/10 hover:border-primary dark:hover:border-accent hover:text-dark dark:hover:text-[#F5EFE6]'
                   }`}
                 >
                   <span>{t(`projects.categories.${cat}`, cat)}</span>
                   <span
                     className={`text-[11px] px-1.5 py-0.5 rounded-full ${
                       isActive
-                        ? 'bg-white/20 text-accent'
-                        : 'bg-bg text-gray-500'
+                        ? 'bg-white/20 dark:bg-dark/15 text-accent dark:text-dark'
+                        : 'bg-bg dark:bg-[#241F1B] text-gray-500 dark:text-[#A9A197]'
                     }`}
                   >
                     {count}
@@ -392,7 +392,7 @@ const Projects = () => {
 
           {activeMaterial && (
             <div className="flex items-center justify-center gap-3 flex-wrap">
-              <span className="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider border border-primary/20">
+              <span className="px-4 py-1.5 rounded-full bg-primary/10 dark:bg-accent/15 text-primary dark:text-accent text-xs font-bold uppercase tracking-wider border border-primary/20 dark:border-accent/30">
                 {t('projects.materialBadgeTemplate', {
                   material: t(
                     `projects.materialsMap.${activeMaterial}`,
@@ -403,7 +403,7 @@ const Projects = () => {
               <button
                 type="button"
                 onClick={() => setSearchParams({})}
-                className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-dark text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-full bg-white dark:bg-[#1B1714] border border-gray-200 dark:border-white/15 text-gray-700 dark:text-[#D4CCC2] hover:border-dark dark:hover:border-accent text-xs font-semibold transition-colors cursor-pointer"
               >
                 {t('projects.clearFilter')}
               </button>
@@ -420,22 +420,22 @@ const Projects = () => {
               {[1, 2, 3, 4, 5, 6].map((item) => (
                 <div
                   key={item}
-                  className="aspect-[4/3] bg-gray-200 animate-pulse rounded-3xl"
+                  className="aspect-[4/3] bg-gray-200 dark:bg-[#241F1B] animate-pulse rounded-3xl"
                 />
               ))}
             </div>
           ) : displayedProjects.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm max-w-xl mx-auto px-6">
-              <h3 className="text-2xl font-heading font-bold text-dark mb-2">
+            <div className="text-center py-16 bg-white dark:bg-[#1B1714] rounded-3xl border border-gray-100 dark:border-white/10 shadow-sm max-w-xl mx-auto px-6">
+              <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">
                 {t('projects.noProjectsTitle')}
               </h3>
-              <p className="text-gray-500 text-sm mb-6">
+              <p className="text-gray-500 dark:text-[#A9A197] text-sm mb-6">
                 {t('projects.noProjectsSubtitle')}
               </p>
               <button
                 type="button"
                 onClick={() => setSearchParams({})}
-                className="px-6 py-2.5 rounded-full bg-dark text-white text-sm font-semibold hover:bg-primary transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-dark dark:bg-accent text-white dark:text-dark text-sm font-semibold hover:bg-primary dark:hover:bg-white transition-colors cursor-pointer"
               >
                 {t('projects.showAllProjects')}
               </button>

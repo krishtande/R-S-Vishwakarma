@@ -201,12 +201,12 @@ const Products = () => {
     <div className="pt-24 pb-16 bg-bg min-h-screen">
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-4">{t('products.pageTitle')}</h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">{t('products.pageSubtitle')}</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4">{t('products.pageTitle')}</h1>
+          <p className="text-gray-600 dark:text-[#B5ADA3] max-w-2xl mx-auto">{t('products.pageSubtitle')}</p>
         </div>
 
         {/* Search & Filter Bar - Sticky Glassmorphism */}
-        <div className="bg-white/70 backdrop-blur-2xl p-4 md:p-6 rounded-3xl shadow-xl shadow-primary/5 border border-white/60 mb-12 sticky top-24 z-30 flex flex-col gap-4">
+        <div className="bg-white/70 dark:bg-[#1B1714]/85 backdrop-blur-2xl p-4 md:p-6 rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/40 border border-white/60 dark:border-white/10 mb-12 sticky top-24 z-30 flex flex-col gap-4">
           <div className="flex flex-col md:flex-row gap-6 justify-between items-center">
             <form onSubmit={handleSearch} className="relative w-full md:w-1/2">
               <input 
@@ -214,12 +214,12 @@ const Products = () => {
                 placeholder={t('products.searchPlaceholder')}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm"
+                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 text-dark dark:text-[#F5EFE6] placeholder:text-gray-400 dark:placeholder:text-[#8E857B] focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm"
                 autoComplete="off"
                 name="mainSearchInput"
               />
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-dark text-white px-6 py-2 rounded-xl text-sm font-bold tracking-wide hover:bg-accent hover:shadow-lg hover:shadow-accent/30 transition-all duration-300">
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#9C9389]" size={20} />
+              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-dark dark:bg-accent text-white dark:text-dark px-6 py-2 rounded-xl text-sm font-bold tracking-wide hover:bg-accent dark:hover:bg-white hover:shadow-lg hover:shadow-accent/30 transition-all duration-300">
                 {t('products.searchBtn')}
               </button>
             </form>
@@ -229,18 +229,18 @@ const Products = () => {
                 <select 
                   value={selectedCategory}
                   onChange={handleCategoryChange}
-                  className="w-full appearance-none pl-12 pr-8 py-4 rounded-2xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm font-medium text-dark cursor-pointer"
+                  className="w-full appearance-none pl-12 pr-8 py-4 rounded-2xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm font-medium text-dark dark:text-[#F5EFE6] cursor-pointer"
                 >
                   <option value="">{t('products.allCategories')}</option>
                   {categories.map(cat => (
                     <option key={cat._id} value={cat._id}>{t(`products.categories.${cat._id}`, cat.name)}</option>
                   ))}
                 </select>
-                <Filter className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={20} />
+                <Filter className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#9C9389] pointer-events-none" size={20} />
               </div>
               <button 
                 onClick={() => setShowFilters(!showFilters)}
-                className={`p-4 rounded-2xl border transition-all flex items-center justify-center shrink-0 ${showFilters ? 'bg-accent text-white border-accent shadow-lg shadow-accent/20' : 'bg-white/50 border-white text-gray-600 hover:bg-white hover:text-dark'}`}
+                className={`p-4 rounded-2xl border transition-all flex items-center justify-center shrink-0 ${showFilters ? 'bg-accent text-white dark:text-dark border-accent shadow-lg shadow-accent/20' : 'bg-white/50 dark:bg-[#241F1B] border-white dark:border-white/10 text-gray-600 dark:text-[#D4CCC2] hover:bg-white dark:hover:bg-[#2C2621] hover:text-dark dark:hover:text-[#F5EFE6]'}`}
                 title={t('products.advancedFiltersTitle')}
               >
                 <SlidersHorizontal size={20} />
@@ -256,30 +256,30 @@ const Products = () => {
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden"
               >
-                <div className="pt-4 mt-2 border-t border-gray-100 flex flex-wrap gap-4 items-end">
+                <div className="pt-4 mt-2 border-t border-gray-100 dark:border-white/10 flex flex-wrap gap-4 items-end">
                   <div>
-                    <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">{t('products.minPriceLabel')}</label>
+                    <label className="block text-xs font-bold text-gray-400 dark:text-[#9C9389] uppercase tracking-wider mb-2">{t('products.minPriceLabel')}</label>
                     <input 
                       type="number"
                       value={minPriceInput}
                       onChange={(e) => setMinPriceInput(e.target.value)}
                       placeholder={t('products.minPricePlaceholder')}
-                      className="w-32 px-4 py-3 rounded-xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all shadow-sm"
+                      className="w-32 px-4 py-3 rounded-xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 text-dark dark:text-[#F5EFE6] placeholder:text-gray-400 dark:placeholder:text-[#8E857B] focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all shadow-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">{t('products.maxPriceLabel')}</label>
+                    <label className="block text-xs font-bold text-gray-400 dark:text-[#9C9389] uppercase tracking-wider mb-2">{t('products.maxPriceLabel')}</label>
                     <input 
                       type="number"
                       value={maxPriceInput}
                       onChange={(e) => setMaxPriceInput(e.target.value)}
                       placeholder={t('products.maxPricePlaceholder')}
-                      className="w-32 px-4 py-3 rounded-xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all shadow-sm"
+                      className="w-32 px-4 py-3 rounded-xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 text-dark dark:text-[#F5EFE6] placeholder:text-gray-400 dark:placeholder:text-[#8E857B] focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all shadow-sm"
                     />
                   </div>
                   <button 
                     onClick={handleApplyFilters}
-                    className="px-6 py-3 bg-dark text-white rounded-xl font-bold tracking-wide hover:bg-accent transition-all shadow-sm"
+                    className="px-6 py-3 bg-dark dark:bg-accent text-white dark:text-dark rounded-xl font-bold tracking-wide hover:bg-accent dark:hover:bg-white transition-all shadow-sm"
                   >
                     {t('products.applyFilter')}
                   </button>
@@ -292,7 +292,7 @@ const Products = () => {
                         setAppliedMaxPrice('');
                         setPage(1);
                       }}
-                      className="px-6 py-3 bg-gray-100 text-gray-600 rounded-xl font-bold tracking-wide hover:bg-gray-200 transition-all shadow-sm"
+                      className="px-6 py-3 bg-gray-100 dark:bg-[#241F1B] text-gray-600 dark:text-[#D4CCC2] rounded-xl font-bold tracking-wide hover:bg-gray-200 dark:hover:bg-white/10 transition-all shadow-sm"
                     >
                       {t('products.clearFilter')}
                     </button>
@@ -311,21 +311,21 @@ const Products = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: item * 0.1 }}
-                className="bg-white p-4 rounded-xl shadow-sm border border-gray-100"
+                className="bg-white dark:bg-[#1B1714] p-4 rounded-xl shadow-sm border border-gray-100 dark:border-white/10"
               >
-                <div className="bg-gray-200 h-64 rounded-lg mb-4 animate-pulse flex items-center justify-center text-gray-400">
+                <div className="bg-gray-200 dark:bg-[#241F1B] h-64 rounded-lg mb-4 animate-pulse flex items-center justify-center text-gray-400 dark:text-[#8E857B]">
                   {t('products.loadingText')}
                 </div>
-                <div className="h-6 bg-gray-200 rounded w-3/4 mb-2 animate-pulse"></div>
-                <div className="h-4 bg-gray-200 rounded w-1/4 animate-pulse"></div>
+                <div className="h-6 bg-gray-200 dark:bg-[#241F1B] rounded w-3/4 mb-2 animate-pulse"></div>
+                <div className="h-4 bg-gray-200 dark:bg-[#241F1B] rounded w-1/4 animate-pulse"></div>
               </motion.div>
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm">
-            <ShoppingBag className="mx-auto text-gray-300 mb-4" size={64} />
-            <h2 className="text-2xl font-bold text-dark mb-2">{t('products.noProductsTitle')}</h2>
-            <p className="text-gray-500">{t('products.noProductsSubtitle')}</p>
+          <div className="text-center py-20 bg-white dark:bg-[#1B1714] rounded-3xl border border-gray-100 dark:border-white/10 shadow-sm">
+            <ShoppingBag className="mx-auto text-gray-300 dark:text-white/20 mb-4" size={64} />
+            <h2 className="text-2xl font-bold text-dark dark:text-[#F5EFE6] mb-2">{t('products.noProductsTitle')}</h2>
+            <p className="text-gray-500 dark:text-[#A9A197]">{t('products.noProductsSubtitle')}</p>
           </div>
         ) : (
           <>
@@ -343,7 +343,7 @@ const Products = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1, duration: 0.8 }}
                       whileHover={{ y: -8 }}
-                      className="group relative bg-bg rounded-3xl md:rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700 border border-white hover:border-accent/20 flex flex-col h-full"
+                      className="group relative bg-bg dark:bg-[#1B1714] rounded-3xl md:rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl dark:shadow-black/40 transition-all duration-700 border border-white dark:border-white/10 hover:border-accent/20 dark:hover:border-accent/40 flex flex-col h-full"
                     >
                       {/* Product Image */}
                       <div 
@@ -353,7 +353,7 @@ const Products = () => {
                         {product.images && product.images[0] ? (
                           <img src={getRelativeUrl(product.images[0])} alt={prodName} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium bg-gray-100">{t('products.noImage')}</div>
+                          <div className="w-full h-full flex items-center justify-center text-gray-400 dark:text-[#9C9389] font-medium bg-gray-100 dark:bg-[#241F1B]">{t('products.noImage')}</div>
                         )}
                         
                         {/* Desktop Hover Overlay */}
@@ -375,31 +375,31 @@ const Products = () => {
                         </div>
 
                         {product.category && (
-                          <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-xs font-bold text-dark shadow-md border border-white/50 uppercase tracking-wider">
+                          <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 dark:bg-[#1B1714]/90 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-xs font-bold text-dark dark:text-[#F5EFE6] shadow-md border border-white/50 dark:border-white/15 uppercase tracking-wider">
                             {prodCatLabel}
                           </div>
                         )}
                       </div>
                       
                       {/* Product Content */}
-                      <div className="p-5 sm:p-6 md:p-8 flex flex-col flex-grow relative bg-white">
+                      <div className="p-5 sm:p-6 md:p-8 flex flex-col flex-grow relative bg-white dark:bg-[#1B1714]">
                         <h3 
                           onClick={() => setQuickViewProduct(product)}
-                          className="text-lg sm:text-xl md:text-2xl font-heading font-bold text-dark mb-2 leading-snug group-hover:text-primary transition-colors duration-300 truncate cursor-pointer"
+                          className="text-lg sm:text-xl md:text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2 leading-snug group-hover:text-primary dark:group-hover:text-accent transition-colors duration-300 truncate cursor-pointer"
                         >
                           {prodName}
                         </h3>
-                        <p className="text-gray-500 text-xs sm:text-sm mb-4 sm:mb-6 line-clamp-2 flex-grow leading-relaxed font-light">{prodDesc}</p>
+                        <p className="text-gray-500 dark:text-[#A9A197] text-xs sm:text-sm mb-4 sm:mb-6 line-clamp-2 flex-grow leading-relaxed font-light">{prodDesc}</p>
                         
-                        <div className="flex justify-between items-end mt-auto pt-3 border-t border-gray-100">
+                        <div className="flex justify-between items-end mt-auto pt-3 border-t border-gray-100 dark:border-white/10">
                           <div>
-                            <p className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest font-bold mb-0.5">{t('products.startingAt')}</p>
-                            <p className="text-dark font-heading font-bold text-xl sm:text-2xl">₹{product.price?.toLocaleString() || 0}</p>
+                            <p className="text-[10px] sm:text-xs text-gray-400 dark:text-[#9C9389] uppercase tracking-widest font-bold mb-0.5">{t('products.startingAt')}</p>
+                            <p className="text-dark dark:text-[#F5EFE6] font-heading font-bold text-xl sm:text-2xl">₹{product.price?.toLocaleString() || 0}</p>
                           </div>
                           
                           <button 
                             onClick={() => setQuickViewProduct(product)} 
-                            className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 text-gray-500 hover:border-accent hover:bg-accent hover:text-white transition-all shadow-sm"
+                            className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 dark:border-white/15 text-gray-500 dark:text-[#D4CCC2] hover:border-accent hover:bg-accent hover:text-white dark:hover:text-dark transition-all shadow-sm"
                             title={t('products.quickView')}
                           >
                             <Eye size={18} />
@@ -407,18 +407,18 @@ const Products = () => {
                         </div>
 
                         {/* Direct Mobile Action Buttons */}
-                        <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-100">
+                        <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-100 dark:border-white/10">
                           <a
                             href={getWhatsAppHref(t('products.modal.whatsappMessage', { name: prodName, price: product.price?.toLocaleString() || 0 }))}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-1.5 bg-green-50 hover:bg-green-100 text-[#1da851] py-2 px-2 rounded-xl text-xs font-bold transition-colors"
+                            className="flex items-center justify-center gap-1.5 bg-green-50 dark:bg-[#132A1C] hover:bg-green-100 dark:hover:bg-[#193825] text-[#1da851] dark:text-[#4ade80] py-2 px-2 rounded-xl text-xs font-bold transition-colors"
                           >
                             <MessageCircle size={15} /> {t('products.whatsapp')}
                           </a>
                           <Link
                             to={`/quote?product=${encodeURIComponent(product.name)}`}
-                            className="flex items-center justify-center gap-1 bg-dark hover:bg-primary text-white py-2 px-2 rounded-xl text-xs font-bold transition-colors"
+                            className="flex items-center justify-center gap-1 bg-dark dark:bg-accent hover:bg-primary dark:hover:bg-white text-white dark:text-dark py-2 px-2 rounded-xl text-xs font-bold transition-colors"
                           >
                             {t('products.getQuote')} <ArrowRight size={13} />
                           </Link>
@@ -436,17 +436,17 @@ const Products = () => {
                 <button 
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-dark disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-white/15 bg-white dark:bg-[#1B1714] text-dark dark:text-[#F5EFE6] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                 >
                   {t('products.prevPage')}
                 </button>
-                <span className="font-medium text-gray-600">
+                <span className="font-medium text-gray-600 dark:text-[#B5ADA3]">
                   {t('products.pageOf', { current: page, total: totalPages })}
                 </span>
                 <button 
                   onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-dark disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-white/15 bg-white dark:bg-[#1B1714] text-dark dark:text-[#F5EFE6] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                 >
                   {t('products.nextPage')}
                 </button>
@@ -490,61 +490,61 @@ const Products = () => {
                   initial={{ opacity: 0, scale: 0.95, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                  className="relative bg-white rounded-3xl md:rounded-[2rem] shadow-2xl overflow-hidden w-full max-w-5xl flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh]"
+                  className="relative bg-white dark:bg-[#1B1714] rounded-3xl md:rounded-[2rem] shadow-2xl border border-transparent dark:border-white/10 overflow-hidden w-full max-w-5xl flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh]"
                 >
                   <button 
                     onClick={() => setQuickViewProduct(null)}
                     aria-label={t('common.close')}
-                    className="absolute top-4 right-4 md:top-6 md:right-6 z-20 p-2.5 sm:p-3 bg-white/80 backdrop-blur-md hover:bg-white text-dark rounded-full shadow-sm transition-all border border-white/50"
+                    className="absolute top-4 right-4 md:top-6 md:right-6 z-20 p-2.5 sm:p-3 bg-white/80 dark:bg-[#241F1B]/90 backdrop-blur-md hover:bg-white dark:hover:bg-accent text-dark dark:text-[#F5EFE6] dark:hover:text-dark rounded-full shadow-sm transition-all border border-white/50 dark:border-white/15"
                   >
                     <X size={20} />
                   </button>
                   
-                  <div className="w-full md:w-1/2 bg-gray-50 h-56 sm:h-64 md:h-auto shrink-0 relative overflow-hidden group">
-                    <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm animate-pulse z-0">{t('products.loadingText')}</span>
+                  <div className="w-full md:w-1/2 bg-gray-50 dark:bg-[#14110F] h-56 sm:h-64 md:h-auto shrink-0 relative overflow-hidden group">
+                    <span className="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-[#8E857B] text-sm animate-pulse z-0">{t('products.loadingText')}</span>
                     {quickViewProduct.images && quickViewProduct.images[0] ? (
                       <img src={getRelativeUrl(quickViewProduct.images[0])} alt={modalName} className="relative z-10 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
                     ) : (
-                      <div className="relative z-10 w-full h-full flex items-center justify-center text-gray-400 bg-gray-100 font-medium">{t('products.noImageAvailable')}</div>
+                      <div className="relative z-10 w-full h-full flex items-center justify-center text-gray-400 dark:text-[#8E857B] bg-gray-100 dark:bg-[#241F1B] font-medium">{t('products.noImageAvailable')}</div>
                     )}
                     {quickViewProduct.category && (
-                      <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-xs font-bold text-dark uppercase tracking-wider shadow-lg border border-white/50">
+                      <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 dark:bg-[#1B1714]/90 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-xs font-bold text-dark dark:text-[#F5EFE6] uppercase tracking-wider shadow-lg border border-white/50 dark:border-white/15">
                         {modalCatLabel}
                       </div>
                     )}
                   </div>
                   
-                  <div className="w-full md:w-1/2 p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col overflow-y-auto bg-white">
+                  <div className="w-full md:w-1/2 p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col overflow-y-auto bg-white dark:bg-[#1B1714]">
                     <div className="mb-4 sm:mb-8">
-                      <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-dark mb-2 sm:mb-4 leading-tight">{modalName}</h2>
+                      <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2 sm:mb-4 leading-tight">{modalName}</h2>
                       <p className="text-2xl sm:text-3xl font-heading font-bold text-accent">₹{quickViewProduct.price?.toLocaleString() || 0}</p>
                     </div>
                     
-                    <div className="prose text-gray-500 mb-6 sm:mb-10 max-w-none font-light leading-relaxed text-sm sm:text-base">
+                    <div className="prose text-gray-500 dark:text-[#A9A197] mb-6 sm:mb-10 max-w-none font-light leading-relaxed text-sm sm:text-base">
                       <p>{modalDesc}</p>
                     </div>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
                       {quickViewProduct.dimensions && (
-                        <div className="border-b border-gray-100 pb-3">
-                          <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1 flex items-center gap-2">
+                        <div className="border-b border-gray-100 dark:border-white/10 pb-3">
+                          <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 dark:text-[#9C9389] mb-1 flex items-center gap-2">
                             <SlidersHorizontal size={14} /> {t('products.modal.dimensions')}
                           </span>
-                          <span className="text-dark font-medium text-sm">{quickViewProduct.dimensions}</span>
+                          <span className="text-dark dark:text-[#F5EFE6] font-medium text-sm">{quickViewProduct.dimensions}</span>
                         </div>
                       )}
                       {modalMaterial && (
-                        <div className="border-b border-gray-100 pb-3">
-                          <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">{t('products.modal.materials')}</span>
-                          <span className="text-dark font-medium text-sm">
+                        <div className="border-b border-gray-100 dark:border-white/10 pb-3">
+                          <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 dark:text-[#9C9389] mb-1">{t('products.modal.materials')}</span>
+                          <span className="text-dark dark:text-[#F5EFE6] font-medium text-sm">
                             {modalMaterial}
                           </span>
                         </div>
                       )}
-                      <div className="border-b border-gray-100 pb-3">
-                        <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">{t('products.modal.availability')}</span>
-                        <span className={`font-bold flex items-center gap-2 text-sm ${quickViewProduct.stock > 0 ? 'text-primary' : 'text-accent'}`}>
-                          <span className={`w-2 h-2 rounded-full ${quickViewProduct.stock > 0 ? 'bg-primary animate-pulse' : 'bg-accent'}`}></span>
+                      <div className="border-b border-gray-100 dark:border-white/10 pb-3">
+                        <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 dark:text-[#9C9389] mb-1">{t('products.modal.availability')}</span>
+                        <span className={`font-bold flex items-center gap-2 text-sm ${quickViewProduct.stock > 0 ? 'text-primary dark:text-accent' : 'text-accent'}`}>
+                          <span className={`w-2 h-2 rounded-full ${quickViewProduct.stock > 0 ? 'bg-primary dark:bg-accent animate-pulse' : 'bg-accent'}`}></span>
                           {quickViewProduct.stock > 0 ? t('products.modal.inStock') : t('products.modal.madeToOrder')}
                         </span>
                       </div>
@@ -561,7 +561,7 @@ const Products = () => {
                       </a>
                       <Link 
                         to={`/quote?product=${encodeURIComponent(quickViewProduct.name)}`} 
-                        className="flex-1 bg-dark text-white text-center py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-accent transition-all duration-300 shadow-xl flex items-center justify-center gap-2"
+                        className="flex-1 bg-dark dark:bg-accent text-white dark:text-dark text-center py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-accent dark:hover:bg-white transition-all duration-300 shadow-xl flex items-center justify-center gap-2"
                       >
                         {t('products.requestQuote')} <ArrowRight size={16} />
                       </Link>

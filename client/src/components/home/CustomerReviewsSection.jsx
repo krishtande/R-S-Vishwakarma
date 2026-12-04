@@ -38,7 +38,7 @@ const CustomerReviewsSection = () => {
             </h4>
             <h2
               id="customer-reviews-heading"
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] leading-tight"
             >
               {t('home.reviews.title')}
             </h2>
@@ -49,7 +49,7 @@ const CustomerReviewsSection = () => {
               type="button"
               onClick={() => swiperRef.current?.slidePrev()}
               aria-label={t('home.reviews.prevAria')}
-              className="w-11 h-11 rounded-full bg-white border border-gray-200 text-dark hover:bg-dark hover:text-white hover:border-dark flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full bg-white dark:bg-[#1B1714] border border-gray-200 dark:border-white/15 text-dark dark:text-[#F5EFE6] hover:bg-dark hover:text-white hover:border-dark dark:hover:bg-accent dark:hover:text-dark dark:hover:border-accent flex items-center justify-center shadow-sm transition-colors cursor-pointer"
             >
               <ChevronLeft size={20} />
             </button>
@@ -57,7 +57,7 @@ const CustomerReviewsSection = () => {
               type="button"
               onClick={() => swiperRef.current?.slideNext()}
               aria-label={t('home.reviews.nextAria')}
-              className="w-11 h-11 rounded-full bg-white border border-gray-200 text-dark hover:bg-dark hover:text-white hover:border-dark flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full bg-white dark:bg-[#1B1714] border border-gray-200 dark:border-white/15 text-dark dark:text-[#F5EFE6] hover:bg-dark hover:text-white hover:border-dark dark:hover:bg-accent dark:hover:text-dark dark:hover:border-accent flex items-center justify-center shadow-sm transition-colors cursor-pointer"
             >
               <ChevronRight size={20} />
             </button>
@@ -104,11 +104,11 @@ const CustomerReviewsSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.45 }}
-                  className="bg-white rounded-3xl p-7 sm:p-9 shadow-sm hover:shadow-xl border border-gray-100 h-full flex flex-col justify-between relative overflow-hidden transition-shadow duration-300 group"
+                  className="bg-white dark:bg-[#1B1714] rounded-3xl p-7 sm:p-9 shadow-sm hover:shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10 h-full flex flex-col justify-between relative overflow-hidden transition-all duration-300 group"
                 >
                   <div
                     aria-hidden="true"
-                    className="absolute -top-6 -right-6 text-primary/5 group-hover:text-accent/10 transition-colors duration-500 pointer-events-none"
+                    className="absolute -top-6 -right-6 text-primary/5 dark:text-white/[0.04] group-hover:text-accent/10 transition-colors duration-500 pointer-events-none"
                   >
                     <Quote size={120} />
                   </div>
@@ -126,29 +126,29 @@ const CustomerReviewsSection = () => {
                           className={
                             idx < stars
                               ? 'text-accent fill-current'
-                              : 'text-gray-200'
+                              : 'text-gray-200 dark:text-white/20'
                           }
                         />
                       ))}
                     </div>
 
                     {/* Review Text */}
-                    <p className="text-dark/85 font-heading italic text-lg sm:text-xl leading-relaxed mb-8 relative z-10">
+                    <p className="text-dark/85 dark:text-[#E5DED4] font-heading italic text-lg sm:text-xl leading-relaxed mb-8 relative z-10">
                       &ldquo;{localizedText}&rdquo;
                     </p>
                   </div>
 
                   {/* Customer Info */}
-                  <div className="flex items-center gap-4 pt-5 border-t border-gray-100 relative z-10">
+                  <div className="flex items-center gap-4 pt-5 border-t border-gray-100 dark:border-white/10 relative z-10">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-dark to-primary flex items-center justify-center font-bold text-white text-lg shadow-sm shrink-0">
                       {initial}
                     </div>
                     <div>
-                      <h3 className="font-bold text-dark text-base sm:text-lg leading-snug">
+                      <h3 className="font-bold text-dark dark:text-[#F5EFE6] text-base sm:text-lg leading-snug">
                         {localizedName}
                       </h3>
                       {localizedRole && (
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mt-0.5">
+                        <p className="text-xs text-gray-500 dark:text-[#A9A197] uppercase tracking-wider mt-0.5">
                           {localizedRole}
                         </p>
                       )}

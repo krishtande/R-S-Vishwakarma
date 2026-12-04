@@ -4,6 +4,7 @@ import { Menu, X, Search, MapPin, Phone, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import MagneticButton from '../ui/MagneticButton';
 import LanguageSwitch from '../ui/LanguageSwitch';
+import ThemeToggle from '../ui/ThemeToggle';
 import { CONTACT_CONFIG, getTelHref, getWhatsAppHref } from '../../config/contactConfig';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -81,17 +82,17 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 ${isSolid ? 'bg-white/70 backdrop-blur-xl shadow-lg shadow-gray-200/20 py-4 border-b border-white/50' : 'bg-gradient-to-b from-dark/60 to-transparent py-6'}`}>
+    <nav className={`fixed w-full z-50 transition-all duration-500 ${isSolid ? 'bg-white/75 dark:bg-[#14110F]/85 backdrop-blur-xl shadow-lg shadow-gray-200/20 dark:shadow-black/40 py-4 border-b border-white/50 dark:border-white/10' : 'bg-gradient-to-b from-dark/60 to-transparent py-6'}`}>
       <div className="container mx-auto px-4 md:px-8 xl:px-12 flex justify-between items-center gap-3">
         {/* Logo */}
-        <Link to="/" className={`font-heading font-bold flex items-center gap-2 transition-colors duration-300 shrink-0 whitespace-nowrap ${isSolid ? 'text-primary' : 'text-white drop-shadow-md'}`}>
+        <Link to="/" className={`font-heading font-bold flex items-center gap-2 transition-colors duration-300 shrink-0 whitespace-nowrap ${isSolid ? 'text-primary dark:text-[#F5EFE6]' : 'text-white drop-shadow-md'}`}>
           <span className="text-base sm:text-lg lg:text-xl xl:text-2xl tracking-tight">{t('common.brandName')}</span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6">
+        <div className="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-5">
           {navLinks.map((link) => (
-            <Link key={link.path} to={link.path} className={`font-medium whitespace-nowrap text-sm xl:text-[15px] relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:transition-all after:duration-300 hover:after:w-full transition-colors ${isSolid ? 'text-text hover:text-primary after:bg-primary' : 'text-white hover:text-white after:bg-accent drop-shadow-md'}`}>
+            <Link key={link.path} to={link.path} className={`font-medium whitespace-nowrap text-sm xl:text-[15px] relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:transition-all after:duration-300 hover:after:w-full transition-colors ${isSolid ? 'text-text dark:text-stone-200 hover:text-primary dark:hover:text-accent after:bg-primary dark:after:bg-accent' : 'text-white hover:text-white after:bg-accent drop-shadow-md'}`}>
               {link.name}
             </Link>
           ))}
@@ -110,7 +111,7 @@ const Navbar = () => {
                     placeholder={t('nav.searchPlaceholder')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className={`w-full px-4 py-1.5 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-primary ${isSolid ? 'bg-gray-100 text-dark' : 'bg-white/20 text-white placeholder-white/70 backdrop-blur-sm'}`}
+                    className={`w-full px-4 py-1.5 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-accent ${isSolid ? 'bg-gray-100 dark:bg-[#241F1B] text-dark dark:text-[#F5EFE6] placeholder-gray-400' : 'bg-white/20 text-white placeholder-white/70 backdrop-blur-sm'}`}
                     autoFocus
                     autoComplete="off"
                     name="searchQueryInput"
@@ -122,7 +123,7 @@ const Navbar = () => {
               type="button"
               aria-label={t('nav.searchButton')}
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className={`transition-colors ${isSolid ? 'text-text hover:text-primary' : 'text-white hover:text-accent drop-shadow-md'} p-1`}
+              className={`transition-colors ${isSolid ? 'text-text dark:text-stone-200 hover:text-primary dark:hover:text-accent' : 'text-white hover:text-accent drop-shadow-md'} p-1`}
             >
               <Search size={20} />
             </button>
@@ -134,7 +135,7 @@ const Navbar = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
-                  className="absolute top-full mt-4 right-0 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50"
+                  className="absolute top-full mt-4 right-0 w-80 bg-white dark:bg-[#1B1714] rounded-2xl shadow-xl border border-gray-100 dark:border-white/10 overflow-hidden z-50"
                 >
                   {searchQuery.trim().length > 0 && (
                     <>
@@ -149,52 +150,52 @@ const Navbar = () => {
                                 setShowSuggestions(false);
                                 setSearchQuery('');
                               }}
-                              className="flex items-center gap-3 p-3 hover:bg-gray-50 cursor-pointer border-b border-gray-50 transition-colors"
+                              className="flex items-center gap-3 p-3 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer border-b border-gray-50 dark:border-white/5 transition-colors"
                             >
                               {product.images && product.images[0] ? (
                                 <img src={product.images[0]} alt={product.name} className="w-12 h-12 rounded-lg object-cover" />
                               ) : (
-                                <div className="w-12 h-12 rounded-lg bg-gray-100 flex-shrink-0"></div>
+                                <div className="w-12 h-12 rounded-lg bg-gray-100 dark:bg-white/10 flex-shrink-0"></div>
                               )}
                               <div>
-                                <p className="text-sm font-bold text-dark line-clamp-1">{product.name}</p>
-                                <p className="text-xs text-primary font-medium">₹{product.price?.toLocaleString()}</p>
+                                <p className="text-sm font-bold text-dark dark:text-[#F5EFE6] line-clamp-1">{product.name}</p>
+                                <p className="text-xs text-primary dark:text-accent font-medium">₹{product.price?.toLocaleString()}</p>
                               </div>
                             </div>
                           ))}
                           <div 
                             onClick={handleSearchSubmit}
-                            className="p-3 text-center text-sm text-gray-500 font-medium hover:bg-gray-50 hover:text-primary cursor-pointer transition-colors bg-gray-50/50 border-b border-gray-100"
+                            className="p-3 text-center text-sm text-gray-500 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-white/5 hover:text-primary dark:hover:text-accent cursor-pointer transition-colors bg-gray-50/50 dark:bg-[#241F1B] border-b border-gray-100 dark:border-white/10"
                           >
                             {t('nav.viewAllResults', { query: searchQuery })}
                           </div>
                         </>
                       ) : (
-                        <div className="p-4 text-center text-sm text-gray-500 border-b border-gray-100">{t('nav.noProductsFound')}</div>
+                        <div className="p-4 text-center text-sm text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-white/10">{t('nav.noProductsFound')}</div>
                       )}
                     </>
                   )}
                   
                   {/* Contact Info always shows when search is open */}
-                  <div className="p-5 bg-white">
+                  <div className="p-5 bg-white dark:bg-[#1B1714]">
                     <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">{t('nav.quickContact')}</p>
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
                         <MapPin size={16} className="text-accent mt-0.5 flex-shrink-0" />
-                        <a href={CONTACT_CONFIG.office.mapUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 hover:text-primary transition-colors leading-relaxed">
-                          {CONTACT_CONFIG.office.address}
+                        <a href={CONTACT_CONFIG.office.mapUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors leading-relaxed">
+                          {t('contact.locations.office.address', CONTACT_CONFIG.office.address)}
                         </a>
                       </div>
                       <div className="flex items-center gap-3">
                         <Phone size={16} className="text-accent flex-shrink-0" />
                         <div className="flex flex-col gap-1">
-                          <a href={getTelHref(CONTACT_CONFIG.primaryPhone)} className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">{CONTACT_CONFIG.primaryPhoneDisplay}</a>
-                          <a href={getTelHref(CONTACT_CONFIG.secondaryPhone)} className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">{CONTACT_CONFIG.secondaryPhoneDisplay}</a>
+                          <a href={getTelHref(CONTACT_CONFIG.primaryPhone)} className="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors font-medium">{CONTACT_CONFIG.primaryPhoneDisplay}</a>
+                          <a href={getTelHref(CONTACT_CONFIG.secondaryPhone)} className="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors font-medium">{CONTACT_CONFIG.secondaryPhoneDisplay}</a>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
                         <Mail size={16} className="text-accent flex-shrink-0" />
-                        <a href={`mailto:${CONTACT_CONFIG.email}`} className="text-sm text-gray-600 hover:text-primary transition-colors font-medium">{CONTACT_CONFIG.email}</a>
+                        <a href={`mailto:${CONTACT_CONFIG.email}`} className="text-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors font-medium">{CONTACT_CONFIG.email}</a>
                       </div>
                     </div>
                   </div>
@@ -203,9 +204,10 @@ const Navbar = () => {
             </AnimatePresence>
           </div>
           <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle isSolid={isSolid} />
             <LanguageSwitch isSolid={isSolid} />
             <MagneticButton>
-              <Link to="/quote" className={`px-4 lg:px-5 py-2.5 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 block whitespace-nowrap text-sm lg:text-base ${isSolid ? 'bg-primary text-white hover:bg-dark shadow-primary/20' : 'bg-white text-dark hover:bg-accent hover:text-white shadow-black/20'}`}>
+              <Link to="/quote" className={`px-4 lg:px-5 py-2.5 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 block whitespace-nowrap text-sm lg:text-base ${isSolid ? 'bg-primary text-white hover:bg-dark dark:bg-accent dark:text-dark dark:hover:bg-white shadow-primary/20' : 'bg-white text-dark hover:bg-accent hover:text-white shadow-black/20'}`}>
                 {t('nav.getQuote')}
               </Link>
             </MagneticButton>
@@ -213,12 +215,13 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Toggle */}
-        <div className="flex items-center gap-2.5 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle isSolid={isSolid} />
           <LanguageSwitch isSolid={isSolid} />
           <button
             type="button"
             aria-label={isOpen ? t('nav.closeMenuAria') : t('nav.openMenuAria')}
-            className={`focus:outline-none transition-colors ${isSolid ? 'text-text' : 'text-white drop-shadow-md'}`}
+            className={`focus:outline-none transition-colors ${isSolid ? 'text-text dark:text-[#F5EFE6]' : 'text-white drop-shadow-md'}`}
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -233,11 +236,14 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white shadow-2xl border-t border-gray-100 overflow-hidden max-h-[85vh] overflow-y-auto"
+            className="md:hidden bg-white dark:bg-[#161311] shadow-2xl border-t border-gray-100 dark:border-white/10 overflow-hidden max-h-[85vh] overflow-y-auto"
           >
             <div className="flex flex-col px-6 pt-5 pb-24 gap-4">
-              {/* Language Switch in Mobile Drawer */}
-              <LanguageSwitch variant="drawer" />
+              {/* Theme & Language Switches in Mobile Drawer */}
+              <div className="space-y-2.5">
+                <ThemeToggle variant="drawer" />
+                <LanguageSwitch variant="drawer" />
+              </div>
 
               {/* Mobile Search Input */}
               <form onSubmit={(e) => { handleSearchSubmit(e); setIsOpen(false); }} className="relative w-full">
@@ -246,7 +252,7 @@ const Navbar = () => {
                   placeholder={t('nav.mobileSearchPlaceholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 text-sm rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary text-dark"
+                  className="w-full pl-11 pr-4 py-3 text-sm rounded-xl bg-gray-50 dark:bg-[#241F1B] border border-gray-200 dark:border-white/10 focus:bg-white dark:focus:bg-[#2A241F] focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-accent text-dark dark:text-[#F5EFE6] placeholder-gray-400"
                   autoComplete="off"
                 />
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
@@ -270,7 +276,7 @@ const Navbar = () => {
                         navigate(`/products?keyword=${cat.kw}`);
                         setIsOpen(false);
                       }}
-                      className="px-3 py-1.5 text-xs font-medium bg-gray-100 hover:bg-primary hover:text-white rounded-full transition-colors text-gray-700"
+                      className="px-3 py-1.5 text-xs font-medium bg-gray-100 dark:bg-[#241F1B] hover:bg-primary hover:text-white dark:hover:bg-accent dark:hover:text-dark rounded-full transition-colors text-gray-700 dark:text-gray-200"
                     >
                       {cat.label}
                     </button>
@@ -279,7 +285,7 @@ const Navbar = () => {
               </div>
 
               {/* Navigation Links */}
-              <div className="border-t border-gray-100 pt-2 space-y-1">
+              <div className="border-t border-gray-100 dark:border-white/10 pt-2 space-y-1">
                 {navLinks.map((link) => {
                   const isActive = location.pathname === link.path;
                   return (
@@ -288,22 +294,22 @@ const Navbar = () => {
                       to={link.path} 
                       onClick={() => setIsOpen(false)}
                       className={`flex items-center justify-between text-base font-semibold py-2.5 px-3 rounded-xl transition-colors ${
-                        isActive ? 'bg-primary/10 text-primary' : 'text-gray-800 hover:bg-gray-50'
+                        isActive ? 'bg-primary/10 dark:bg-accent/15 text-primary dark:text-accent' : 'text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5'
                       }`}
                     >
                       <span>{link.name}</span>
-                      {isActive && <span className="w-2 h-2 rounded-full bg-primary"></span>}
+                      {isActive && <span className="w-2 h-2 rounded-full bg-primary dark:bg-accent"></span>}
                     </Link>
                   );
                 })}
               </div>
 
               {/* Mobile Quick Action Buttons */}
-              <div className="border-t border-gray-100 pt-3 space-y-2">
+              <div className="border-t border-gray-100 dark:border-white/10 pt-3 space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                   <a
                     href={getTelHref()}
-                    className="flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-700 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"
+                    className="flex items-center justify-center gap-2 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"
                   >
                     <Phone size={14} /> {t('common.callNow')}
                   </a>
@@ -311,7 +317,7 @@ const Navbar = () => {
                     href={getWhatsAppHref('Hello R.S. Vishwakarma & Company! I want to discuss a project.')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 bg-green-50 hover:bg-green-100 text-[#1da851] py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"
+                    className="flex items-center justify-center gap-2 bg-green-50 dark:bg-emerald-950/60 hover:bg-green-100 dark:hover:bg-emerald-900/60 text-[#1da851] dark:text-emerald-400 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"
                   >
                     <span className="w-2 h-2 rounded-full bg-[#25D366]"></span> {t('common.whatsapp')}
                   </a>
@@ -320,14 +326,14 @@ const Navbar = () => {
                 <Link 
                   to="/quote" 
                   onClick={() => setIsOpen(false)} 
-                  className="block bg-primary text-white text-center py-3 rounded-xl text-sm font-bold shadow-md shadow-primary/20 hover:bg-dark transition-colors"
+                  className="block bg-primary dark:bg-accent text-white dark:text-dark text-center py-3 rounded-xl text-sm font-bold shadow-md shadow-primary/20 hover:bg-dark dark:hover:bg-white transition-colors"
                 >
                   {t('common.requestFreeEstimate')}
                 </Link>
               </div>
 
               {/* Location Tag */}
-              <div className="bg-gray-50 rounded-xl p-3 text-[11px] text-gray-500 flex items-start gap-2">
+              <div className="bg-gray-50 dark:bg-[#241F1B] rounded-xl p-3 text-[11px] text-gray-500 dark:text-gray-400 flex items-start gap-2">
                 <MapPin size={14} className="text-accent mt-0.5 shrink-0" />
                 <span>{t('nav.locationBanner')}</span>
               </div>

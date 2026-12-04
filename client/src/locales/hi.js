@@ -26,6 +26,11 @@ const hi = {
     switchToHindi: 'वेबसाइट भाषा हिन्दी में बदलें',
     switchToEnglish: 'वेबसाइट भाषा अंग्रेज़ी में बदलें',
     locationTag: 'अहमदाबाद, गुजरात • 2005 से उत्कृष्ट कारीगरी',
+    themeLabel: 'थीम',
+    lightMode: 'लाइट',
+    darkMode: 'डार्क',
+    switchToDark: 'डार्क मोड चालू करें',
+    switchToLight: 'लाइट मोड चालू करें',
   },
 
   titles: {

@@ -21,17 +21,17 @@ const TermsOfService = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100 space-y-8"
+          className="bg-white dark:bg-[#1B1714] rounded-3xl p-8 md:p-12 shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10 space-y-8"
         >
-          <div className="flex items-center gap-3 text-primary font-semibold text-sm border-b border-gray-100 pb-6">
+          <div className="flex items-center gap-3 text-primary dark:text-accent font-semibold text-sm border-b border-gray-100 dark:border-white/10 pb-6">
             <FileCheck2 className="text-accent shrink-0" size={22} />
             <span>{t('legal.terms.bannerNote')}</span>
           </div>
 
           {terms.map((item) => (
             <div key={item.title} className="space-y-2">
-              <h2 className="text-2xl font-heading font-bold text-dark">{item.title}</h2>
-              <p className="text-gray-600 leading-relaxed font-light">
+              <h2 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6]">{item.title}</h2>
+              <p className="text-gray-600 dark:text-[#B5ADA3] leading-relaxed font-light">
                 {item.body
                   .replace('{phone}', CONTACT_CONFIG.primaryPhoneDisplay)
                   .replace('{email}', CONTACT_CONFIG.email)}
@@ -39,7 +39,7 @@ const TermsOfService = () => {
             </div>
           ))}
 
-          <div className="bg-bg rounded-2xl p-6 flex items-start gap-3 text-sm text-gray-600 border border-gray-200/70">
+          <div className="bg-bg dark:bg-[#161311] rounded-2xl p-6 flex items-start gap-3 text-sm text-gray-600 dark:text-[#B5ADA3] border border-gray-200/70 dark:border-white/10">
             <MapPin size={18} className="text-accent mt-0.5 shrink-0" />
             <span>
               {t('legal.terms.officePrefix')} {CONTACT_CONFIG.office.address} · {t('legal.terms.workshopPrefix')} {CONTACT_CONFIG.workshop.address}

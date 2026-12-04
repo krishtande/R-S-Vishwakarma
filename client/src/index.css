@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #5D4037;
   --color-secondary: #8D6E63;
@@ -14,13 +16,22 @@
 }
 
 @layer base {
+  .dark {
+    --color-bg: #110F0D;
+    --color-text: #D4CCC2;
+  }
+
   body {
-    @apply bg-bg text-text font-body antialiased selection:bg-accent selection:text-white;
+    @apply bg-bg text-text font-body antialiased selection:bg-accent selection:text-white transition-colors duration-300;
     cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="%23C8A97E" /></svg>') 8 8, auto;
   }
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading text-dark;
+  }
+
+  :where(html.dark) :where(h1, h2, h3, h4, h5, h6) {
+    color: #F5EFE6;
   }
 
   a, button, [role="button"], .cursor-pointer {
@@ -34,6 +45,12 @@
 }
 .swiper-pagination-bullet-active {
   background-color: #5D4037 !important;
+}
+.dark .swiper-pagination-bullet {
+  background-color: rgba(245, 239, 230, 0.35);
+}
+.dark .swiper-pagination-bullet-active {
+  background-color: #C8A97E !important;
 }
 
 @layer utilities {

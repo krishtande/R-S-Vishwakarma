@@ -54,7 +54,7 @@ const BlogDetails = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-bg flex justify-center items-center">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary dark:border-accent"></div>
       </div>
     );
   }
@@ -67,7 +67,7 @@ const BlogDetails = () => {
         {/* Back Button */}
         <Link 
           to="/blogs" 
-          className="inline-flex items-center gap-2 text-gray-500 hover:text-primary transition-colors font-medium mb-8 group"
+          className="inline-flex items-center gap-2 text-gray-500 dark:text-[#A9A197] hover:text-primary dark:hover:text-accent transition-colors font-medium mb-8 group"
         >
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
           {t('blogs.backToAll')}
@@ -83,33 +83,33 @@ const BlogDetails = () => {
             ))}
           </div>
           
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark leading-tight mb-8">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] leading-tight mb-8">
             {blog.title}
           </h1>
           
-          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-gray-200 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-gray-200 dark:border-white/10 py-4">
             <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2 text-gray-500 font-medium">
-                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold">
+              <div className="flex items-center gap-2 text-gray-500 dark:text-[#B5ADA3] font-medium">
+                <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-[#241F1B] flex items-center justify-center text-gray-600 dark:text-[#F5EFE6] font-bold">
                   {blog.author ? blog.author.charAt(0) : 'A'}
                 </div>
                 <span>{blog.author || t('blogs.authorFallback')}</span>
               </div>
               
-              <div className="flex items-center gap-2 text-gray-400 text-sm">
+              <div className="flex items-center gap-2 text-gray-400 dark:text-[#9C9389] text-sm">
                 <Calendar size={16} />
                 {new Date(blog.createdAt).toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
               </div>
             </div>
             
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1 text-gray-400 text-sm">
+              <div className="flex items-center gap-1 text-gray-400 dark:text-[#9C9389] text-sm">
                 <Eye size={16} />
                 {blog.views} {t('blogs.views')}
               </div>
               <button 
                 onClick={handleShare}
-                className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all shadow-sm"
+                className="w-10 h-10 rounded-full bg-gray-100 dark:bg-[#241F1B] flex items-center justify-center text-gray-500 dark:text-[#D4CCC2] hover:bg-primary dark:hover:bg-accent hover:text-white dark:hover:text-dark transition-all shadow-sm"
                 title={t('blogs.shareArticle')}
               >
                 <Share2 size={18} />
@@ -120,7 +120,7 @@ const BlogDetails = () => {
 
         {/* Cover Image */}
         {(blog.coverImage || blog.image) && (
-          <div className="rounded-3xl overflow-hidden shadow-lg mb-12 bg-white">
+          <div className="rounded-3xl overflow-hidden shadow-lg dark:shadow-black/50 mb-12 bg-white dark:bg-[#1B1714]">
             <img 
               src={blog.coverImage || blog.image} 
               alt={blog.title} 
@@ -130,7 +130,7 @@ const BlogDetails = () => {
         )}
 
         {/* Content */}
-        <article className="prose prose-lg prose-gray max-w-none prose-headings:font-heading prose-headings:font-bold prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-a:text-primary hover:prose-a:text-accent prose-img:rounded-2xl">
+        <article className="prose prose-lg prose-gray dark:prose-invert max-w-none prose-headings:font-heading prose-headings:font-bold prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-a:text-primary dark:prose-a:text-accent hover:prose-a:text-accent dark:hover:prose-a:text-white prose-img:rounded-2xl">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
             {blog.content}
           </ReactMarkdown>
@@ -138,11 +138,11 @@ const BlogDetails = () => {
 
         {/* Footer Tags */}
         {blog.tags && blog.tags.length > 0 && (
-          <div className="mt-16 pt-8 border-t border-gray-200 flex items-center gap-4">
-            <Tag className="text-gray-400" />
+          <div className="mt-16 pt-8 border-t border-gray-200 dark:border-white/10 flex items-center gap-4">
+            <Tag className="text-gray-400 dark:text-[#9C9389]" />
             <div className="flex flex-wrap gap-2">
               {blog.tags.map(tag => (
-                <span key={tag} className="px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors cursor-pointer">
+                <span key={tag} className="px-4 py-2 bg-gray-100 dark:bg-[#241F1B] text-gray-600 dark:text-[#D4CCC2] rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-white/10 transition-colors cursor-pointer">
                   {tag}
                 </span>
               ))}

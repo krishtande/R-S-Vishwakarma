@@ -146,38 +146,38 @@ const ManageGallery = () => {
     <div>
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-heading font-bold text-dark">Manage Gallery</h1>
-          <p className="text-gray-500">Upload and organize images for your public portfolio.</p>
+          <h1 className="text-3xl font-heading font-bold text-dark dark:text-[#F5EFE6]">Manage Gallery</h1>
+          <p className="text-gray-500 dark:text-[#A9A197]">Upload and organize images for your public portfolio.</p>
         </div>
         <button 
           onClick={openAddForm}
-          className="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-dark transition-colors flex items-center gap-2 shadow-sm hover:shadow-md"
+          className="bg-primary dark:bg-accent text-white dark:text-dark px-4 py-2 rounded-lg font-medium hover:bg-dark dark:hover:bg-white transition-colors flex items-center gap-2 shadow-sm hover:shadow-md"
         >
           <Plus size={18} /> Add Image
         </button>
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 z-[100] overflow-y-auto flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto border border-white/20">
-            <div className="flex justify-between items-center p-8 border-b border-gray-100 bg-gray-50/50 sticky top-0 z-10">
-              <h2 className="text-2xl font-bold font-heading text-dark">Upload New Image</h2>
-              <button onClick={() => setShowForm(false)} className="p-2 rounded-full text-gray-400 hover:text-dark hover:bg-gray-100 transition-colors">
+        <div className="fixed inset-0 z-[100] overflow-y-auto flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#1B1714] rounded-3xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto border border-white/20 dark:border-white/10">
+            <div className="flex justify-between items-center p-8 border-b border-gray-100 dark:border-white/10 bg-gray-50/50 dark:bg-[#161311] sticky top-0 z-10">
+              <h2 className="text-2xl font-bold font-heading text-dark dark:text-[#F5EFE6]">Upload New Image</h2>
+              <button onClick={() => setShowForm(false)} className="p-2 rounded-full text-gray-400 hover:text-dark dark:hover:text-[#F5EFE6] hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
                 <X size={24} />
               </button>
             </div>
             
             <form onSubmit={handleSubmit} className="p-8 space-y-5">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Select Image</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-[#D4CCC2] mb-2">Select Image</label>
                 <div className="flex items-center gap-4">
-                  <input type="file" accept="image/*" onChange={handleImageChange} required className="border border-gray-200 p-2.5 rounded-xl w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-primary/10 file:text-primary hover:file:bg-primary/20 transition-all cursor-pointer" />
+                  <input type="file" accept="image/*" onChange={handleImageChange} required className="border border-gray-200 dark:border-white/10 bg-white dark:bg-[#241F1B] text-gray-600 dark:text-[#D4CCC2] p-2.5 rounded-xl w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-primary/10 dark:file:bg-accent/20 file:text-primary dark:file:text-accent hover:file:bg-primary/20 dark:hover:file:bg-accent/30 transition-all cursor-pointer" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                <select name="category" required value={formData.category} onChange={handleInputChange} className="w-full border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none bg-white">
+                <label className="block text-sm font-medium text-gray-700 dark:text-[#D4CCC2] mb-1">Category</label>
+                <select name="category" required value={formData.category} onChange={handleInputChange} className="w-full border border-gray-200 dark:border-white/10 rounded-xl p-3 focus:ring-2 focus:ring-primary/20 dark:focus:ring-accent/20 focus:border-primary dark:focus:border-accent transition-all outline-none bg-white dark:bg-[#241F1B] text-dark dark:text-[#F5EFE6]">
                   {categories.map(c => (
                     <option key={c} value={c}>{c}</option>
                   ))}
@@ -185,13 +185,13 @@ const ManageGallery = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Caption (Optional)</label>
-                <input type="text" name="caption" value={formData.caption} onChange={handleInputChange} placeholder="E.g., Modern Office Setup" className="w-full border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none" />
+                <label className="block text-sm font-medium text-gray-700 dark:text-[#D4CCC2] mb-1">Caption (Optional)</label>
+                <input type="text" name="caption" value={formData.caption} onChange={handleInputChange} placeholder="E.g., Modern Office Setup" className="w-full border border-gray-200 dark:border-white/10 bg-white dark:bg-[#241F1B] text-dark dark:text-[#F5EFE6] placeholder:text-gray-400 dark:placeholder:text-[#8E857B] rounded-xl p-3 focus:ring-2 focus:ring-primary/20 dark:focus:ring-accent/20 focus:border-primary dark:focus:border-accent transition-all outline-none" />
               </div>
 
-              <div className="flex justify-end gap-3 pt-6 border-t border-gray-100 mt-8">
-                <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 rounded-xl font-medium text-gray-600 hover:bg-gray-100 transition-colors">Cancel</button>
-                <button type="submit" disabled={uploading} className="px-8 py-2.5 bg-dark text-white rounded-xl font-medium tracking-wide hover:bg-accent hover:shadow-lg hover:shadow-accent/30 transition-all duration-300 disabled:opacity-50 flex items-center gap-2">
+              <div className="flex justify-end gap-3 pt-6 border-t border-gray-100 dark:border-white/10 mt-8">
+                <button type="button" onClick={() => setShowForm(false)} className="px-6 py-2.5 rounded-xl font-medium text-gray-600 dark:text-[#B5ADA3] hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">Cancel</button>
+                <button type="submit" disabled={uploading} className="px-8 py-2.5 bg-dark dark:bg-accent text-white dark:text-dark rounded-xl font-medium tracking-wide hover:bg-accent dark:hover:bg-white hover:shadow-lg hover:shadow-accent/30 transition-all duration-300 disabled:opacity-50 flex items-center gap-2">
                   {uploading ? 'Uploading...' : 'Save to Gallery'}
                 </button>
               </div>
@@ -201,21 +201,21 @@ const ManageGallery = () => {
       )}
 
       {/* Gallery Grid */}
-      <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden p-6">
+      <div className="bg-white dark:bg-[#1B1714] rounded-3xl shadow-sm border border-gray-100 dark:border-white/10 overflow-hidden p-6">
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
              {[1, 2, 3, 4, 5, 6].map(i => <SkeletonLoader key={i} rows={1} className="h-48 rounded-xl" />)}
           </div>
         ) : items.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">
-            <ImageIcon size={48} className="mx-auto mb-4 text-gray-300" />
-            <p className="text-lg font-medium text-gray-700">No images in gallery</p>
+          <div className="text-center py-12 text-gray-500 dark:text-[#A9A197]">
+            <ImageIcon size={48} className="mx-auto mb-4 text-gray-300 dark:text-white/20" />
+            <p className="text-lg font-medium text-gray-700 dark:text-[#F5EFE6]">No images in gallery</p>
             <p className="text-sm">Click 'Add Image' to start building your portfolio.</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {items.map(item => (
-              <div key={item._id} className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+              <div key={item._id} className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-white/10">
                 <div className="aspect-square">
                   <img src={item.imageUrl} alt={item.caption} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>

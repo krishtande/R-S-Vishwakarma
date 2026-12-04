@@ -252,8 +252,8 @@ const Quote = () => {
   const getFieldClassName = (field, baseClass) =>
     `${baseClass} ${
       fieldErrors[field]
-        ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
-        : 'border-gray-200 focus:border-accent focus:ring-accent/10'
+        ? 'border-red-400 focus:border-red-500 focus:ring-red-100 dark:focus:ring-red-900/40'
+        : 'border-gray-200 dark:border-white/10 focus:border-accent focus:ring-accent/10'
     }`;
 
   const containerVariants = {
@@ -285,9 +285,9 @@ const Quote = () => {
   return (
     <div className="pt-28 pb-20 bg-bg min-h-screen relative overflow-hidden">
       {/* Decorative Blobs */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-32 left-1/2 w-96 h-96 bg-secondary/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-30 animate-blob"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-30 animate-blob animation-delay-2000"></div>
+      <div className="absolute -bottom-32 left-1/2 w-96 h-96 bg-secondary/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-20 animate-blob animation-delay-4000"></div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <motion.div
@@ -299,15 +299,15 @@ const Quote = () => {
           <span className="inline-block py-1 px-3 rounded-full bg-accent/10 text-accent font-bold tracking-widest uppercase text-xs mb-3 border border-accent/20">
             {t('quote.badge')}
           </span>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-heading font-bold text-dark mb-4 sm:mb-6 drop-shadow-sm">
-            {t('quote.titleStart')} <span className="text-primary italic">{t('quote.titleAccent')}</span>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4 sm:mb-6 drop-shadow-sm">
+            {t('quote.titleStart')} <span className="text-primary dark:text-accent italic">{t('quote.titleAccent')}</span>
           </h1>
-          <p className="text-gray-500 max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed font-light">
+          <p className="text-gray-500 dark:text-[#A9A197] max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed font-light">
             {t('quote.subtitle')}
           </p>
         </motion.div>
 
-        <div className="max-w-5xl mx-auto bg-white/80 backdrop-blur-2xl rounded-2xl sm:rounded-3xl lg:rounded-[3rem] shadow-2xl shadow-primary/5 overflow-hidden border border-white flex flex-col lg:flex-row">
+        <div className="max-w-5xl mx-auto bg-white/80 dark:bg-[#1B1714]/90 backdrop-blur-2xl rounded-2xl sm:rounded-3xl lg:rounded-[3rem] shadow-2xl shadow-primary/5 dark:shadow-black/50 overflow-hidden border border-white dark:border-white/10 flex flex-col lg:flex-row">
           {/* Left Sidebar */}
           <div className="w-full lg:w-2/5 relative min-h-[260px] sm:min-h-[350px] lg:min-h-[400px] bg-dark text-white p-6 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden">
             <div className="absolute inset-0 z-0">
@@ -369,7 +369,7 @@ const Quote = () => {
           </div>
 
           {/* Right Form */}
-          <div className="w-full lg:w-3/5 p-6 sm:p-10 lg:p-14 bg-white/50">
+          <div className="w-full lg:w-3/5 p-6 sm:p-10 lg:p-14 bg-white/50 dark:bg-[#1B1714]">
             <AnimatePresence>
               {status === 'success' && (
                 <motion.div
@@ -379,15 +379,15 @@ const Quote = () => {
                   exit={{ opacity: 0, height: 0, mb: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="p-5 bg-green-50/90 backdrop-blur-sm border border-green-200 text-green-800 rounded-2xl flex items-start gap-4 shadow-sm">
-                    <div className="bg-green-100 p-2 rounded-full shrink-0">
-                      <CheckCircle2 size={22} className="text-green-600" />
+                  <div className="p-5 bg-green-50/90 dark:bg-green-950/50 backdrop-blur-sm border border-green-200 dark:border-green-800/50 text-green-800 dark:text-green-200 rounded-2xl flex items-start gap-4 shadow-sm">
+                    <div className="bg-green-100 dark:bg-green-900/50 p-2 rounded-full shrink-0">
+                      <CheckCircle2 size={22} className="text-green-600 dark:text-green-400" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-green-900">
+                      <h4 className="font-bold text-green-900 dark:text-green-100">
                         {t('quote.successHeading')}
                       </h4>
-                      <p className="text-sm text-green-700 mt-1">
+                      <p className="text-sm text-green-700 dark:text-green-300 mt-1">
                         {feedbackDisplay}
                       </p>
                     </div>
@@ -403,8 +403,8 @@ const Quote = () => {
                   exit={{ opacity: 0, height: 0, mb: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="p-5 bg-red-50/90 backdrop-blur-sm border border-red-200 text-red-700 rounded-2xl flex items-start gap-3.5 shadow-sm">
-                    <AlertCircle size={20} className="text-red-500 shrink-0 mt-0.5" />
+                  <div className="p-5 bg-red-50/90 dark:bg-red-950/50 backdrop-blur-sm border border-red-200 dark:border-red-800/50 text-red-700 dark:text-red-300 rounded-2xl flex items-start gap-3.5 shadow-sm">
+                    <AlertCircle size={20} className="text-red-500 dark:text-red-400 shrink-0 mt-0.5" />
                     <span className="font-medium text-sm">
                       {feedbackDisplay || t('quote.genericError')}
                     </span>
@@ -425,12 +425,12 @@ const Quote = () => {
                 <motion.div variants={itemVariants} className="space-y-2">
                   <label
                     htmlFor="quote-name"
-                    className="text-sm font-medium text-gray-700 ml-1 block"
+                    className="text-sm font-medium text-gray-700 dark:text-[#E5DED4] ml-1 block"
                   >
                     {t('quote.fields.nameLabel')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 dark:text-[#9C9389] group-focus-within:text-accent transition-colors">
                       <User size={18} />
                     </div>
                     <input
@@ -450,7 +450,7 @@ const Quote = () => {
                       }
                       className={getFieldClassName(
                         'name',
-                        'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300'
+                        'w-full pl-11 pr-4 py-3.5 bg-white dark:bg-[#241F1B] text-dark dark:text-[#F5EFE6] border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-400 dark:placeholder:text-[#8E857B]'
                       )}
                       placeholder={t('quote.fields.namePlaceholder')}
                     />
@@ -459,7 +459,7 @@ const Quote = () => {
                     <p
                       id="quote-name-error"
                       role="alert"
-                      className="text-xs font-medium text-red-600 ml-1"
+                      className="text-xs font-medium text-red-600 dark:text-red-400 ml-1"
                     >
                       {translateValidationError(fieldErrors.name, t)}
                     </p>
@@ -469,12 +469,12 @@ const Quote = () => {
                 <motion.div variants={itemVariants} className="space-y-2">
                   <label
                     htmlFor="quote-phone"
-                    className="text-sm font-medium text-gray-700 ml-1 block"
+                    className="text-sm font-medium text-gray-700 dark:text-[#E5DED4] ml-1 block"
                   >
                     {t('quote.fields.phoneLabel')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 dark:text-[#9C9389] group-focus-within:text-accent transition-colors">
                       <Phone size={18} />
                     </div>
                     <input
@@ -494,7 +494,7 @@ const Quote = () => {
                       }
                       className={getFieldClassName(
                         'phone',
-                        'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300'
+                        'w-full pl-11 pr-4 py-3.5 bg-white dark:bg-[#241F1B] text-dark dark:text-[#F5EFE6] border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-400 dark:placeholder:text-[#8E857B]'
                       )}
                       placeholder={t('quote.fields.phonePlaceholder')}
                     />
@@ -503,7 +503,7 @@ const Quote = () => {
                     <p
                       id="quote-phone-error"
                       role="alert"
-                      className="text-xs font-medium text-red-600 ml-1"
+                      className="text-xs font-medium text-red-600 dark:text-red-400 ml-1"
                     >
                       {translateValidationError(fieldErrors.phone, t)}
                     </p>
@@ -515,12 +515,12 @@ const Quote = () => {
                 <motion.div variants={itemVariants} className="space-y-2">
                   <label
                     htmlFor="quote-service"
-                    className="text-sm font-medium text-gray-700 ml-1 block"
+                    className="text-sm font-medium text-gray-700 dark:text-[#E5DED4] ml-1 block"
                   >
                     {t('quote.fields.serviceLabel')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 dark:text-[#9C9389] group-focus-within:text-accent transition-colors">
                       <Wrench size={18} />
                     </div>
                     <select
@@ -537,7 +537,7 @@ const Quote = () => {
                       }
                       className={getFieldClassName(
                         'service',
-                        'w-full pl-11 pr-10 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all appearance-none shadow-sm text-gray-700 cursor-pointer'
+                        'w-full pl-11 pr-10 py-3.5 bg-white dark:bg-[#241F1B] border rounded-2xl focus:outline-none focus:ring-4 transition-all appearance-none shadow-sm text-gray-700 dark:text-[#F5EFE6] cursor-pointer'
                       )}
                     >
                       <optgroup label={t('quote.optgroupServices')}>
@@ -555,7 +555,7 @@ const Quote = () => {
                         ))}
                       </optgroup>
                     </select>
-                    <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
+                    <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400 dark:text-[#9C9389]">
                       <ChevronDown size={18} />
                     </div>
                   </div>
@@ -563,7 +563,7 @@ const Quote = () => {
                     <p
                       id="quote-service-error"
                       role="alert"
-                      className="text-xs font-medium text-red-600 ml-1"
+                      className="text-xs font-medium text-red-600 dark:text-red-400 ml-1"
                     >
                       {translateValidationError(fieldErrors.service, t)}
                     </p>
@@ -573,15 +573,15 @@ const Quote = () => {
                 <motion.div variants={itemVariants} className="space-y-2">
                   <label
                     htmlFor="quote-email"
-                    className="text-sm font-medium text-gray-700 ml-1 block"
+                    className="text-sm font-medium text-gray-700 dark:text-[#E5DED4] ml-1 block"
                   >
                     {t('quote.fields.emailLabel')}{' '}
-                    <span className="text-gray-400 font-normal text-xs">
+                    <span className="text-gray-400 dark:text-[#8E857B] font-normal text-xs">
                       {t('quote.fields.optionalTag')}
                     </span>
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 dark:text-[#9C9389] group-focus-within:text-accent transition-colors">
                       <Mail size={18} />
                     </div>
                     <input
@@ -600,7 +600,7 @@ const Quote = () => {
                       }
                       className={getFieldClassName(
                         'email',
-                        'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300'
+                        'w-full pl-11 pr-4 py-3.5 bg-white dark:bg-[#241F1B] text-dark dark:text-[#F5EFE6] border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-400 dark:placeholder:text-[#8E857B]'
                       )}
                       placeholder={t('quote.fields.emailPlaceholder')}
                     />
@@ -609,7 +609,7 @@ const Quote = () => {
                     <p
                       id="quote-email-error"
                       role="alert"
-                      className="text-xs font-medium text-red-600 ml-1"
+                      className="text-xs font-medium text-red-600 dark:text-red-400 ml-1"
                     >
                       {translateValidationError(fieldErrors.email, t)}
                     </p>
@@ -621,16 +621,16 @@ const Quote = () => {
                 <div className="flex items-center justify-between ml-1">
                   <label
                     htmlFor="quote-message"
-                    className="text-sm font-medium text-gray-700"
+                    className="text-sm font-medium text-gray-700 dark:text-[#E5DED4]"
                   >
                     {t('quote.fields.detailsLabel')} <span className="text-red-500">*</span>
                   </label>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-400 dark:text-[#8E857B]">
                     {detailsLength} / 2000
                   </span>
                 </div>
                 <div className="relative group">
-                  <div className="absolute top-4 left-0 pl-4 flex items-start pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
+                  <div className="absolute top-4 left-0 pl-4 flex items-start pointer-events-none text-gray-400 dark:text-[#9C9389] group-focus-within:text-accent transition-colors">
                     <MessageSquare size={18} />
                   </div>
                   <textarea
@@ -650,7 +650,7 @@ const Quote = () => {
                     }
                     className={getFieldClassName(
                       'message',
-                      'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300 resize-none'
+                      'w-full pl-11 pr-4 py-3.5 bg-white dark:bg-[#241F1B] text-dark dark:text-[#F5EFE6] border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-400 dark:placeholder:text-[#8E857B] resize-none'
                     )}
                     placeholder={t('quote.fields.detailsPlaceholder')}
                   ></textarea>
@@ -659,7 +659,7 @@ const Quote = () => {
                   <p
                     id="quote-message-error"
                     role="alert"
-                    className="text-xs font-medium text-red-600 ml-1"
+                    className="text-xs font-medium text-red-600 dark:text-red-400 ml-1"
                   >
                     {translateValidationError(fieldErrors.message, t)}
                   </p>
@@ -670,7 +670,7 @@ const Quote = () => {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="group relative w-full bg-dark text-white px-8 py-4 rounded-2xl font-bold overflow-hidden transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-lg cursor-pointer"
+                  className="group relative w-full bg-dark dark:bg-accent text-white dark:text-dark dark:hover:text-white px-8 py-4 rounded-2xl font-bold overflow-hidden transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:shadow-lg cursor-pointer"
                 >
                   <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="relative z-10 flex items-center justify-center gap-3">

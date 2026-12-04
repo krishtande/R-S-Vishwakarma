@@ -152,18 +152,18 @@ const About = () => {
               </div>
               <motion.div
                 style={{ y: y2 }}
-                className="absolute -bottom-8 right-2 sm:-right-6 bg-white p-6 sm:p-7 rounded-3xl shadow-2xl border border-gray-100 max-w-xs hidden sm:block"
+                className="absolute -bottom-8 right-2 sm:-right-6 bg-white dark:bg-[#1B1714] p-6 sm:p-7 rounded-3xl shadow-2xl dark:shadow-black/50 border border-gray-100 dark:border-white/15 max-w-xs hidden sm:block"
               >
                 <div className="flex items-center gap-3 text-accent mb-3">
                   <Award size={32} />
-                  <span className="font-heading font-bold text-2xl text-dark">
+                  <span className="font-heading font-bold text-2xl text-dark dark:text-[#F5EFE6]">
                     {t('about.qualityBadgeYears')}
                   </span>
                 </div>
-                <h4 className="font-heading font-bold text-lg text-dark mb-1">
+                <h4 className="font-heading font-bold text-lg text-dark dark:text-[#F5EFE6] mb-1">
                   {t('about.qualityBadgeTitle')}
                 </h4>
-                <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                <p className="text-gray-500 dark:text-[#A9A197] text-xs sm:text-sm leading-relaxed">
                   {t('about.qualityBadgeDesc')}
                 </p>
               </motion.div>
@@ -182,13 +182,13 @@ const About = () => {
                   {t('about.storyBadge')}
                 </h4>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark mb-6 leading-tight">
+              <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6 leading-tight">
                 {t('about.storyTitleStart')}{' '}
-                <span className="italic font-light text-primary">
+                <span className="italic font-light text-primary dark:text-accent">
                   {t('about.storyTitleAccent')}
                 </span>
               </h2>
-              <div className="space-y-5 text-base sm:text-lg text-gray-600 font-light leading-relaxed">
+              <div className="space-y-5 text-base sm:text-lg text-gray-600 dark:text-[#B5ADA3] font-light leading-relaxed">
                 <p>{t('about.storyP1')}</p>
                 <p>{t('about.storyP2')}</p>
                 <p>{t('about.storyP3')}</p>
@@ -199,7 +199,7 @@ const About = () => {
       </section>
 
       {/* Our Mission Section */}
-      <section className="py-20 sm:py-24 bg-white relative">
+      <section className="py-20 sm:py-24 bg-white dark:bg-[#161311] relative transition-colors duration-300">
         <div className="container mx-auto px-4 sm:px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
@@ -215,11 +215,11 @@ const About = () => {
                   {t('about.missionBadge')}
                 </h4>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark mb-6 leading-tight">
+              <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6 leading-tight">
                 {t('about.missionTitleStart')}{' '}
-                <span className="italic font-light text-primary">{t('about.missionTitleAccent')}</span>
+                <span className="italic font-light text-primary dark:text-accent">{t('about.missionTitleAccent')}</span>
               </h2>
-              <p className="text-gray-600 text-base sm:text-lg font-light leading-relaxed mb-8">
+              <p className="text-gray-600 dark:text-[#B5ADA3] text-base sm:text-lg font-light leading-relaxed mb-8">
                 {t('about.missionDesc')}
               </p>
 
@@ -229,16 +229,16 @@ const About = () => {
                   return (
                     <div
                       key={pillar.title}
-                      className="flex items-start gap-4 p-4 rounded-2xl bg-bg border border-accent/15"
+                      className="flex items-start gap-4 p-4 rounded-2xl bg-bg dark:bg-[#1B1714] border border-accent/15 dark:border-white/10"
                     >
-                      <div className="w-11 h-11 rounded-xl bg-dark text-accent flex items-center justify-center shrink-0">
+                      <div className="w-11 h-11 rounded-xl bg-dark dark:bg-[#241F1B] border border-transparent dark:border-white/10 text-accent flex items-center justify-center shrink-0">
                         <Icon size={20} />
                       </div>
                       <div>
-                        <h3 className="font-heading font-bold text-dark text-lg mb-1">
+                        <h3 className="font-heading font-bold text-dark dark:text-[#F5EFE6] text-lg mb-1">
                           {pillar.title}
                         </h3>
-                        <p className="text-gray-600 text-sm font-light leading-relaxed">
+                        <p className="text-gray-600 dark:text-[#A9A197] text-sm font-light leading-relaxed">
                           {pillar.description}
                         </p>
                       </div>
@@ -284,8 +284,8 @@ const About = () => {
             <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base mb-3">
               {t('about.behindBadge')}
             </h4>
-            <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark">
-              {t('about.behindTitleStart')} <span className="italic text-primary">{t('about.behindTitleAccent')}</span>
+            <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
+              {t('about.behindTitleStart')} <span className="italic text-primary dark:text-accent">{t('about.behindTitleAccent')}</span>
             </h2>
           </div>
 
@@ -330,7 +330,7 @@ const About = () => {
       </section>
 
       {/* Team Section (Photo, Name, Role) */}
-      <TeamSection bgClass="bg-white" />
+      <TeamSection bgClass="bg-white dark:bg-[#161311] transition-colors duration-300" />
 
       {/* Bottom Consultation CTA */}
       <section className="py-16 bg-bg">

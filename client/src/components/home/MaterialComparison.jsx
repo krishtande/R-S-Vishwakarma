@@ -14,7 +14,7 @@ const renderStars = (count) => {
     <Star 
       key={i} 
       size={18} 
-      className={`${i < count ? 'text-accent fill-accent' : 'text-gray-300'}`} 
+      className={`${i < count ? 'text-accent fill-accent' : 'text-gray-300 dark:text-white/20'}`} 
     />
   ));
 };
@@ -25,22 +25,22 @@ const MaterialComparison = () => {
   const localizedRows = Array.isArray(translatedRows) ? translatedRows : [];
 
   return (
-    <section className="py-28 bg-white relative">
+    <section className="py-28 bg-white dark:bg-[#161311] relative transition-colors duration-300">
       <div className="container mx-auto px-6 md:px-12 max-w-6xl">
         <div className="text-center mb-16">
           <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.materialComparison.badge')}</h4>
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-6">
-            {t('home.materialComparison.titleStart')} <span className="italic font-light text-primary">{t('home.materialComparison.titleAccent')}</span>
+          <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
+            {t('home.materialComparison.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.materialComparison.titleAccent')}</span>
           </h2>
-          <p className="text-gray-500 text-lg leading-relaxed max-w-xl mx-auto font-light">
+          <p className="text-gray-500 dark:text-[#A9A197] text-lg leading-relaxed max-w-xl mx-auto font-light">
             {t('home.materialComparison.subtitle')}
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-3xl shadow-xl border border-gray-100">
-          <table className="w-full text-left bg-white border-collapse min-w-[800px]">
+        <div className="overflow-x-auto rounded-3xl shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10">
+          <table className="w-full text-left bg-white dark:bg-[#1B1714] border-collapse min-w-[800px]">
             <thead>
-              <tr className="bg-dark text-white">
+              <tr className="bg-dark dark:bg-[#0C0A09] text-white">
                 <th className="p-6 font-heading text-xl rounded-tl-3xl">{t('home.materialComparison.headers.material')}</th>
                 <th className="p-6">
                   <div className="flex items-center gap-2"><Droplets size={20} className="text-accent" /> {t('home.materialComparison.headers.waterProof')}</div>
@@ -64,9 +64,9 @@ const MaterialComparison = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className={`border-b border-gray-100 hover:bg-primary/5 hover:shadow-md transition-all duration-300 relative group ${index === comparisons.length - 1 ? 'border-0' : ''}`}
+                    className={`border-b border-gray-100 dark:border-white/10 hover:bg-primary/5 dark:hover:bg-accent/10 hover:shadow-md transition-all duration-300 relative group ${index === comparisons.length - 1 ? 'border-0' : ''}`}
                   >
-                    <td className="p-6 font-bold text-dark text-lg">{loc.material || row.material}</td>
+                    <td className="p-6 font-bold text-dark dark:text-[#F5EFE6] text-lg">{loc.material || row.material}</td>
                     <td className="p-6">
                       <div className="flex gap-1">{renderStars(row.waterproof)}</div>
                     </td>
@@ -76,7 +76,7 @@ const MaterialComparison = () => {
                     <td className="p-6">
                       <div className="flex gap-1">{renderStars(row.premium)}</div>
                     </td>
-                    <td className="p-6 text-sm text-gray-500">{loc.desc || row.desc}</td>
+                    <td className="p-6 text-sm text-gray-500 dark:text-[#A9A197]">{loc.desc || row.desc}</td>
                   </motion.tr>
                 );
               })}

@@ -19,14 +19,14 @@ const FurnitureByMaterial = () => {
   const activeDesc = t(`home.materials.items.${activeBase.id}.desc`, activeBase.desc);
 
   return (
-    <section className="py-28 bg-white relative overflow-hidden">
+    <section className="py-28 bg-white dark:bg-[#161311] relative overflow-hidden transition-colors duration-300">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col lg:flex-row gap-16">
           {/* Left: Interactive List */}
           <div className="lg:w-1/3 flex flex-col justify-center">
             <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.materials.badge')}</h4>
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-10">
-              {t('home.materials.titleStart')} <span className="italic font-light text-primary">{t('home.materials.titleAccent')}</span>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-10">
+              {t('home.materials.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.materials.titleAccent')}</span>
             </h2>
             
             <div className="flex flex-col gap-2">
@@ -39,8 +39,8 @@ const FurnitureByMaterial = () => {
                     onClick={() => setActiveId(mat.id)}
                     className={`flex items-center justify-between p-5 rounded-2xl transition-all duration-300 text-left ${
                       activeId === mat.id 
-                        ? 'bg-primary text-white shadow-xl translate-x-2' 
-                        : 'bg-bg hover:bg-gray-100 text-dark hover:translate-x-1'
+                        ? 'bg-primary dark:bg-accent text-white dark:text-dark shadow-xl translate-x-2' 
+                        : 'bg-bg dark:bg-[#241F1B] hover:bg-gray-100 dark:hover:bg-[#2E2722] text-dark dark:text-[#F5EFE6] hover:translate-x-1 border border-transparent dark:border-white/10'
                     }`}
                   >
                     <div className="flex items-center gap-4">
@@ -48,7 +48,7 @@ const FurnitureByMaterial = () => {
                       <span className="font-bold text-lg">{matName}</span>
                     </div>
                     {activeId === mat.id && (
-                      <ArrowRight size={20} className="text-accent animate-pulse shrink-0" />
+                      <ArrowRight size={20} className="text-accent dark:text-dark animate-pulse shrink-0" />
                     )}
                   </button>
                 );

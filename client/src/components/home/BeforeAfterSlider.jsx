@@ -64,14 +64,14 @@ const BeforeAfterSlider = () => {
   const afterImg = transformation?.afterImage || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80";
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-24 bg-white dark:bg-[#161311] relative overflow-hidden transition-colors duration-300">
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
           <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.beforeAfter.badge')}</h4>
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-6">
+          <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
             {t('home.beforeAfter.title')}
           </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg font-light">
+          <p className="text-gray-500 dark:text-gray-300 max-w-2xl mx-auto text-lg font-light">
             {t('home.beforeAfter.subtitle')}
           </p>
         </div>
@@ -79,7 +79,7 @@ const BeforeAfterSlider = () => {
         <div className="flex justify-center">
           <div
             ref={containerRef}
-            className="relative w-full max-w-5xl aspect-[4/3] md:aspect-[16/9] rounded-2xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl cursor-ew-resize group select-none bg-gray-100 touch-none"
+            className="relative w-full max-w-5xl aspect-[4/3] md:aspect-[16/9] rounded-2xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl cursor-ew-resize group select-none bg-gray-100 dark:bg-[#241F1B] touch-none"
             onMouseDown={(e) => {
               setIsDragging(true);
               handleMove(e.clientX);
@@ -121,7 +121,7 @@ const BeforeAfterSlider = () => {
               className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_15px_rgba(0,0,0,0.5)] z-10 flex items-center justify-center cursor-ew-resize transition-all duration-75"
               style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
             >
-              <div className={`w-12 h-12 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary transition-transform duration-300 ${isDragging ? 'scale-110 shadow-primary/30' : 'group-hover:scale-110'}`}>
+              <div className={`w-12 h-12 bg-white dark:bg-[#1B1714] rounded-full shadow-2xl flex items-center justify-center text-primary dark:text-accent border border-transparent dark:border-white/20 transition-transform duration-300 ${isDragging ? 'scale-110 shadow-primary/30' : 'group-hover:scale-110'}`}>
                 <GripVertical size={24} />
               </div>
             </div>

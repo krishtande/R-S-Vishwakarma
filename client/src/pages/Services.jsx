@@ -52,10 +52,10 @@ const Services = () => {
           <span className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm block mb-2">
             {t('services.introBadge')}
           </span>
-          <h2 className="text-2xl sm:text-4xl font-heading font-bold text-dark mb-3">
+          <h2 className="text-2xl sm:text-4xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-3">
             {t('services.introTitle')}
           </h2>
-          <p className="text-gray-500 text-sm sm:text-base font-light">
+          <p className="text-gray-500 dark:text-[#A9A197] text-sm sm:text-base font-light">
             {t('services.introSubtitle')}
           </p>
         </div>
@@ -79,10 +79,10 @@ const Services = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ delay: (index % 3) * 0.08, duration: 0.5 }}
-                className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100/90 flex flex-col transition-all duration-300 group"
+                className="bg-white dark:bg-[#1B1714] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-black/40 border border-gray-100/90 dark:border-white/10 flex flex-col transition-all duration-300 group"
               >
                 {/* Service Image */}
-                <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-gray-100 shrink-0">
+                <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-gray-100 dark:bg-[#241F1B] shrink-0">
                   <img
                     src={service.image || FALLBACK_SERVICE_IMAGE}
                     alt={localizedTitle}
@@ -95,17 +95,17 @@ const Services = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark/50 via-dark/10 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-4 w-11 h-11 rounded-2xl bg-white/95 backdrop-blur-md text-primary group-hover:bg-primary group-hover:text-white flex items-center justify-center shadow-lg transition-colors duration-300 border border-white/70">
+                  <div className="absolute bottom-3 left-4 w-11 h-11 rounded-2xl bg-white/95 dark:bg-[#1B1714]/95 backdrop-blur-md text-primary dark:text-accent group-hover:bg-primary dark:group-hover:bg-accent group-hover:text-white dark:group-hover:text-dark flex items-center justify-center shadow-lg transition-colors duration-300 border border-white/70 dark:border-white/15">
                     <Icon size={21} />
                   </div>
                 </div>
 
                 {/* Card Body */}
                 <div className="p-6 sm:p-7 flex flex-col flex-grow">
-                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark mb-2.5 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2.5 group-hover:text-primary dark:group-hover:text-accent transition-colors">
                     {localizedTitle}
                   </h3>
-                  <p className="text-gray-500 text-sm font-light leading-relaxed mb-5">
+                  <p className="text-gray-500 dark:text-[#A9A197] text-sm font-light leading-relaxed mb-5">
                     {localizedShortDesc}
                   </p>
 
@@ -114,28 +114,28 @@ const Services = () => {
                       {visibleItems.map((item) => (
                         <span
                           key={item}
-                          className="text-xs font-medium text-dark/80 bg-bg px-2.5 py-1 rounded-full border border-accent/20"
+                          className="text-xs font-medium text-dark/80 dark:text-[#E5DED4] bg-bg dark:bg-[#241F1B] px-2.5 py-1 rounded-full border border-accent/20 dark:border-white/10"
                         >
                           {item}
                         </span>
                       ))}
                       {remainingCount > 0 && (
-                        <span className="text-xs font-medium text-primary bg-accent/15 px-2.5 py-1 rounded-full">
+                        <span className="text-xs font-medium text-primary dark:text-accent bg-accent/15 px-2.5 py-1 rounded-full">
                           {t('services.moreTemplate', { count: remainingCount })}
                         </span>
                       )}
                     </div>
                   )}
 
-                  <div className="mt-auto pt-4 border-t border-gray-100">
+                  <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/10">
                     <Link
                       to={quoteHref}
-                      className="w-full inline-flex items-center justify-between px-5 py-3 rounded-2xl bg-dark hover:bg-primary text-white font-semibold text-sm transition-colors duration-300 shadow-sm"
+                      className="w-full inline-flex items-center justify-between px-5 py-3 rounded-2xl bg-dark dark:bg-accent hover:bg-primary dark:hover:bg-white text-white dark:text-dark font-semibold text-sm transition-colors duration-300 shadow-sm"
                     >
                       <span>{t('services.getQuoteBtn')}</span>
                       <ArrowRight
                         size={16}
-                        className="text-accent group-hover:translate-x-1 transition-transform"
+                        className="text-accent dark:text-dark group-hover:translate-x-1 transition-transform"
                       />
                     </Link>
                   </div>

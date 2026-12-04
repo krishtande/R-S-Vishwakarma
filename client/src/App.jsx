@@ -141,7 +141,7 @@ function AppContent() {
 function App() {
   return (
     <Router>
-      <Toaster position="top-right" toastOptions={{ className: 'font-body text-sm' }} />
+      <Toaster position="top-right" toastOptions={{ className: 'font-body text-sm dark:!bg-[#241F1B] dark:!text-[#F5EFE6] dark:!border dark:!border-white/10' }} />
       <AppContent />
     </Router>
   );

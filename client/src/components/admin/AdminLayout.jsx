@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Package, FolderGit2, MessageSquare, LogOut, Menu, X, Users, Image as ImageIcon, Star, ArrowRightLeft, FileText } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import ThemeToggle from '../ui/ThemeToggle';
+import LanguageSwitch from '../ui/LanguageSwitch';
 
 const AdminLayout = () => {
   const { t } = useLanguage();
@@ -57,9 +59,9 @@ const AdminLayout = () => {
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
+    <div className="flex h-screen bg-gray-50 dark:bg-[#110F0D] overflow-hidden">
       {/* Sidebar */}
-      <aside className={`bg-gradient-to-b from-[#151515] to-[#0A0A0A] border-r border-gray-800 text-white w-72 flex-shrink-0 transition-transform duration-500 ease-in-out z-30 ${isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'} absolute md:relative h-full`}>
+      <aside className={`bg-gradient-to-b from-[#151515] to-[#0A0A0A] border-r border-gray-800 dark:border-white/10 text-white w-72 flex-shrink-0 transition-transform duration-500 ease-in-out z-30 ${isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'} absolute md:relative h-full`}>
         <div className="h-24 flex items-center justify-between px-8 border-b border-white/10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-[40px] -translate-y-1/2 translate-x-1/2"></div>
           <span className="text-2xl font-heading font-bold text-white relative z-10">RSV <span className="text-accent">{t('admin.layout.brandAccent')}</span></span>
@@ -106,22 +108,26 @@ const AdminLayout = () => {
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none"></div>
 
         {/* Header */}
-        <header className="h-24 bg-white/70 backdrop-blur-xl border-b border-gray-100 flex items-center px-8 z-20 flex-shrink-0 sticky top-0">
+        <header className="h-24 bg-white/70 dark:bg-[#161311]/85 backdrop-blur-xl border-b border-gray-100 dark:border-white/10 flex items-center px-4 sm:px-8 z-20 flex-shrink-0 sticky top-0">
           <button 
-            className="text-gray-500 hover:text-dark focus:outline-none md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            className="text-gray-500 dark:text-[#A9A197] hover:text-dark dark:hover:text-[#F5EFE6] focus:outline-none md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
             onClick={() => setIsSidebarOpen(true)}
           >
             <Menu size={24} />
           </button>
           
-          <div className="ml-auto flex items-center gap-5">
+          <div className="ml-auto flex items-center gap-3 sm:gap-5">
+            <div className="flex items-center gap-2">
+              <ThemeToggle isSolid />
+              <LanguageSwitch isSolid />
+            </div>
             <div className="text-right hidden sm:block">
-              <p className="text-sm font-bold text-dark leading-tight">{t('admin.layout.superAdmin')}</p>
-              <p className="text-xs text-gray-500 font-medium">{t('admin.layout.systemManager')}</p>
+              <p className="text-sm font-bold text-dark dark:text-[#F5EFE6] leading-tight">{t('admin.layout.superAdmin')}</p>
+              <p className="text-xs text-gray-500 dark:text-[#A9A197] font-medium">{t('admin.layout.systemManager')}</p>
             </div>
             <div className="w-12 h-12 bg-gradient-to-tr from-accent to-primary rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-accent/20 border border-white/20 relative">
               SA
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></span>
+              <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white dark:border-[#161311] rounded-full"></span>
             </div>
           </div>
         </header>

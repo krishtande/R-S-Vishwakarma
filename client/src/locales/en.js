@@ -26,6 +26,11 @@ const en = {
     switchToHindi: 'Switch website language to Hindi',
     switchToEnglish: 'Switch website language to English',
     locationTag: 'Ahmedabad, Gujarat • Craftsmanship Since 2005',
+    themeLabel: 'Theme',
+    lightMode: 'Light',
+    darkMode: 'Dark',
+    switchToDark: 'Switch to dark mode',
+    switchToLight: 'Switch to light mode',
   },
 
   titles: {

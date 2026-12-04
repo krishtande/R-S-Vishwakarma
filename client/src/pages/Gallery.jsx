@@ -76,16 +76,16 @@ const Gallery = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-dark mb-8 leading-[1.1]"
+            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-8 leading-[1.1]"
           >
-            {t('gallery.titleStart')} <span className="italic font-light text-primary">{t('gallery.titleAccent')}</span>
+            {t('gallery.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('gallery.titleAccent')}</span>
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-gray-500 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed"
+            className="text-gray-500 dark:text-[#A9A197] text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed"
           >
             {t('gallery.pageSubtitle')}
           </motion.p>
@@ -104,8 +104,8 @@ const Gallery = () => {
               onClick={() => setActiveCategory(cat)}
               className={`px-6 py-2.5 rounded-full font-medium transition-all duration-300 text-sm md:text-base border ${
                 activeCategory === cat 
-                  ? 'bg-dark text-white border-dark shadow-lg shadow-dark/20' 
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-dark hover:text-dark'
+                  ? 'bg-dark dark:bg-accent text-white dark:text-dark border-dark dark:border-accent shadow-lg shadow-dark/20 dark:shadow-black/30' 
+                  : 'bg-white dark:bg-[#1B1714] text-gray-600 dark:text-[#D4CCC2] border-gray-200 dark:border-white/10 hover:border-dark dark:hover:border-accent hover:text-dark dark:hover:text-[#F5EFE6]'
               }`}
             >
               {t(`gallery.categories.${cat}`, cat)}
@@ -120,13 +120,13 @@ const Gallery = () => {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((item) => (
-                <div key={item} className="h-80 bg-gray-200 animate-pulse rounded-3xl"></div>
+                <div key={item} className="h-80 bg-gray-200 dark:bg-[#241F1B] animate-pulse rounded-3xl"></div>
               ))}
             </div>
           ) : filteredItems.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-3xl border border-gray-100">
-              <h3 className="text-2xl font-bold text-dark mb-2">{t('gallery.noImagesTitle')}</h3>
-              <p className="text-gray-500">
+            <div className="text-center py-20 bg-white dark:bg-[#1B1714] rounded-3xl border border-gray-100 dark:border-white/10">
+              <h3 className="text-2xl font-bold text-dark dark:text-[#F5EFE6] mb-2">{t('gallery.noImagesTitle')}</h3>
+              <p className="text-gray-500 dark:text-[#A9A197]">
                 {t('gallery.noImagesSubtitle', { category: t(`gallery.categories.${activeCategory}`, activeCategory) })}
               </p>
             </div>

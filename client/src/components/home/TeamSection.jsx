@@ -16,11 +16,11 @@ const TeamSection = ({ bgClass = 'bg-bg' }) => {
           </h4>
           <h2
             id="team-section-heading"
-            className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mb-4 sm:mb-6 text-dark"
+            className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mb-4 sm:mb-6 text-dark dark:text-[#F5EFE6]"
           >
             {t('about.team.title')}
           </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-sm sm:text-lg font-light">
+          <p className="text-gray-500 dark:text-[#A9A197] max-w-2xl mx-auto text-sm sm:text-lg font-light">
             {t('about.team.subtitle')}
           </p>
         </div>

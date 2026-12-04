@@ -6,8 +6,8 @@ import { useLanguage } from '../../context/LanguageContext';
 const Footer = () => {
   const { t } = useLanguage();
   return (
-    <footer className="bg-dark text-white pt-16 pb-8">
-      <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 border-b border-gray-700 pb-12">
+    <footer className="bg-dark dark:bg-[#0B0908] text-white pt-16 pb-8 border-t border-transparent dark:border-white/10">
+      <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 border-b border-gray-700 dark:border-white/10 pb-12">
         {/* Brand */}
         <div className="space-y-4">
           <h3 className="text-3xl font-heading text-accent">{t('common.brandFull')}</h3>

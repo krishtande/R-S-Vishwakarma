@@ -17,7 +17,7 @@ const WhyChooseUs = () => {
   const localizedFeatures = Array.isArray(translatedFeatures) ? translatedFeatures : [];
 
   return (
-    <section className="py-28 bg-white relative">
+    <section className="py-28 bg-white dark:bg-[#161311] relative transition-colors duration-300">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col lg:flex-row items-center gap-16">
           <motion.div
@@ -28,10 +28,10 @@ const WhyChooseUs = () => {
             className="w-full lg:w-1/2"
           >
             <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.whyChooseUs.badge')}</h4>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark mb-6">
-              {t('home.whyChooseUs.titleStart')} <span className="italic font-light text-primary">{t('home.whyChooseUs.titleAccent')}</span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
+              {t('home.whyChooseUs.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.whyChooseUs.titleAccent')}</span>
             </h2>
-            <p className="text-gray-500 text-lg leading-relaxed mb-8 font-light max-w-xl">
+            <p className="text-gray-500 dark:text-[#A9A197] text-lg leading-relaxed mb-8 font-light max-w-xl">
               {t('home.whyChooseUs.subtitle')}
             </p>
             
@@ -40,12 +40,12 @@ const WhyChooseUs = () => {
                 const loc = localizedFeatures[index] || {};
                 return (
                   <div key={index} className="flex gap-4 items-start group">
-                    <div className="w-12 h-12 rounded-xl bg-gray-50 flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors duration-300 text-dark border border-gray-100">
+                    <div className="w-12 h-12 rounded-xl bg-gray-50 dark:bg-[#241F1B] flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors duration-300 text-dark dark:text-[#F5EFE6] border border-gray-100 dark:border-white/10">
                       {feature.icon}
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-dark mb-1 group-hover:text-accent transition-colors duration-300">{loc.title || feature.title}</h3>
-                      <p className="text-sm text-gray-500 leading-snug">{loc.desc || feature.desc}</p>
+                      <h3 className="text-lg font-bold text-dark dark:text-[#F5EFE6] mb-1 group-hover:text-accent transition-colors duration-300">{loc.title || feature.title}</h3>
+                      <p className="text-sm text-gray-500 dark:text-[#A9A197] leading-snug">{loc.desc || feature.desc}</p>
                     </div>
                   </div>
                 );
@@ -68,13 +68,13 @@ const WhyChooseUs = () => {
               <motion.div 
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute bottom-8 left-8 bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-white max-w-[250px]"
+                className="absolute bottom-8 left-8 bg-white/90 dark:bg-[#1B1714]/90 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-white dark:border-white/15 max-w-[250px]"
               >
                 <div className="flex items-center gap-4 mb-2">
                   <Shield className="text-accent" size={32} />
-                  <span className="text-2xl font-heading font-bold text-dark">{t('home.whyChooseUs.guaranteeValue')}</span>
+                  <span className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6]">{t('home.whyChooseUs.guaranteeValue')}</span>
                 </div>
-                <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">{t('home.whyChooseUs.guaranteeLabel')}</p>
+                <p className="text-sm font-bold text-gray-500 dark:text-[#A9A197] uppercase tracking-widest">{t('home.whyChooseUs.guaranteeLabel')}</p>
               </motion.div>
             </div>
           </motion.div>

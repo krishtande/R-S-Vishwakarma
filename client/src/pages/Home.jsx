@@ -80,10 +80,10 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
-                className="absolute -bottom-10 -right-10 bg-white/90 backdrop-blur-md p-10 rounded-[2.5rem] shadow-2xl hidden md:block border border-white"
+                className="absolute -bottom-10 -right-10 bg-white/90 dark:bg-[#1B1714]/95 backdrop-blur-md p-10 rounded-[2.5rem] shadow-2xl hidden md:block border border-white dark:border-white/15"
               >
-                <span className="block text-6xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary mb-2">{t('home.story.yearsBadge')}</span>
-                <span className="text-sm font-bold text-gray-500 uppercase tracking-widest">{t('home.story.yearsLine1')}<br />{t('home.story.yearsLine2')}</span>
+                <span className="block text-6xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary dark:to-[#E5C99E] mb-2">{t('home.story.yearsBadge')}</span>
+                <span className="text-sm font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest">{t('home.story.yearsLine1')}<br />{t('home.story.yearsLine2')}</span>
               </motion.div>
             </motion.div>
 
@@ -98,19 +98,19 @@ const Home = () => {
                 <div className="w-12 sm:w-16 h-[1px] bg-accent"></div>
                 <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-xl md:text-2xl inline-block">{t('home.story.badge')}</h4>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-dark mb-8 leading-[1.1]">
-                {t('home.story.titleStart')}<br/><span className="italic font-light text-primary">{t('home.story.titleAccent')}</span>
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-8 leading-[1.1]">
+                {t('home.story.titleStart')}<br/><span className="italic font-light text-primary dark:text-accent">{t('home.story.titleAccent')}</span>
               </h2>
-              <p className="text-gray-500 text-lg leading-relaxed mb-6 font-light">
+              <p className="text-gray-500 dark:text-gray-300 text-lg leading-relaxed mb-6 font-light">
                 {t('home.story.p1')}
               </p>
-              <p className="text-gray-500 text-lg leading-relaxed mb-12 font-light">
+              <p className="text-gray-500 dark:text-gray-300 text-lg leading-relaxed mb-12 font-light">
                 {t('home.story.p2')}
               </p>
-              <Link to="/about" className="group relative inline-flex items-center justify-center gap-4 bg-dark text-white px-10 py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20">
+              <Link to="/about" className="group relative inline-flex items-center justify-center gap-4 bg-dark dark:bg-accent text-white dark:text-dark px-10 py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20">
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <span className="relative z-10 font-bold tracking-wide">{t('home.story.cta')}</span>
-                <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform" />
+                <span className="relative z-10 font-bold tracking-wide group-hover:text-white transition-colors">{t('home.story.cta')}</span>
+                <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 group-hover:text-white transition-all" />
               </Link>
             </motion.div>
           </div>
@@ -118,7 +118,7 @@ const Home = () => {
       </section>
 
       {/* 4. FEATURED PRODUCTS - Luxury Grid */}
-      <section className="py-28 bg-white relative">
+      <section className="py-28 bg-white dark:bg-[#161311] relative transition-colors duration-300">
         <div className="container mx-auto px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -131,11 +131,11 @@ const Home = () => {
                 <div className="w-16 h-[1px] bg-accent"></div>
                 <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.featuredProducts.badge')}</h4>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark">
-                {t('home.featuredProducts.titleStart')} <span className="italic font-light text-primary">{t('home.featuredProducts.titleAccent')}</span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
+                {t('home.featuredProducts.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.featuredProducts.titleAccent')}</span>
               </h2>
             </div>
-            <Link to="/products" className="inline-flex items-center gap-3 font-bold text-dark hover:text-accent transition-colors pb-2 border-b border-dark hover:border-accent uppercase tracking-widest text-sm">
+            <Link to="/products" className="inline-flex items-center gap-3 font-bold text-dark dark:text-[#F5EFE6] hover:text-accent transition-colors pb-2 border-b border-dark dark:border-white/30 hover:border-accent uppercase tracking-widest text-sm">
               {t('home.featuredProducts.viewAll')} <ArrowRight size={16} />
             </Link>
           </motion.div>
@@ -154,7 +154,7 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ delay: index * 0.1, duration: 0.6 }}
-                  className="group relative bg-bg rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700"
+                  className="group relative bg-bg dark:bg-[#1B1714] rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700 border border-transparent dark:border-white/10"
                 >
                   <div className="relative h-[400px] overflow-hidden">
                     <img src={product.images && product.images[0] ? product.images[0] : ''} alt={prodName} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
@@ -169,8 +169,8 @@ const Home = () => {
                   </div>
                   
                   <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 z-10">
-                    <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/50">
-                      <h3 className="text-2xl font-heading font-bold text-dark mb-1 truncate">{prodName}</h3>
+                    <div className="bg-white/90 dark:bg-[#1B1714]/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/50 dark:border-white/15">
+                      <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-1 truncate">{prodName}</h3>
                       <p className="text-accent font-bold text-lg">₹{product.price?.toLocaleString()}</p>
                     </div>
                   </div>
