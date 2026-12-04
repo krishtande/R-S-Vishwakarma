@@ -8,7 +8,7 @@
 
 const PRIMARY_PHONE = '+91 8808728154';
 const SECONDARY_PHONE = '+91 9925482498';
-const COMPANY_EMAIL = 'Rsvishwakarmacompany@gmail.com';
+const COMPANY_EMAIL = 'rsvishwakarmacompany@gmail.com';
 const DEFAULT_WHATSAPP_MESSAGE =
   'Hello R.S. Vishwakarma & Company! I would like to inquire about your furniture and interior design services.';
 
