@@ -1,6 +1,29 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_ALLOWED_REGEX = /^[+\d\s()-]+$/;
 
+export const VALIDATION_MESSAGE_KEYS = {
+  'Please enter your full name.': 'validation.nameRequired',
+  'Full name must be at least 2 characters.': 'validation.nameMinLength',
+  'Full name cannot exceed 100 characters.': 'validation.nameMaxLength',
+  'Please enter your phone number.': 'validation.phoneRequired',
+  'Please enter a valid 10 to 15 digit phone number.': 'validation.phoneInvalid',
+  'Please enter your email address.': 'validation.emailRequired',
+  'Please enter a valid email address.': 'validation.emailInvalid',
+  'Please select a service.': 'validation.serviceRequired',
+  'Please select a valid service option.': 'validation.serviceInvalid',
+  'Please enter your project details.': 'validation.detailsRequired',
+  'Please enter your message.': 'validation.messageRequired',
+  'Project details must be at least 10 characters long.': 'validation.detailsMinLength',
+  'Message must be at least 10 characters long.': 'validation.messageMinLength',
+  'Message cannot exceed 2000 characters.': 'validation.messageMaxLength',
+};
+
+export const translateValidationError = (message, t) => {
+  if (!message || typeof t !== 'function') return message || '';
+  const key = VALIDATION_MESSAGE_KEYS[message];
+  return key ? t(key, message) : message;
+};
+
 /**
  * Validates a single field of the Contact / Quote form.
  * Options: `{ requireEmail?: boolean, requireService?: boolean, isQuote?: boolean }`.

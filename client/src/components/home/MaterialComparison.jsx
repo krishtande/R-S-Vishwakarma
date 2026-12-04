@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Star, ShieldCheck, Droplets, Gem } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 const comparisons = [
   { material: 'Plywood', waterproof: 5, strength: 5, premium: 5, desc: 'Top choice for modular kitchens and heavy-duty furniture.' },
@@ -19,16 +20,20 @@ const renderStars = (count) => {
 };
 
 const MaterialComparison = () => {
+  const { t } = useLanguage();
+  const translatedRows = t('home.materialComparison.rows');
+  const localizedRows = Array.isArray(translatedRows) ? translatedRows : [];
+
   return (
     <section className="py-28 bg-white relative">
       <div className="container mx-auto px-6 md:px-12 max-w-6xl">
         <div className="text-center mb-16">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">Make an Informed Choice</h4>
+          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.materialComparison.badge')}</h4>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-6">
-            Material <span className="italic font-light text-primary">Comparison</span>
+            {t('home.materialComparison.titleStart')} <span className="italic font-light text-primary">{t('home.materialComparison.titleAccent')}</span>
           </h2>
           <p className="text-gray-500 text-lg leading-relaxed max-w-xl mx-auto font-light">
-            Understanding the core of your furniture ensures it lasts a lifetime. Compare the most popular materials used in our premium interior projects.
+            {t('home.materialComparison.subtitle')}
           </p>
         </div>
 
@@ -36,42 +41,45 @@ const MaterialComparison = () => {
           <table className="w-full text-left bg-white border-collapse min-w-[800px]">
             <thead>
               <tr className="bg-dark text-white">
-                <th className="p-6 font-heading text-xl rounded-tl-3xl">Core Material</th>
+                <th className="p-6 font-heading text-xl rounded-tl-3xl">{t('home.materialComparison.headers.material')}</th>
                 <th className="p-6">
-                  <div className="flex items-center gap-2"><Droplets size={20} className="text-accent" /> Water Proof</div>
+                  <div className="flex items-center gap-2"><Droplets size={20} className="text-accent" /> {t('home.materialComparison.headers.waterProof')}</div>
                 </th>
                 <th className="p-6">
-                  <div className="flex items-center gap-2"><ShieldCheck size={20} className="text-accent" /> Core Strength</div>
+                  <div className="flex items-center gap-2"><ShieldCheck size={20} className="text-accent" /> {t('home.materialComparison.headers.strength')}</div>
                 </th>
                 <th className="p-6">
-                  <div className="flex items-center gap-2"><Gem size={20} className="text-accent" /> Premium Feel</div>
+                  <div className="flex items-center gap-2"><Gem size={20} className="text-accent" /> {t('home.materialComparison.headers.premiumFeel')}</div>
                 </th>
-                <th className="p-6 rounded-tr-3xl">Best Used For</th>
+                <th className="p-6 rounded-tr-3xl">{t('home.materialComparison.headers.bestFor')}</th>
               </tr>
             </thead>
             <tbody>
-              {comparisons.map((row, index) => (
-                <motion.tr 
-                  key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className={`border-b border-gray-100 hover:bg-primary/5 hover:shadow-md transition-all duration-300 relative group ${index === comparisons.length - 1 ? 'border-0' : ''}`}
-                >
-                  <td className="p-6 font-bold text-dark text-lg">{row.material}</td>
-                  <td className="p-6">
-                    <div className="flex gap-1">{renderStars(row.waterproof)}</div>
-                  </td>
-                  <td className="p-6">
-                    <div className="flex gap-1">{renderStars(row.strength)}</div>
-                  </td>
-                  <td className="p-6">
-                    <div className="flex gap-1">{renderStars(row.premium)}</div>
-                  </td>
-                  <td className="p-6 text-sm text-gray-500">{row.desc}</td>
-                </motion.tr>
-              ))}
+              {comparisons.map((row, index) => {
+                const loc = localizedRows[index] || {};
+                return (
+                  <motion.tr 
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className={`border-b border-gray-100 hover:bg-primary/5 hover:shadow-md transition-all duration-300 relative group ${index === comparisons.length - 1 ? 'border-0' : ''}`}
+                  >
+                    <td className="p-6 font-bold text-dark text-lg">{loc.material || row.material}</td>
+                    <td className="p-6">
+                      <div className="flex gap-1">{renderStars(row.waterproof)}</div>
+                    </td>
+                    <td className="p-6">
+                      <div className="flex gap-1">{renderStars(row.strength)}</div>
+                    </td>
+                    <td className="p-6">
+                      <div className="flex gap-1">{renderStars(row.premium)}</div>
+                    </td>
+                    <td className="p-6 text-sm text-gray-500">{loc.desc || row.desc}</td>
+                  </motion.tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

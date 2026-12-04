@@ -5,18 +5,23 @@ import {
   getTelHref,
   getWhatsAppHref,
 } from '../../config/contactConfig';
+import { useLanguage } from '../../context/LanguageContext';
 
 const FloatingContactButtons = () => {
+  const { t } = useLanguage();
+  const callTitle = t('floating.callNowTitle', { phone: CONTACT_CONFIG.primaryPhoneDisplay });
+  const whatsappTitle = t('floating.whatsappTitle', { phone: CONTACT_CONFIG.primaryPhoneDisplay });
+
   return (
     <div
       className="fixed bottom-24 right-3.5 md:bottom-8 md:right-8 z-40 flex flex-col items-end gap-2.5 md:gap-3 pointer-events-none"
-      aria-label="Quick Contact Actions"
+      aria-label={t('floating.ariaLabel')}
     >
       {/* Floating Call Now Button */}
       <motion.a
         href={getTelHref()}
-        aria-label={`Call Now ${CONTACT_CONFIG.primaryPhoneDisplay}`}
-        title={`Call Now: ${CONTACT_CONFIG.primaryPhoneDisplay}`}
+        aria-label={callTitle}
+        title={callTitle}
         className="pointer-events-auto group flex items-center gap-2 md:gap-2.5 pl-1.5 pr-3.5 py-1.5 md:pl-2 md:pr-4 md:py-2 rounded-full bg-dark/95 text-white border border-accent/45 shadow-[0_10px_28px_rgba(31,31,31,0.28)] hover:bg-primary hover:border-accent hover:shadow-[0_14px_32px_rgba(93,64,55,0.38)] backdrop-blur-md transition-colors duration-300"
         initial={{ opacity: 0, y: 16, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -28,7 +33,7 @@ const FloatingContactButtons = () => {
           <Phone size={15} className="md:w-[17px] md:h-[17px]" />
         </span>
         <span className="text-xs md:text-sm font-semibold tracking-wide whitespace-nowrap">
-          Call Now
+          {t('floating.callNow')}
         </span>
       </motion.a>
 
@@ -37,8 +42,8 @@ const FloatingContactButtons = () => {
         href={getWhatsAppHref()}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        title={`Chat on WhatsApp (${CONTACT_CONFIG.primaryPhoneDisplay})`}
+        aria-label={t('floating.chatOnWhatsapp')}
+        title={whatsappTitle}
         className="pointer-events-auto group relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#25D366] text-white rounded-full border border-white/25 shadow-[0_12px_30px_rgba(37,211,102,0.38)] hover:shadow-[0_16px_36px_rgba(37,211,102,0.52)] transition-shadow duration-300"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -53,7 +58,7 @@ const FloatingContactButtons = () => {
 
         {/* Desktop hover label */}
         <span className="hidden md:flex items-center pointer-events-none opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-200 absolute right-full mr-3 px-3 py-1.5 rounded-full bg-dark/95 text-white text-xs font-medium whitespace-nowrap border border-accent/30 shadow-lg">
-          Chat on WhatsApp
+          {t('floating.chatOnWhatsapp')}
         </span>
 
         {/* Subtle Pulse Effect */}

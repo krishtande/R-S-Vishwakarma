@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ShoppingBag, Search, Filter, X, Eye, SlidersHorizontal, MessageCircle } from 'lucide-react';
 import TiltCard from '../components/ui/TiltCard';
 import { getWhatsAppHref } from '../config/contactConfig';
+import { useLanguage } from '../context/LanguageContext';
 
 const getRelativeUrl = (url) => {
   if (!url) return '';
@@ -81,6 +82,7 @@ const fallbackProducts = [
 ];
 
 const Products = () => {
+  const { t } = useLanguage();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -199,8 +201,8 @@ const Products = () => {
     <div className="pt-24 pb-16 bg-bg min-h-screen">
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-4">Our Collection</h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">Browse through our extensively curated collections of premium furniture designed to elevate your living spaces.</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-4">{t('products.pageTitle')}</h1>
+          <p className="text-gray-600 max-w-2xl mx-auto">{t('products.pageSubtitle')}</p>
         </div>
 
         {/* Search & Filter Bar - Sticky Glassmorphism */}
@@ -209,7 +211,7 @@ const Products = () => {
             <form onSubmit={handleSearch} className="relative w-full md:w-1/2">
               <input 
                 type="text"
-                placeholder="Search premium furniture..."
+                placeholder={t('products.searchPlaceholder')}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm"
@@ -218,7 +220,7 @@ const Products = () => {
               />
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
               <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-dark text-white px-6 py-2 rounded-xl text-sm font-bold tracking-wide hover:bg-accent hover:shadow-lg hover:shadow-accent/30 transition-all duration-300">
-                Search
+                {t('products.searchBtn')}
               </button>
             </form>
 
@@ -229,9 +231,9 @@ const Products = () => {
                   onChange={handleCategoryChange}
                   className="w-full appearance-none pl-12 pr-8 py-4 rounded-2xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm font-medium text-dark cursor-pointer"
                 >
-                  <option value="">All Categories</option>
+                  <option value="">{t('products.allCategories')}</option>
                   {categories.map(cat => (
-                    <option key={cat._id} value={cat._id}>{cat.name}</option>
+                    <option key={cat._id} value={cat._id}>{t(`products.categories.${cat._id}`, cat.name)}</option>
                   ))}
                 </select>
                 <Filter className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={20} />
@@ -239,7 +241,7 @@ const Products = () => {
               <button 
                 onClick={() => setShowFilters(!showFilters)}
                 className={`p-4 rounded-2xl border transition-all flex items-center justify-center shrink-0 ${showFilters ? 'bg-accent text-white border-accent shadow-lg shadow-accent/20' : 'bg-white/50 border-white text-gray-600 hover:bg-white hover:text-dark'}`}
-                title="Advanced Filters"
+                title={t('products.advancedFiltersTitle')}
               >
                 <SlidersHorizontal size={20} />
               </button>
@@ -256,22 +258,22 @@ const Products = () => {
               >
                 <div className="pt-4 mt-2 border-t border-gray-100 flex flex-wrap gap-4 items-end">
                   <div>
-                    <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Min Price (₹)</label>
+                    <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">{t('products.minPriceLabel')}</label>
                     <input 
                       type="number"
                       value={minPriceInput}
                       onChange={(e) => setMinPriceInput(e.target.value)}
-                      placeholder="0"
+                      placeholder={t('products.minPricePlaceholder')}
                       className="w-32 px-4 py-3 rounded-xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all shadow-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Max Price (₹)</label>
+                    <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">{t('products.maxPriceLabel')}</label>
                     <input 
                       type="number"
                       value={maxPriceInput}
                       onChange={(e) => setMaxPriceInput(e.target.value)}
-                      placeholder="Any"
+                      placeholder={t('products.maxPricePlaceholder')}
                       className="w-32 px-4 py-3 rounded-xl bg-white/50 border border-white focus:bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-all shadow-sm"
                     />
                   </div>
@@ -279,7 +281,7 @@ const Products = () => {
                     onClick={handleApplyFilters}
                     className="px-6 py-3 bg-dark text-white rounded-xl font-bold tracking-wide hover:bg-accent transition-all shadow-sm"
                   >
-                    Apply Filter
+                    {t('products.applyFilter')}
                   </button>
                   {(appliedMinPrice || appliedMaxPrice) && (
                     <button 
@@ -292,7 +294,7 @@ const Products = () => {
                       }}
                       className="px-6 py-3 bg-gray-100 text-gray-600 rounded-xl font-bold tracking-wide hover:bg-gray-200 transition-all shadow-sm"
                     >
-                      Clear
+                      {t('products.clearFilter')}
                     </button>
                   )}
                 </div>
@@ -312,7 +314,7 @@ const Products = () => {
                 className="bg-white p-4 rounded-xl shadow-sm border border-gray-100"
               >
                 <div className="bg-gray-200 h-64 rounded-lg mb-4 animate-pulse flex items-center justify-center text-gray-400">
-                  Loading...
+                  {t('products.loadingText')}
                 </div>
                 <div className="h-6 bg-gray-200 rounded w-3/4 mb-2 animate-pulse"></div>
                 <div className="h-4 bg-gray-200 rounded w-1/4 animate-pulse"></div>
@@ -322,13 +324,19 @@ const Products = () => {
         ) : products.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm">
             <ShoppingBag className="mx-auto text-gray-300 mb-4" size={64} />
-            <h2 className="text-2xl font-bold text-dark mb-2">No Products Found</h2>
-            <p className="text-gray-500">Try adjusting your search or filter criteria.</p>
+            <h2 className="text-2xl font-bold text-dark mb-2">{t('products.noProductsTitle')}</h2>
+            <p className="text-gray-500">{t('products.noProductsSubtitle')}</p>
           </div>
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              {products.map((product, index) => (
+              {products.map((product, index) => {
+                const prodName = product._id ? t(`products.fallbackItems.${product._id}.name`, product.name) : product.name;
+                const prodDesc = product._id ? t(`products.fallbackItems.${product._id}.description`, product.description) : product.description;
+                const prodCatLabel = product.category?._id
+                  ? t(`products.categories.${product.category._id}`, product.category.name || t('products.defaultCategoryLabel'))
+                  : (product.category?.name || t('products.defaultCategoryLabel'));
+                return (
                   <TiltCard key={product._id} className="h-full">
                     <motion.div 
                       initial={{ opacity: 0, y: 50 }}
@@ -343,9 +351,9 @@ const Products = () => {
                         className="relative h-[260px] sm:h-[320px] md:h-[380px] overflow-hidden cursor-pointer"
                       >
                         {product.images && product.images[0] ? (
-                          <img src={getRelativeUrl(product.images[0])} alt={product.name} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
+                          <img src={getRelativeUrl(product.images[0])} alt={prodName} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium bg-gray-100">No Image</div>
+                          <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium bg-gray-100">{t('products.noImage')}</div>
                         )}
                         
                         {/* Desktop Hover Overlay */}
@@ -355,20 +363,20 @@ const Products = () => {
                             onClick={(e) => e.stopPropagation()}
                             className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 bg-white text-dark font-bold tracking-widest uppercase text-xs px-8 py-3 rounded-full hover:bg-accent hover:text-white shadow-xl"
                           >
-                            Request Quote
+                            {t('products.requestQuote')}
                           </Link>
                           <button 
                             onClick={(e) => { e.stopPropagation(); setQuickViewProduct(product); }} 
                             className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 delay-75 bg-transparent border border-white/50 text-white font-bold tracking-widest uppercase text-xs px-8 py-3 rounded-full hover:bg-white/20 hover:border-white backdrop-blur-sm" 
-                            title="Quick View"
+                            title={t('products.quickView')}
                           >
-                            Quick View
+                            {t('products.quickView')}
                           </button>
                         </div>
 
                         {product.category && (
                           <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-xs font-bold text-dark shadow-md border border-white/50 uppercase tracking-wider">
-                            {product.category.name || 'Furniture'}
+                            {prodCatLabel}
                           </div>
                         )}
                       </div>
@@ -379,20 +387,20 @@ const Products = () => {
                           onClick={() => setQuickViewProduct(product)}
                           className="text-lg sm:text-xl md:text-2xl font-heading font-bold text-dark mb-2 leading-snug group-hover:text-primary transition-colors duration-300 truncate cursor-pointer"
                         >
-                          {product.name}
+                          {prodName}
                         </h3>
-                        <p className="text-gray-500 text-xs sm:text-sm mb-4 sm:mb-6 line-clamp-2 flex-grow leading-relaxed font-light">{product.description}</p>
+                        <p className="text-gray-500 text-xs sm:text-sm mb-4 sm:mb-6 line-clamp-2 flex-grow leading-relaxed font-light">{prodDesc}</p>
                         
                         <div className="flex justify-between items-end mt-auto pt-3 border-t border-gray-100">
                           <div>
-                            <p className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest font-bold mb-0.5">Starting at</p>
+                            <p className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest font-bold mb-0.5">{t('products.startingAt')}</p>
                             <p className="text-dark font-heading font-bold text-xl sm:text-2xl">₹{product.price?.toLocaleString() || 0}</p>
                           </div>
                           
                           <button 
                             onClick={() => setQuickViewProduct(product)} 
                             className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-200 text-gray-500 hover:border-accent hover:bg-accent hover:text-white transition-all shadow-sm"
-                            title="Quick View"
+                            title={t('products.quickView')}
                           >
                             <Eye size={18} />
                           </button>
@@ -401,24 +409,25 @@ const Products = () => {
                         {/* Direct Mobile Action Buttons */}
                         <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-100">
                           <a
-                            href={getWhatsAppHref(`Hello! I want to inquire about "${product.name}" (₹${product.price?.toLocaleString() || 0}) from R.S. Vishwakarma & Co.`)}
+                            href={getWhatsAppHref(t('products.modal.whatsappMessage', { name: prodName, price: product.price?.toLocaleString() || 0 }))}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-1.5 bg-green-50 hover:bg-green-100 text-[#1da851] py-2 px-2 rounded-xl text-xs font-bold transition-colors"
                           >
-                            <MessageCircle size={15} /> WhatsApp
+                            <MessageCircle size={15} /> {t('products.whatsapp')}
                           </a>
                           <Link
                             to={`/quote?product=${encodeURIComponent(product.name)}`}
                             className="flex items-center justify-center gap-1 bg-dark hover:bg-primary text-white py-2 px-2 rounded-xl text-xs font-bold transition-colors"
                           >
-                            Get Quote <ArrowRight size={13} />
+                            {t('products.getQuote')} <ArrowRight size={13} />
                           </Link>
                         </div>
                       </div>
                     </motion.div>
                   </TiltCard>
-              ))}
+                );
+              })}
             </div>
             
             {/* Pagination Controls */}
@@ -429,17 +438,17 @@ const Products = () => {
                   disabled={page === 1}
                   className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-dark disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
                 >
-                  Previous
+                  {t('products.prevPage')}
                 </button>
                 <span className="font-medium text-gray-600">
-                  Page {page} of {totalPages}
+                  {t('products.pageOf', { current: page, total: totalPages })}
                 </span>
                 <button 
                   onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
                   className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-dark disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
                 >
-                  Next
+                  {t('products.nextPage')}
                 </button>
               </div>
             )}
@@ -450,99 +459,118 @@ const Products = () => {
       {/* Quick View Modal */}
       {createPortal(
         <AnimatePresence>
-          {quickViewProduct && (
-            <div className="fixed inset-0 z-[100] overflow-y-auto flex items-center justify-center p-4 sm:p-6">
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="absolute inset-0 bg-dark/70 backdrop-blur-sm"
-                onClick={() => setQuickViewProduct(null)}
-              ></motion.div>
-              
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="relative bg-white rounded-3xl md:rounded-[2rem] shadow-2xl overflow-hidden w-full max-w-5xl flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh]"
-              >
-                <button 
+          {quickViewProduct && (() => {
+            const modalName = quickViewProduct._id
+              ? t(`products.fallbackItems.${quickViewProduct._id}.name`, quickViewProduct.name)
+              : quickViewProduct.name;
+            const modalDesc = quickViewProduct._id
+              ? t(`products.fallbackItems.${quickViewProduct._id}.description`, quickViewProduct.description)
+              : quickViewProduct.description;
+            const modalMaterial = quickViewProduct._id
+              ? t(
+                  `products.fallbackItems.${quickViewProduct._id}.material`,
+                  quickViewProduct.material || (quickViewProduct.materials ? quickViewProduct.materials.join(', ') : '')
+                )
+              : (quickViewProduct.material || (quickViewProduct.materials ? quickViewProduct.materials.join(', ') : ''));
+            const modalCatLabel = quickViewProduct.category?._id
+              ? t(`products.categories.${quickViewProduct.category._id}`, quickViewProduct.category.name || t('products.defaultCategoryLabel'))
+              : (quickViewProduct.category?.name || t('products.defaultCategoryLabel'));
+
+            return (
+              <div className="fixed inset-0 z-[100] overflow-y-auto flex items-center justify-center p-4 sm:p-6">
+                <motion.div 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="absolute inset-0 bg-dark/70 backdrop-blur-sm"
                   onClick={() => setQuickViewProduct(null)}
-                  className="absolute top-4 right-4 md:top-6 md:right-6 z-20 p-2.5 sm:p-3 bg-white/80 backdrop-blur-md hover:bg-white text-dark rounded-full shadow-sm transition-all border border-white/50"
+                ></motion.div>
+                
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                  className="relative bg-white rounded-3xl md:rounded-[2rem] shadow-2xl overflow-hidden w-full max-w-5xl flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh]"
                 >
-                  <X size={20} />
-                </button>
-                
-                <div className="w-full md:w-1/2 bg-gray-50 h-56 sm:h-64 md:h-auto shrink-0 relative overflow-hidden group">
-                  <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm animate-pulse z-0">Loading...</span>
-                  {quickViewProduct.images && quickViewProduct.images[0] ? (
-                    <img src={getRelativeUrl(quickViewProduct.images[0])} alt={quickViewProduct.name} className="relative z-10 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-                  ) : (
-                    <div className="relative z-10 w-full h-full flex items-center justify-center text-gray-400 bg-gray-100 font-medium">No Image Available</div>
-                  )}
-                  {quickViewProduct.category && (
-                    <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-xs font-bold text-dark uppercase tracking-wider shadow-lg border border-white/50">
-                      {quickViewProduct.category.name || 'Furniture'}
-                    </div>
-                  )}
-                </div>
-                
-                <div className="w-full md:w-1/2 p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col overflow-y-auto bg-white">
-                  <div className="mb-4 sm:mb-8">
-                    <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-dark mb-2 sm:mb-4 leading-tight">{quickViewProduct.name}</h2>
-                    <p className="text-2xl sm:text-3xl font-heading font-bold text-accent">₹{quickViewProduct.price?.toLocaleString() || 0}</p>
-                  </div>
+                  <button 
+                    onClick={() => setQuickViewProduct(null)}
+                    aria-label={t('common.close')}
+                    className="absolute top-4 right-4 md:top-6 md:right-6 z-20 p-2.5 sm:p-3 bg-white/80 backdrop-blur-md hover:bg-white text-dark rounded-full shadow-sm transition-all border border-white/50"
+                  >
+                    <X size={20} />
+                  </button>
                   
-                  <div className="prose text-gray-500 mb-6 sm:mb-10 max-w-none font-light leading-relaxed text-sm sm:text-base">
-                    <p>{quickViewProduct.description}</p>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
-                    {quickViewProduct.dimensions && (
-                      <div className="border-b border-gray-100 pb-3">
-                        <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1 flex items-center gap-2">
-                          <SlidersHorizontal size={14} /> Dimensions
-                        </span>
-                        <span className="text-dark font-medium text-sm">{quickViewProduct.dimensions}</span>
+                  <div className="w-full md:w-1/2 bg-gray-50 h-56 sm:h-64 md:h-auto shrink-0 relative overflow-hidden group">
+                    <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm animate-pulse z-0">{t('products.loadingText')}</span>
+                    {quickViewProduct.images && quickViewProduct.images[0] ? (
+                      <img src={getRelativeUrl(quickViewProduct.images[0])} alt={modalName} className="relative z-10 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                    ) : (
+                      <div className="relative z-10 w-full h-full flex items-center justify-center text-gray-400 bg-gray-100 font-medium">{t('products.noImageAvailable')}</div>
+                    )}
+                    {quickViewProduct.category && (
+                      <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white/95 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-xs font-bold text-dark uppercase tracking-wider shadow-lg border border-white/50">
+                        {modalCatLabel}
                       </div>
                     )}
-                    {(quickViewProduct.material || (quickViewProduct.materials && quickViewProduct.materials.length > 0)) && (
-                      <div className="border-b border-gray-100 pb-3">
-                        <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">Materials</span>
-                        <span className="text-dark font-medium text-sm">
-                          {quickViewProduct.material || quickViewProduct.materials.join(', ')}
-                        </span>
-                      </div>
-                    )}
-                    <div className="border-b border-gray-100 pb-3">
-                      <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">Availability</span>
-                      <span className={`font-bold flex items-center gap-2 text-sm ${quickViewProduct.stock > 0 ? 'text-primary' : 'text-accent'}`}>
-                        <span className={`w-2 h-2 rounded-full ${quickViewProduct.stock > 0 ? 'bg-primary animate-pulse' : 'bg-accent'}`}></span>
-                        {quickViewProduct.stock > 0 ? 'In Stock & Ready' : 'Made to Order'}
-                      </span>
-                    </div>
                   </div>
                   
-                  <div className="mt-auto pt-4 flex flex-col sm:flex-row gap-3">
-                    <a
-                      href={getWhatsAppHref(`Hello! I want to inquire about "${quickViewProduct.name}" (₹${quickViewProduct.price?.toLocaleString() || 0}) from R.S. Vishwakarma & Co.`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 bg-[#25D366] hover:bg-[#20ba59] text-white text-center py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 transition-all"
-                    >
-                      <MessageCircle size={18} /> Inquire on WhatsApp
-                    </a>
-                    <Link 
-                      to={`/quote?product=${encodeURIComponent(quickViewProduct.name)}`} 
-                      className="flex-1 bg-dark text-white text-center py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-accent transition-all duration-300 shadow-xl flex items-center justify-center gap-2"
-                    >
-                      Request Quote <ArrowRight size={16} />
-                    </Link>
+                  <div className="w-full md:w-1/2 p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col overflow-y-auto bg-white">
+                    <div className="mb-4 sm:mb-8">
+                      <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-dark mb-2 sm:mb-4 leading-tight">{modalName}</h2>
+                      <p className="text-2xl sm:text-3xl font-heading font-bold text-accent">₹{quickViewProduct.price?.toLocaleString() || 0}</p>
+                    </div>
+                    
+                    <div className="prose text-gray-500 mb-6 sm:mb-10 max-w-none font-light leading-relaxed text-sm sm:text-base">
+                      <p>{modalDesc}</p>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
+                      {quickViewProduct.dimensions && (
+                        <div className="border-b border-gray-100 pb-3">
+                          <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1 flex items-center gap-2">
+                            <SlidersHorizontal size={14} /> {t('products.modal.dimensions')}
+                          </span>
+                          <span className="text-dark font-medium text-sm">{quickViewProduct.dimensions}</span>
+                        </div>
+                      )}
+                      {modalMaterial && (
+                        <div className="border-b border-gray-100 pb-3">
+                          <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">{t('products.modal.materials')}</span>
+                          <span className="text-dark font-medium text-sm">
+                            {modalMaterial}
+                          </span>
+                        </div>
+                      )}
+                      <div className="border-b border-gray-100 pb-3">
+                        <span className="block text-[11px] sm:text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">{t('products.modal.availability')}</span>
+                        <span className={`font-bold flex items-center gap-2 text-sm ${quickViewProduct.stock > 0 ? 'text-primary' : 'text-accent'}`}>
+                          <span className={`w-2 h-2 rounded-full ${quickViewProduct.stock > 0 ? 'bg-primary animate-pulse' : 'bg-accent'}`}></span>
+                          {quickViewProduct.stock > 0 ? t('products.modal.inStock') : t('products.modal.madeToOrder')}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-auto pt-4 flex flex-col sm:flex-row gap-3">
+                      <a
+                        href={getWhatsAppHref(t('products.modal.whatsappMessage', { name: modalName, price: quickViewProduct.price?.toLocaleString() || 0 }))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 bg-[#25D366] hover:bg-[#20ba59] text-white text-center py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 transition-all"
+                      >
+                        <MessageCircle size={18} /> {t('products.modal.inquireWhatsapp')}
+                      </a>
+                      <Link 
+                        to={`/quote?product=${encodeURIComponent(quickViewProduct.name)}`} 
+                        className="flex-1 bg-dark text-white text-center py-3.5 sm:py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-accent transition-all duration-300 shadow-xl flex items-center justify-center gap-2"
+                      >
+                        {t('products.requestQuote')} <ArrowRight size={16} />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            </div>
-          )}
+                </motion.div>
+              </div>
+            );
+          })()}
         </AnimatePresence>,
         document.body
       )}

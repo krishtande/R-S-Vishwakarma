@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { GripVertical } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 const BeforeAfterSlider = () => {
+  const { t } = useLanguage();
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [transformation, setTransformation] = useState(null);
@@ -65,12 +67,12 @@ const BeforeAfterSlider = () => {
     <section className="py-24 bg-white relative overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">See The Transformation</h4>
+          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.beforeAfter.badge')}</h4>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-6">
-            From Blueprint to <span className="italic font-light text-primary">Masterpiece</span>
+            {t('home.beforeAfter.title')}
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto text-lg font-light">
-            Drag the slider to compare raw structural spaces with our completed, bespoke luxury interiors.
+            {t('home.beforeAfter.subtitle')}
           </p>
         </div>
 
@@ -95,7 +97,7 @@ const BeforeAfterSlider = () => {
               draggable="false"
             />
             <div className="absolute top-3 right-3 sm:top-6 sm:right-6 md:top-8 md:right-8 bg-accent/90 backdrop-blur-md text-white px-3 py-1 sm:px-5 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold tracking-widest uppercase shadow-lg">
-              After (Finished)
+              {t('home.beforeAfter.afterLabel')}
             </div>
 
             {/* Foreground Clipped Image: BEFORE (Raw space on the left) */}
@@ -105,12 +107,12 @@ const BeforeAfterSlider = () => {
             >
               <img
                 src={beforeImg}
-                alt="Raw Site Construction"
+                alt={t('home.beforeAfter.beforeLabel')}
                 className="absolute inset-0 w-full h-full object-cover filter contrast-90 brightness-95"
                 draggable="false"
               />
               <div className="absolute top-3 left-3 sm:top-6 sm:left-6 md:top-8 md:left-8 bg-dark/80 backdrop-blur-md text-white px-3 py-1 sm:px-5 sm:py-2 rounded-full text-[10px] sm:text-xs md:text-sm font-bold tracking-widest uppercase shadow-lg">
-                Before (Raw Site)
+                {t('home.beforeAfter.beforeLabel')}
               </div>
             </div>
 
@@ -132,7 +134,7 @@ const BeforeAfterSlider = () => {
               className="absolute inset-0 flex items-center justify-center pointer-events-none"
             >
               <div className="bg-dark/75 backdrop-blur-sm text-white px-6 py-3 rounded-full flex items-center gap-3 animate-pulse">
-                <span>Drag to compare</span>
+                <span>{t('home.beforeAfter.dragHint')}</span>
                 <div className="flex gap-1 text-accent">
                   <span className="text-xl">←</span>
                   <span className="text-xl">→</span>

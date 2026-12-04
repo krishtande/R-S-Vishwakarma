@@ -1,26 +1,20 @@
 import { motion } from 'framer-motion';
-
-const timelineSteps = [
-  { id: 1, title: 'Inquiry', desc: 'Reach out with your vision' },
-  { id: 2, title: 'Site Visit', desc: 'We inspect and measure' },
-  { id: 3, title: 'Quotation', desc: 'Transparent cost estimation' },
-  { id: 4, title: '3D Design', desc: 'Visualizing your space' },
-  { id: 5, title: 'Material Selection', desc: 'Choosing premium finishes' },
-  { id: 6, title: 'Manufacturing', desc: 'Precision crafting' },
-  { id: 7, title: 'Installation', desc: 'Flawless execution on site' },
-  { id: 8, title: 'Final Handover', desc: 'Welcome to your new space' }
-];
+import { useLanguage } from '../../context/LanguageContext';
 
 const InteractiveTimeline = () => {
+  const { t } = useLanguage();
+  const translatedSteps = t('home.timeline.steps');
+  const timelineSteps = Array.isArray(translatedSteps) ? translatedSteps : [];
+
   return (
     <section className="py-28 bg-dark text-white relative overflow-hidden">
       <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
       
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center mb-20">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">Our Process</h4>
+          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.timeline.badge')}</h4>
           <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6 text-white drop-shadow-md">
-            From Concept to <span className="italic text-accent">Completion</span>
+            {t('home.timeline.titleStart')} <span className="italic text-accent">{t('home.timeline.titleAccent')}</span>
           </h2>
         </div>
 

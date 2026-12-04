@@ -6,6 +6,7 @@ import { Pagination, Autoplay, A11y } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { customerReviews } from '../../data/reviewsData';
+import { useLanguage } from '../../context/LanguageContext';
 
 const MAX_STARS = 5;
 
@@ -16,6 +17,7 @@ const clampRating = (rating) => {
 };
 
 const CustomerReviewsSection = () => {
+  const { t } = useLanguage();
   const swiperRef = useRef(null);
 
   if (!customerReviews || customerReviews.length === 0) {
@@ -32,14 +34,13 @@ const CustomerReviewsSection = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="text-center md:text-left">
             <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-3">
-              Customer Reviews
+              {t('home.reviews.badge')}
             </h4>
             <h2
               id="customer-reviews-heading"
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark leading-tight"
             >
-              What Our{' '}
-              <span className="italic font-light text-primary">Clients Say</span>
+              {t('home.reviews.title')}
             </h2>
           </div>
 
@@ -47,7 +48,7 @@ const CustomerReviewsSection = () => {
             <button
               type="button"
               onClick={() => swiperRef.current?.slidePrev()}
-              aria-label="Previous customer review"
+              aria-label={t('home.reviews.prevAria')}
               className="w-11 h-11 rounded-full bg-white border border-gray-200 text-dark hover:bg-dark hover:text-white hover:border-dark flex items-center justify-center shadow-sm transition-colors cursor-pointer"
             >
               <ChevronLeft size={20} />
@@ -55,7 +56,7 @@ const CustomerReviewsSection = () => {
             <button
               type="button"
               onClick={() => swiperRef.current?.slideNext()}
-              aria-label="Next customer review"
+              aria-label={t('home.reviews.nextAria')}
               className="w-11 h-11 rounded-full bg-white border border-gray-200 text-dark hover:bg-dark hover:text-white hover:border-dark flex items-center justify-center shadow-sm transition-colors cursor-pointer"
             >
               <ChevronRight size={20} />
@@ -87,12 +88,17 @@ const CustomerReviewsSection = () => {
           }}
           className="customer-reviews-swiper !pb-14"
         >
-          {customerReviews.map((review) => {
+          {customerReviews.map((review, index) => {
             const stars = clampRating(review.rating);
-            const initial = (review.customerName || 'C').trim().charAt(0).toUpperCase();
+            const localizedName = t(`home.reviews.items.${review.id}.name`, review.customerName || '');
+            const localizedRole = review.role
+              ? t(`home.reviews.items.${review.id}.role`, review.role)
+              : t(`home.reviews.items.${review.id}.project`, '');
+            const localizedText = t(`home.reviews.items.${review.id}.text`, review.reviewText || '');
+            const initial = (localizedName || 'C').trim().charAt(0).toUpperCase();
 
             return (
-              <SwiperSlide key={review.id} className="!h-auto">
+              <SwiperSlide key={review.id || index} className="!h-auto">
                 <motion.article
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -111,7 +117,7 @@ const CustomerReviewsSection = () => {
                     {/* Star Rating */}
                     <div
                       className="flex items-center gap-1 mb-5 relative z-10"
-                      aria-label={`Rated ${stars} out of ${MAX_STARS} stars`}
+                      aria-label={t('home.reviews.starAria', { rating: stars })}
                     >
                       {Array.from({ length: MAX_STARS }).map((_, idx) => (
                         <Star
@@ -128,7 +134,7 @@ const CustomerReviewsSection = () => {
 
                     {/* Review Text */}
                     <p className="text-dark/85 font-heading italic text-lg sm:text-xl leading-relaxed mb-8 relative z-10">
-                      &ldquo;{review.reviewText}&rdquo;
+                      &ldquo;{localizedText}&rdquo;
                     </p>
                   </div>
 
@@ -139,11 +145,11 @@ const CustomerReviewsSection = () => {
                     </div>
                     <div>
                       <h3 className="font-bold text-dark text-base sm:text-lg leading-snug">
-                        {review.customerName}
+                        {localizedName}
                       </h3>
-                      {review.role && (
+                      {localizedRole && (
                         <p className="text-xs text-gray-500 uppercase tracking-wider mt-0.5">
-                          {review.role}
+                          {localizedRole}
                         </p>
                       )}
                     </div>

@@ -20,15 +20,18 @@ import {
 import {
   validateContactField,
   validateContactForm,
+  translateValidationError,
 } from '../utils/contactValidation';
+import { useLanguage } from '../context/LanguageContext';
 
 const INITIAL_FORM = { name: '', phone: '', email: '', message: '' };
 
 const Contact = () => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
-  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const [feedback, setFeedback] = useState(null);
   const successTimerRef = useRef(null);
 
   useEffect(() => {
@@ -44,7 +47,7 @@ const Contact = () => {
 
     if (status === 'error' || status === 'success') {
       setStatus('idle');
-      setFeedbackMessage('');
+      setFeedback(null);
     }
 
     if (fieldErrors[field]) {
@@ -85,9 +88,7 @@ const Contact = () => {
     if (!isValid) {
       setFieldErrors(errors);
       setStatus('error');
-      setFeedbackMessage(
-        'Please fix the highlighted fields below before sending your message.'
-      );
+      setFeedback({ key: 'contact.form.validationBanner' });
       const firstInvalidField = Object.keys(errors)[0];
       if (firstInvalidField) {
         document.getElementById(`contact-${firstInvalidField}`)?.focus();
@@ -96,7 +97,7 @@ const Contact = () => {
     }
 
     setStatus('loading');
-    setFeedbackMessage('');
+    setFeedback(null);
     setFieldErrors({});
 
     try {
@@ -121,31 +122,27 @@ const Contact = () => {
 
       if (res.ok && data.success) {
         setStatus('success');
-        setFeedbackMessage(
-          data.message ||
-            'Thank you! Your message has been saved and sent successfully. Our team will reach out shortly.'
-        );
+        setFeedback({ key: 'contact.form.successFallback' });
         setFormData(INITIAL_FORM);
         setFieldErrors({});
         successTimerRef.current = setTimeout(() => {
           setStatus('idle');
-          setFeedbackMessage('');
+          setFeedback(null);
         }, 7000);
       } else {
         if (data.errors && typeof data.errors === 'object') {
           setFieldErrors(data.errors);
         }
         setStatus('error');
-        setFeedbackMessage(
-          data.message ||
-            'Unable to send your message. Please verify your details and try again.'
+        setFeedback(
+          data.message
+            ? { text: data.message }
+            : { key: 'contact.form.errorFallback' }
         );
       }
     } catch {
       setStatus('error');
-      setFeedbackMessage(
-        'Unable to reach the server right now. Please check your connection or call us directly.'
-      );
+      setFeedback({ key: 'contact.form.networkError' });
     }
   };
 
@@ -156,42 +153,75 @@ const Contact = () => {
         : 'border-white focus:border-accent focus:ring-accent/10'
     } ${extra}`.trim();
 
+  const feedbackDisplay = feedback?.key
+    ? t(feedback.key)
+    : feedback?.text || '';
+
+  const officeLabel = t('contact.locations.office.label', CONTACT_CONFIG.office.label);
+  const officeShortName = t('contact.locations.office.shortName', CONTACT_CONFIG.office.shortName);
+  const officeAddress = t('contact.locations.office.address', CONTACT_CONFIG.office.address);
+  const workshopLabel = t('contact.locations.workshop.label', CONTACT_CONFIG.workshop.label);
+  const workshopShortName = t('contact.locations.workshop.shortName', CONTACT_CONFIG.workshop.shortName);
+  const workshopAddress = t('contact.locations.workshop.address', CONTACT_CONFIG.workshop.address);
+  const workingDays = t('contact.locations.hours.days', CONTACT_CONFIG.workingHours.days);
+  const workingHoliday = t('contact.locations.hours.holiday', CONTACT_CONFIG.workingHours.holiday);
+  const workingSummary = t('contact.locations.hours.summary', CONTACT_CONFIG.workingHours.summary);
+
   const contactCards = [
     {
       icon: <Building size={28} />,
-      title: CONTACT_CONFIG.office.label,
-      desc: CONTACT_CONFIG.office.address,
+      title: officeLabel,
+      desc: officeAddress,
       link: CONTACT_CONFIG.office.mapUrl,
     },
     {
       icon: <MapPin size={28} />,
-      title: CONTACT_CONFIG.workshop.label,
-      desc: CONTACT_CONFIG.workshop.address,
+      title: workshopLabel,
+      desc: workshopAddress,
       link: CONTACT_CONFIG.workshop.mapUrl,
     },
     {
       icon: <Phone size={28} />,
-      title: 'Call Us',
+      title: t('contact.cards.callTitle'),
       desc: `${CONTACT_CONFIG.primaryPhoneDisplay}\n${CONTACT_CONFIG.secondaryPhoneDisplay}`,
       link: getTelHref(),
     },
     {
       icon: <MessageCircle size={28} />,
-      title: 'WhatsApp',
-      desc: `${CONTACT_CONFIG.primaryPhoneDisplay}\nChat with our team`,
+      title: t('contact.cards.whatsappTitle'),
+      desc: `${CONTACT_CONFIG.primaryPhoneDisplay}\n${t('contact.cards.whatsappSubtitle')}`,
       link: getWhatsAppHref(),
     },
     {
       icon: <Mail size={28} />,
-      title: 'Email Us',
-      desc: `${CONTACT_CONFIG.email}\nWe reply within 24 hours`,
+      title: t('contact.cards.emailTitle'),
+      desc: `${CONTACT_CONFIG.email}\n${t('contact.cards.emailSubtitle')}`,
       link: `mailto:${CONTACT_CONFIG.email}`,
     },
     {
       icon: <Clock size={28} />,
-      title: 'Working Hours',
-      desc: `${CONTACT_CONFIG.workingHours.days}\n${CONTACT_CONFIG.workingHours.holiday}`,
+      title: t('contact.cards.hoursTitle'),
+      desc: `${workingDays}\n${workingHoliday}`,
       link: '#contact-locations-map',
+    },
+  ];
+
+  const locationsList = [
+    {
+      key: 'office',
+      label: officeLabel,
+      shortName: officeShortName,
+      address: officeAddress,
+      mapUrl: CONTACT_CONFIG.office.mapUrl,
+      embedUrl: CONTACT_CONFIG.office.embedUrl,
+    },
+    {
+      key: 'workshop',
+      label: workshopLabel,
+      shortName: workshopShortName,
+      address: workshopAddress,
+      mapUrl: CONTACT_CONFIG.workshop.mapUrl,
+      embedUrl: CONTACT_CONFIG.workshop.embedUrl,
     },
   ];
 
@@ -210,15 +240,13 @@ const Contact = () => {
           className="text-center mb-10 sm:mb-16"
         >
           <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2 sm:mb-4">
-            Let&apos;s Connect
+            {t('contact.introBadge')}
           </h4>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-bold text-dark mb-4 sm:mb-6">
-            Get In Touch
+            {t('contact.pageTitle')}
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto text-sm sm:text-lg font-light leading-relaxed">
-            Have a custom requirement or a question about our collections? We
-            would love to hear from you. Our master craftsmen are ready to
-            bring your vision to life.
+            {t('contact.introSubtitle')}
           </p>
         </motion.div>
 
@@ -266,16 +294,14 @@ const Contact = () => {
 
             <div className="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col h-full justify-end text-white">
               <h3 className="text-2xl sm:text-3xl font-heading font-bold mb-2 sm:mb-4 drop-shadow-md text-white">
-                Visit Our Workshop
+                {t('contact.workshopCard.title')}
               </h3>
               <p className="text-gray-200 text-xs sm:text-sm font-light leading-relaxed max-w-sm mb-4 drop-shadow-md">
-                Experience the texture, smell the rich teak wood, and see the
-                masterful joints up close. A picture speaks a thousand words,
-                but feeling is believing.
+                {t('contact.workshopCard.desc')}
               </p>
               <p className="text-accent text-xs font-semibold mb-6 flex items-center gap-2 drop-shadow-sm">
                 <Clock size={14} className="shrink-0" />
-                <span>{CONTACT_CONFIG.workingHours.summary}</span>
+                <span>{workingSummary}</span>
               </p>
               <a
                 href={CONTACT_CONFIG.workshop.mapUrl}
@@ -283,18 +309,17 @@ const Contact = () => {
                 rel="noopener noreferrer"
                 className="bg-white/20 backdrop-blur-md border border-white/30 hover:bg-white hover:text-dark text-white w-max px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-500 shadow-lg inline-flex items-center gap-2"
               >
-                <Navigation size={14} /> Get Directions
+                <Navigation size={14} /> {t('contact.workshopCard.getDirections')}
               </a>
             </div>
           </div>
 
           <div className="w-full lg:w-3/5 p-6 sm:p-10 lg:p-16">
             <h3 className="text-3xl font-heading font-bold text-dark mb-2">
-              Send a Message
+              {t('contact.form.title')}
             </h3>
             <p className="text-gray-500 mb-8 font-light">
-              Fill out the form below and our team will get back to you within
-              24 hours.
+              {t('contact.form.subtitle')}
             </p>
 
             {status === 'success' && (
@@ -309,7 +334,7 @@ const Contact = () => {
                   className="text-green-600 shrink-0 mt-0.5"
                 />
                 <span className="font-medium text-sm sm:text-base">
-                  {feedbackMessage}
+                  {feedbackDisplay}
                 </span>
               </motion.div>
             )}
@@ -326,7 +351,7 @@ const Contact = () => {
                   className="text-red-500 shrink-0 mt-0.5"
                 />
                 <span className="font-medium text-sm sm:text-base">
-                  {feedbackMessage}
+                  {feedbackDisplay}
                 </span>
               </motion.div>
             )}
@@ -338,7 +363,7 @@ const Contact = () => {
                     htmlFor="contact-name"
                     className="block text-sm font-bold text-dark mb-3 tracking-wide"
                   >
-                    Full Name <span className="text-red-500">*</span>
+                    {t('contact.form.nameLabel')} <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -354,7 +379,7 @@ const Contact = () => {
                       fieldErrors.name ? 'contact-name-error' : undefined
                     }
                     className={getInputClassName('name')}
-                    placeholder="Rajesh Sharma"
+                    placeholder={t('contact.form.namePlaceholder')}
                   />
                   {fieldErrors.name && (
                     <p
@@ -362,7 +387,7 @@ const Contact = () => {
                       role="alert"
                       className="mt-2 text-xs font-medium text-red-600"
                     >
-                      {fieldErrors.name}
+                      {translateValidationError(fieldErrors.name, t)}
                     </p>
                   )}
                 </div>
@@ -372,7 +397,7 @@ const Contact = () => {
                     htmlFor="contact-phone"
                     className="block text-sm font-bold text-dark mb-3 tracking-wide"
                   >
-                    Phone Number <span className="text-red-500">*</span>
+                    {t('contact.form.phoneLabel')} <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="contact-phone"
@@ -388,7 +413,7 @@ const Contact = () => {
                       fieldErrors.phone ? 'contact-phone-error' : undefined
                     }
                     className={getInputClassName('phone')}
-                    placeholder="+91 98765 43210"
+                    placeholder={t('contact.form.phonePlaceholder')}
                   />
                   {fieldErrors.phone && (
                     <p
@@ -396,7 +421,7 @@ const Contact = () => {
                       role="alert"
                       className="mt-2 text-xs font-medium text-red-600"
                     >
-                      {fieldErrors.phone}
+                      {translateValidationError(fieldErrors.phone, t)}
                     </p>
                   )}
                 </div>
@@ -407,7 +432,7 @@ const Contact = () => {
                   htmlFor="contact-email"
                   className="block text-sm font-bold text-dark mb-3 tracking-wide"
                 >
-                  Email Address <span className="text-red-500">*</span>
+                  {t('contact.form.emailLabel')} <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="contact-email"
@@ -423,7 +448,7 @@ const Contact = () => {
                     fieldErrors.email ? 'contact-email-error' : undefined
                   }
                   className={getInputClassName('email')}
-                  placeholder="name@example.com"
+                  placeholder={t('contact.form.emailPlaceholder')}
                 />
                 {fieldErrors.email && (
                   <p
@@ -431,7 +456,7 @@ const Contact = () => {
                     role="alert"
                     className="mt-2 text-xs font-medium text-red-600"
                   >
-                    {fieldErrors.email}
+                    {translateValidationError(fieldErrors.email, t)}
                   </p>
                 )}
               </div>
@@ -442,7 +467,7 @@ const Contact = () => {
                     htmlFor="contact-message"
                     className="block text-sm font-bold text-dark tracking-wide"
                   >
-                    Message <span className="text-red-500">*</span>
+                    {t('contact.form.messageLabel')} <span className="text-red-500">*</span>
                   </label>
                   <span className="text-xs text-gray-400">
                     {messageLength} / 2000
@@ -462,7 +487,7 @@ const Contact = () => {
                     fieldErrors.message ? 'contact-message-error' : undefined
                   }
                   className={getInputClassName('message', 'resize-none')}
-                  placeholder="Tell us about the furniture or interior work you are looking for..."
+                  placeholder={t('contact.form.messagePlaceholder')}
                 ></textarea>
                 {fieldErrors.message && (
                   <p
@@ -470,7 +495,7 @@ const Contact = () => {
                     role="alert"
                     className="mt-2 text-xs font-medium text-red-600"
                   >
-                    {fieldErrors.message}
+                    {translateValidationError(fieldErrors.message, t)}
                   </p>
                 )}
               </div>
@@ -480,7 +505,7 @@ const Contact = () => {
                 disabled={status === 'loading'}
                 className="w-full md:w-auto bg-dark text-white px-10 py-4 rounded-2xl font-bold tracking-wide hover:bg-accent hover:shadow-xl hover:shadow-accent/30 transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-70 mt-4 cursor-pointer"
               >
-                {status === 'loading' ? 'Sending...' : 'Send Message'}{' '}
+                {status === 'loading' ? t('contact.form.submittingBtn') : t('contact.form.submitBtn')}{' '}
                 <Send size={20} />
               </button>
             </form>
@@ -495,26 +520,26 @@ const Contact = () => {
         >
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2">
-              Visit Us in Person
+              {t('contact.maps.badge')}
             </p>
             <h2
               id="locations-heading"
               className="text-2xl sm:text-4xl font-heading font-bold text-dark mb-2"
             >
-              Office &amp; Workshop Locations
+              {t('contact.maps.title')}
             </h2>
             <p className="text-gray-500 text-sm sm:text-base font-light">
-              {CONTACT_CONFIG.workingHours.days} &bull;{' '}
+              {workingDays} &bull;{' '}
               <span className="font-medium text-primary">
-                {CONTACT_CONFIG.workingHours.holiday}
+                {workingHoliday}
               </span>
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            {[CONTACT_CONFIG.office, CONTACT_CONFIG.workshop].map((loc) => (
+            {locationsList.map((loc) => (
               <div
-                key={loc.label}
+                key={loc.key}
                 className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col"
               >
                 <div className="p-5 sm:p-6 border-b border-gray-100 flex items-center justify-between gap-4">
@@ -532,12 +557,12 @@ const Contact = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark hover:bg-primary text-white text-xs font-bold uppercase tracking-wider transition-colors shrink-0 shadow-sm"
                   >
-                    <Navigation size={13} /> Get Directions
+                    <Navigation size={13} /> {t('contact.maps.getDirections')}
                   </a>
                 </div>
 
                 <iframe
-                  title={`${CONTACT_CONFIG.companyName} ${loc.label} Map`}
+                  title={`${t('common.brandFull')} ${loc.label}`}
                   src={loc.embedUrl}
                   className="w-full h-64 sm:h-72 border-0"
                   loading="lazy"
@@ -561,10 +586,10 @@ const Contact = () => {
                     />
                     <div>
                       <p className="text-dark font-semibold">
-                        {CONTACT_CONFIG.workingHours.days}
+                        {workingDays}
                       </p>
                       <p className="text-xs text-primary font-medium mt-0.5">
-                        {CONTACT_CONFIG.workingHours.holiday}
+                        {workingHoliday}
                       </p>
                     </div>
                   </div>

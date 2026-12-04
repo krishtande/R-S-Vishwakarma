@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../../context/LanguageContext';
 
 const AdminLogin = () => {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,10 +28,10 @@ const AdminLogin = () => {
         localStorage.setItem('adminInfo', JSON.stringify(data));
         window.location.href = '/admin/dashboard';
       } else {
-        setError(data.message || 'Login failed');
+        setError(data.message || t('admin.login.loginFailed'));
       }
     } catch (err) {
-      setError('Server connection error. Is the backend running?');
+      setError(t('admin.login.networkError'));
     } finally {
       setLoading(false);
     }
@@ -43,8 +45,8 @@ const AdminLogin = () => {
         className="max-w-md w-full bg-white p-8 rounded-2xl shadow-xl border border-gray-100"
       >
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-heading font-bold text-dark">Admin Access</h2>
-          <p className="text-gray-500 mt-2">Sign in to manage RS Vishwakarma</p>
+          <h2 className="text-3xl font-heading font-bold text-dark">{t('admin.login.badge')}</h2>
+          <p className="text-gray-500 mt-2">{t('admin.login.subtitle')}</p>
         </div>
 
         {error && (
@@ -55,18 +57,18 @@ const AdminLogin = () => {
 
         <form className="space-y-6" onSubmit={handleSubmit}>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">{t('admin.login.emailLabel')}</label>
             <input 
               type="email" 
               required 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-3 bg-bg border border-gray-200 rounded-lg focus:outline-none focus:border-accent transition-colors" 
-              placeholder="admin@rsvishwakarma.com" 
+              placeholder={t('admin.login.emailPlaceholder')} 
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">{t('admin.login.passwordLabel')}</label>
             <input 
               type="password" 
               required 
@@ -82,7 +84,7 @@ const AdminLogin = () => {
             disabled={loading}
             className="w-full bg-primary text-white py-4 rounded-lg font-medium hover:bg-dark transition-colors disabled:opacity-70"
           >
-            {loading ? 'Signing in...' : 'Sign In to Dashboard'}
+            {loading ? t('admin.login.signingIn') : t('admin.login.signIn')}
           </button>
         </form>
       </motion.div>

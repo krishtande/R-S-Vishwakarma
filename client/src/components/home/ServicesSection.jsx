@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Sofa, PenTool, Building2, Zap, Palette, Paintbrush, Droplets, Hammer, GlassWater, Blinds, Wind, ArrowRight } from 'lucide-react';
 import { companyServices } from '../../data/servicesData';
+import { useLanguage } from '../../context/LanguageContext';
 
 const iconMap = {
   Sofa, PenTool, Building2, Zap, Palette, Paintbrush,
@@ -14,22 +15,26 @@ const fadeUpVariant = {
 };
 
 const ServicesSection = () => {
+  const { t } = useLanguage();
   return (
     <section className="py-16 md:py-28 bg-bg relative">
       <div className="container mx-auto px-4 sm:px-6 md:px-12">
         <div className="text-center mb-10 sm:mb-20">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-2 sm:mb-4">Our Expertise</h4>
+          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-2 sm:mb-4">{t('home.servicesSection.badge')}</h4>
           <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark mb-3 sm:mb-6 leading-tight">
-            End-to-End <span className="italic font-light text-primary">Interior Excellence</span>
+            {t('home.servicesSection.titleStart')} <span className="italic font-light text-primary">{t('home.servicesSection.titleAccent')}</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto text-sm sm:text-lg font-light leading-relaxed">
-            From foundation to finishing, we provide end-to-end interior and construction services under one roof, ensuring flawless execution and premium quality.
+            {t('home.servicesSection.subtitle')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {companyServices.map((service, index) => {
             const Icon = iconMap[service.iconName] || Sofa;
+            const localizedTitle = t(`services.items.${service.id}.title`, service.title);
+            const localizedItems = t(`services.items.${service.id}.features`);
+            const itemsList = Array.isArray(localizedItems) ? localizedItems : service.items;
             return (
               <motion.div
                 key={service.id}
@@ -45,9 +50,9 @@ const ServicesSection = () => {
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-50 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-dark group-hover:text-accent transition-colors duration-500 text-dark border border-gray-100">
                     <Icon size={32} />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark mb-3 sm:mb-4">{service.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark mb-3 sm:mb-4">{localizedTitle}</h3>
                   <div className="flex flex-wrap gap-1.5 sm:block sm:space-y-2">
-                    {service.items.map((item, i) => (
+                    {itemsList.map((item, i) => (
                       <span key={i} className="text-gray-600 text-xs sm:text-sm sm:flex sm:items-center sm:gap-2 bg-gray-50 sm:bg-transparent px-2.5 py-1 sm:px-0 sm:py-0 rounded-md">
                         <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0"></span>
                         {item}
@@ -65,7 +70,7 @@ const ServicesSection = () => {
             to="/services"
             className="inline-flex items-center gap-2 bg-dark text-white px-8 py-4 rounded-full font-semibold hover:bg-primary transition-colors shadow-lg text-sm"
           >
-            Explore All Services <ArrowRight size={18} />
+            {t('home.servicesSection.exploreAll')} <ArrowRight size={18} />
           </Link>
         </div>
       </div>

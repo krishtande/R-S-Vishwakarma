@@ -10,6 +10,7 @@
  * - reviewText: customer's review text
  */
 export const customerReviews = [
+  // Synced with locale keys under home.reviews.items.<id>
   {
     id: 'rev-1',
     customerName: 'Aarav Singhania',

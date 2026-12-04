@@ -3,9 +3,12 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Search, MapPin, Phone, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import MagneticButton from '../ui/MagneticButton';
+import LanguageSwitch from '../ui/LanguageSwitch';
 import { CONTACT_CONFIG, getTelHref, getWhatsAppHref } from '../../config/contactConfig';
+import { useLanguage } from '../../context/LanguageContext';
 
 const Navbar = () => {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -67,28 +70,28 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Services', path: '/services' },
-    { name: 'Products', path: '/products' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Gallery', path: '/gallery' },
-    { name: 'Blog', path: '/blogs' },
-    { name: 'Contact', path: '/contact' },
+    { name: t('nav.home'), path: '/' },
+    { name: t('nav.about'), path: '/about' },
+    { name: t('nav.services'), path: '/services' },
+    { name: t('nav.products'), path: '/products' },
+    { name: t('nav.projects'), path: '/projects' },
+    { name: t('nav.gallery'), path: '/gallery' },
+    { name: t('nav.blog'), path: '/blogs' },
+    { name: t('nav.contact'), path: '/contact' },
   ];
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-500 ${isSolid ? 'bg-white/70 backdrop-blur-xl shadow-lg shadow-gray-200/20 py-4 border-b border-white/50' : 'bg-gradient-to-b from-dark/60 to-transparent py-6'}`}>
-      <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+      <div className="container mx-auto px-4 md:px-8 xl:px-12 flex justify-between items-center gap-3">
         {/* Logo */}
         <Link to="/" className={`font-heading font-bold flex items-center gap-2 transition-colors duration-300 shrink-0 whitespace-nowrap ${isSolid ? 'text-primary' : 'text-white drop-shadow-md'}`}>
-          <span className="text-lg sm:text-xl lg:text-2xl tracking-tight">R. S. Vishwakarma &amp; Co.</span>
+          <span className="text-base sm:text-lg lg:text-xl xl:text-2xl tracking-tight">{t('common.brandName')}</span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-5 lg:gap-7">
+        <div className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6">
           {navLinks.map((link) => (
-            <Link key={link.name} to={link.path} className={`font-medium relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:transition-all after:duration-300 hover:after:w-full transition-colors ${isSolid ? 'text-text hover:text-primary after:bg-primary' : 'text-white hover:text-white after:bg-accent drop-shadow-md'}`}>
+            <Link key={link.path} to={link.path} className={`font-medium whitespace-nowrap text-sm xl:text-[15px] relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:transition-all after:duration-300 hover:after:w-full transition-colors ${isSolid ? 'text-text hover:text-primary after:bg-primary' : 'text-white hover:text-white after:bg-accent drop-shadow-md'}`}>
               {link.name}
             </Link>
           ))}
@@ -104,7 +107,7 @@ const Navbar = () => {
                 >
                   <input 
                     type="text"
-                    placeholder="Search products..."
+                    placeholder={t('nav.searchPlaceholder')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className={`w-full px-4 py-1.5 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-primary ${isSolid ? 'bg-gray-100 text-dark' : 'bg-white/20 text-white placeholder-white/70 backdrop-blur-sm'}`}
@@ -116,6 +119,8 @@ const Navbar = () => {
               )}
             </AnimatePresence>
             <button 
+              type="button"
+              aria-label={t('nav.searchButton')}
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               className={`transition-colors ${isSolid ? 'text-text hover:text-primary' : 'text-white hover:text-accent drop-shadow-md'} p-1`}
             >
@@ -161,18 +166,18 @@ const Navbar = () => {
                             onClick={handleSearchSubmit}
                             className="p-3 text-center text-sm text-gray-500 font-medium hover:bg-gray-50 hover:text-primary cursor-pointer transition-colors bg-gray-50/50 border-b border-gray-100"
                           >
-                            View all results for "{searchQuery}"
+                            {t('nav.viewAllResults', { query: searchQuery })}
                           </div>
                         </>
                       ) : (
-                        <div className="p-4 text-center text-sm text-gray-500 border-b border-gray-100">No products found</div>
+                        <div className="p-4 text-center text-sm text-gray-500 border-b border-gray-100">{t('nav.noProductsFound')}</div>
                       )}
                     </>
                   )}
                   
                   {/* Contact Info always shows when search is open */}
                   <div className="p-5 bg-white">
-                    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Quick Contact</p>
+                    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">{t('nav.quickContact')}</p>
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
                         <MapPin size={16} className="text-accent mt-0.5 flex-shrink-0" />
@@ -197,17 +202,28 @@ const Navbar = () => {
               )}
             </AnimatePresence>
           </div>
-          <MagneticButton>
-            <Link to="/quote" className={`px-5 lg:px-6 py-2.5 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 block whitespace-nowrap ${isSolid ? 'bg-primary text-white hover:bg-dark shadow-primary/20' : 'bg-white text-dark hover:bg-accent hover:text-white shadow-black/20'}`}>
-              Get Quote
-            </Link>
-          </MagneticButton>
+          <div className="flex items-center gap-2 shrink-0">
+            <LanguageSwitch isSolid={isSolid} />
+            <MagneticButton>
+              <Link to="/quote" className={`px-4 lg:px-5 py-2.5 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 block whitespace-nowrap text-sm lg:text-base ${isSolid ? 'bg-primary text-white hover:bg-dark shadow-primary/20' : 'bg-white text-dark hover:bg-accent hover:text-white shadow-black/20'}`}>
+                {t('nav.getQuote')}
+              </Link>
+            </MagneticButton>
+          </div>
         </div>
 
         {/* Mobile Toggle */}
-        <button className={`md:hidden focus:outline-none transition-colors ${isSolid ? 'text-text' : 'text-white drop-shadow-md'}`} onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        <div className="flex items-center gap-2.5 md:hidden">
+          <LanguageSwitch isSolid={isSolid} />
+          <button
+            type="button"
+            aria-label={isOpen ? t('nav.closeMenuAria') : t('nav.openMenuAria')}
+            className={`focus:outline-none transition-colors ${isSolid ? 'text-text' : 'text-white drop-shadow-md'}`}
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
@@ -219,12 +235,15 @@ const Navbar = () => {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-white shadow-2xl border-t border-gray-100 overflow-hidden max-h-[85vh] overflow-y-auto"
           >
-            <div className="flex flex-col px-6 py-5 gap-4">
+            <div className="flex flex-col px-6 pt-5 pb-24 gap-4">
+              {/* Language Switch in Mobile Drawer */}
+              <LanguageSwitch variant="drawer" />
+
               {/* Mobile Search Input */}
               <form onSubmit={(e) => { handleSearchSubmit(e); setIsOpen(false); }} className="relative w-full">
                 <input 
                   type="text"
-                  placeholder="Search furniture (e.g. Sofa, Bed)..."
+                  placeholder={t('nav.mobileSearchPlaceholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-11 pr-4 py-3 text-sm rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary text-dark"
@@ -235,14 +254,14 @@ const Navbar = () => {
 
               {/* Quick Categories */}
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Popular Collections</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">{t('nav.popularCollections')}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    { label: '🛋️ Sofas', kw: 'sofa' },
-                    { label: '🛏️ Beds', kw: 'bed' },
-                    { label: '🍳 Kitchens', kw: 'kitchen' },
-                    { label: '💼 Office', kw: 'office' },
-                    { label: '🍽️ Dining', kw: 'dining' }
+                    { label: t('nav.chips.sofa'), kw: 'sofa' },
+                    { label: t('nav.chips.bed'), kw: 'bed' },
+                    { label: t('nav.chips.kitchen'), kw: 'kitchen' },
+                    { label: t('nav.chips.office'), kw: 'office' },
+                    { label: t('nav.chips.dining'), kw: 'dining' }
                   ].map((cat) => (
                     <button
                       key={cat.kw}
@@ -265,7 +284,7 @@ const Navbar = () => {
                   const isActive = location.pathname === link.path;
                   return (
                     <Link 
-                      key={link.name} 
+                      key={link.path} 
                       to={link.path} 
                       onClick={() => setIsOpen(false)}
                       className={`flex items-center justify-between text-base font-semibold py-2.5 px-3 rounded-xl transition-colors ${
@@ -286,7 +305,7 @@ const Navbar = () => {
                     href={getTelHref()}
                     className="flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-700 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"
                   >
-                    <Phone size={14} /> Call Now
+                    <Phone size={14} /> {t('common.callNow')}
                   </a>
                   <a
                     href={getWhatsAppHref('Hello R.S. Vishwakarma & Company! I want to discuss a project.')}
@@ -294,7 +313,7 @@ const Navbar = () => {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 bg-green-50 hover:bg-green-100 text-[#1da851] py-2.5 px-3 rounded-xl text-xs font-bold transition-colors"
                   >
-                    <span className="w-2 h-2 rounded-full bg-[#25D366]"></span> WhatsApp
+                    <span className="w-2 h-2 rounded-full bg-[#25D366]"></span> {t('common.whatsapp')}
                   </a>
                 </div>
 
@@ -303,14 +322,14 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)} 
                   className="block bg-primary text-white text-center py-3 rounded-xl text-sm font-bold shadow-md shadow-primary/20 hover:bg-dark transition-colors"
                 >
-                  Request Free Estimate
+                  {t('common.requestFreeEstimate')}
                 </Link>
               </div>
 
               {/* Location Tag */}
               <div className="bg-gray-50 rounded-xl p-3 text-[11px] text-gray-500 flex items-start gap-2">
                 <MapPin size={14} className="text-accent mt-0.5 shrink-0" />
-                <span>Ahmedabad & Zundal Workshop | Serving Gujarat & across India</span>
+                <span>{t('nav.locationBanner')}</span>
               </div>
             </div>
           </motion.div>

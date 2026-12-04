@@ -5,6 +5,7 @@
  * photo, name, and role on both the Home and About Us pages.
  */
 export const teamMembers = [
+  // Synced with locale keys under about.team.members.<id>
   {
     name: 'R.S. Vishwakarma',
     role: 'Founder & Managing Director',

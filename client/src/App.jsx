@@ -42,45 +42,53 @@ import BackgroundGlow from './components/ui/BackgroundGlow';
 import PageTransition from './components/ui/PageTransition';
 import FloatingContactButtons from './components/ui/FloatingContactButtons';
 import MobileBottomBar from './components/ui/MobileBottomBar';
+import { useLanguage } from './context/LanguageContext';
 
-const PageLoader = () => (
-  <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4">
-    <div className="w-12 h-12 rounded-full border-4 border-accent/20 border-t-accent animate-spin" />
-    <span className="text-xs uppercase tracking-widest text-gray-400 font-bold">Loading...</span>
-  </div>
-);
+const PageLoader = () => {
+  const { t } = useLanguage();
+  return (
+    <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4">
+      <div className="w-12 h-12 rounded-full border-4 border-accent/20 border-t-accent animate-spin" />
+      <span className="text-xs uppercase tracking-widest text-gray-400 font-bold">{t('common.loading')}</span>
+    </div>
+  );
+};
 
-const ROUTE_TITLES = {
-  '/': 'R. S. Vishwakarma & Company - Luxury Furniture & Interior Construction',
-  '/about': 'About Us | R. S. Vishwakarma & Company',
-  '/services': 'Turnkey Services | R. S. Vishwakarma & Company',
-  '/products': 'Furniture Collection | R. S. Vishwakarma & Company',
-  '/projects': 'Completed Projects | R. S. Vishwakarma & Company',
-  '/gallery': 'Interior Gallery | R. S. Vishwakarma & Company',
-  '/blogs': 'Design Journal & Blog | R. S. Vishwakarma & Company',
-  '/contact': 'Contact & Showroom | R. S. Vishwakarma & Company',
-  '/quote': 'Request a Free Quote | R. S. Vishwakarma & Company',
-  '/privacy': 'Privacy Policy | R. S. Vishwakarma & Company',
-  '/terms': 'Terms of Service | R. S. Vishwakarma & Company',
-  '/admin': 'Admin Login | R. S. Vishwakarma & Company',
+const ROUTE_TITLE_KEYS = {
+  '/': 'titles.home',
+  '/about': 'titles.about',
+  '/services': 'titles.services',
+  '/products': 'titles.products',
+  '/projects': 'titles.projects',
+  '/gallery': 'titles.gallery',
+  '/blogs': 'titles.blogs',
+  '/contact': 'titles.contact',
+  '/quote': 'titles.quote',
+  '/privacy': 'titles.privacy',
+  '/terms': 'titles.terms',
+  '/admin': 'titles.admin',
 };
 
 function AppContent() {
   const location = useLocation();
+  const { t, language } = useLanguage();
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (ROUTE_TITLES[location.pathname]) {
-      document.title = ROUTE_TITLES[location.pathname];
-    } else if (location.pathname.startsWith('/blogs/')) {
-      document.title = 'Article | R. S. Vishwakarma & Company';
-    } else if (location.pathname.startsWith('/admin')) {
-      document.title = 'Admin Portal | R. S. Vishwakarma & Company';
-    } else {
-      document.title = 'R. S. Vishwakarma & Company';
-    }
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (ROUTE_TITLE_KEYS[location.pathname]) {
+      document.title = t(ROUTE_TITLE_KEYS[location.pathname]);
+    } else if (location.pathname.startsWith('/blogs/')) {
+      document.title = t('titles.blogDetails');
+    } else if (location.pathname.startsWith('/admin')) {
+      document.title = t('titles.admin');
+    } else {
+      document.title = t('common.brandFull');
+    }
+  }, [location.pathname, language, t]);
 
   return (
     <div className="flex flex-col min-h-screen relative overflow-x-clip">

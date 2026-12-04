@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import TeamSection from '../components/home/TeamSection';
+import { useLanguage } from '../context/LanguageContext';
 
 const NUMBERS_STRIP = [
   {
@@ -34,28 +35,10 @@ const NUMBERS_STRIP = [
   },
 ];
 
-const MISSION_PILLARS = [
-  {
-    icon: Target,
-    title: 'Precision & Craft',
-    description:
-      'Traditional joinery meets CNC accuracy and seasoned solid wood so every piece endures for decades.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Honest Materials',
-    description:
-      'Transparent material specifications—BWP marine ply, seasoned Burma teak, and certified hardware.',
-  },
-  {
-    icon: Hammer,
-    title: 'Complete Turnkey Care',
-    description:
-      'Single-point accountability from 3D concept and workshop fabrication to on-time installation.',
-  },
-];
+const MISSION_PILLAR_ICONS = [Target, ShieldCheck, Hammer];
 
 const About = () => {
+  const { t } = useLanguage();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -65,6 +48,8 @@ const About = () => {
   const y1 = useTransform(scrollYProgress, [0, 1], [0, 180]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -80]);
   const opacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const translatedPillars = t('about.pillars');
+  const missionPillars = Array.isArray(translatedPillars) ? translatedPillars : [];
 
   return (
     <div className="bg-bg min-h-screen overflow-x-clip">
@@ -92,7 +77,7 @@ const About = () => {
             transition={{ duration: 0.7 }}
             className="text-accent font-bold tracking-[0.28em] uppercase text-xs sm:text-sm mb-4"
           >
-            Crafting Excellence Since 2005 &bull; 20+ Years Experience
+            {t('about.heroBadge')}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
@@ -100,8 +85,8 @@ const About = () => {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="text-4xl sm:text-6xl md:text-7xl font-heading font-bold text-white mb-4 sm:mb-6 drop-shadow-lg"
           >
-            Our Story &amp;{' '}
-            <span className="italic font-light text-accent">Legacy</span>
+            {t('about.heroTitleStart')}{' '}
+            <span className="italic font-light text-accent">{t('about.heroTitleAccent')}</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -109,8 +94,7 @@ const About = () => {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="text-gray-200 text-sm sm:text-lg md:text-xl max-w-2xl mx-auto font-light px-2"
           >
-            Two decades of bespoke woodworking, architectural interiors, and
-            turnkey execution built on honesty and master craftsmanship.
+            {t('about.heroSubtitle')}
           </motion.p>
         </motion.div>
       </section>
@@ -118,7 +102,7 @@ const About = () => {
       {/* Compact Numbers Strip (Projects Done, Happy Clients, Years) */}
       <section
         id="about-numbers-strip"
-        aria-label="Company Milestones"
+        aria-label={t('about.numbersAriaLabel')}
         className="bg-dark text-white relative z-30 border-y border-accent/25"
       >
         <div className="container mx-auto px-4 sm:px-6 md:px-12 py-8 sm:py-10">
@@ -135,10 +119,10 @@ const About = () => {
                   </div>
                   <div>
                     <div className="text-2xl sm:text-4xl font-heading font-bold text-white leading-none">
-                      {stat.value}
+                      {t(`about.numbers.${stat.id}.value`, stat.value)}
                     </div>
                     <div className="text-[11px] sm:text-xs uppercase tracking-widest text-gray-300 font-medium mt-1">
-                      {stat.label}
+                      {t(`about.numbers.${stat.id}.label`, stat.label)}
                     </div>
                   </div>
                 </div>
@@ -173,15 +157,14 @@ const About = () => {
                 <div className="flex items-center gap-3 text-accent mb-3">
                   <Award size={32} />
                   <span className="font-heading font-bold text-2xl text-dark">
-                    20+ Years
+                    {t('about.qualityBadgeYears')}
                   </span>
                 </div>
                 <h4 className="font-heading font-bold text-lg text-dark mb-1">
-                  Master Quality Guarantee
+                  {t('about.qualityBadgeTitle')}
                 </h4>
                 <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
-                  Every joint, edge, and polish passes rigorous inspection at our
-                  Zundal workshop before handover.
+                  {t('about.qualityBadgeDesc')}
                 </p>
               </motion.div>
             </motion.div>
@@ -196,34 +179,19 @@ const About = () => {
               <div className="flex items-center gap-4 mb-5">
                 <div className="w-12 h-[2px] bg-accent" />
                 <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base">
-                  Company Story
+                  {t('about.storyBadge')}
                 </h4>
               </div>
               <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark mb-6 leading-tight">
-                Forged in Tradition, Built for{' '}
+                {t('about.storyTitleStart')}{' '}
                 <span className="italic font-light text-primary">
-                  Modern Living
+                  {t('about.storyTitleAccent')}
                 </span>
               </h2>
               <div className="space-y-5 text-base sm:text-lg text-gray-600 font-light leading-relaxed">
-                <p>
-                  Founded in 2005 by master craftsman R.S. Vishwakarma, R.S.
-                  Vishwakarma &amp; Company began as a dedicated woodworking
-                  workshop rooted in integrity, durability, and timeless Indian
-                  joinery.
-                </p>
-                <p>
-                  Over more than 20 years across Ahmedabad, Gandhinagar, and
-                  projects throughout India, we have grown into a full-service
-                  bespoke furniture manufacturer and turnkey interior
-                  construction partner—combining hand-crafted detailing with
-                  modern workshop precision.
-                </p>
-                <p>
-                  From seasoned Burma teak furniture to complete residential
-                  villas and corporate offices, every piece we build is crafted
-                  to become a lasting part of your story.
-                </p>
+                <p>{t('about.storyP1')}</p>
+                <p>{t('about.storyP2')}</p>
+                <p>{t('about.storyP3')}</p>
               </div>
             </motion.div>
           </div>
@@ -244,23 +212,20 @@ const About = () => {
               <div className="flex items-center gap-4 mb-5">
                 <div className="w-12 h-[2px] bg-accent" />
                 <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base">
-                  Our Mission
+                  {t('about.missionBadge')}
                 </h4>
               </div>
               <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark mb-6 leading-tight">
-                Crafting Heirloom Spaces With{' '}
-                <span className="italic font-light text-primary">Purpose</span>
+                {t('about.missionTitleStart')}{' '}
+                <span className="italic font-light text-primary">{t('about.missionTitleAccent')}</span>
               </h2>
               <p className="text-gray-600 text-base sm:text-lg font-light leading-relaxed mb-8">
-                Our mission is to bring honest materials, thoughtful space
-                planning, and enduring woodwork together—so every homeowner and
-                business receives custom furniture and interiors delivered on
-                time, with zero compromise on structural strength or finish.
+                {t('about.missionDesc')}
               </p>
 
               <div className="space-y-4">
-                {MISSION_PILLARS.map((pillar) => {
-                  const Icon = pillar.icon;
+                {missionPillars.map((pillar, index) => {
+                  const Icon = MISSION_PILLAR_ICONS[index] || Target;
                   return (
                     <div
                       key={pillar.title}
@@ -300,10 +265,10 @@ const About = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
                   <span className="inline-block px-3 py-1 rounded-full bg-accent text-dark text-xs font-bold uppercase tracking-wider mb-2">
-                    Zundal Workshop
+                    {t('about.workshopTag')}
                   </span>
                   <p className="font-heading text-xl sm:text-2xl font-bold">
-                    Hand-finished craftsmanship engineered for generations
+                    {t('about.workshopCaption')}
                   </p>
                 </div>
               </div>
@@ -317,10 +282,10 @@ const About = () => {
         <div className="container mx-auto px-4 sm:px-6 md:px-12">
           <div className="text-center mb-12 sm:mb-16">
             <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base mb-3">
-              Behind The Scenes
+              {t('about.behindBadge')}
             </h4>
             <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark">
-              Inside Our <span className="italic text-primary">Workshop</span>
+              {t('about.behindTitleStart')} <span className="italic text-primary">{t('about.behindTitleAccent')}</span>
             </h2>
           </div>
 
@@ -373,14 +338,13 @@ const About = () => {
           <div className="bg-dark text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
             <div>
               <p className="text-accent uppercase tracking-widest text-xs font-bold mb-2">
-                Start Your Project
+                {t('about.cta.badge')}
               </p>
               <h3 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2">
-                Ready to Work With Our Team?
+                {t('about.cta.title')}
               </h3>
               <p className="text-gray-300 text-sm md:text-base font-light max-w-2xl">
-                Book a free consultation or inspect our finished woodwork
-                portfolio across residential and commercial projects.
+                {t('about.cta.subtitle')}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -388,13 +352,13 @@ const About = () => {
                 to="/projects"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white hover:text-dark font-semibold text-sm transition-colors"
               >
-                View Projects
+                {t('about.cta.viewProjects')}
               </Link>
               <Link
                 to="/quote"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent text-white hover:bg-white hover:text-dark font-bold text-sm transition-colors"
               >
-                Request a Free Quote <ArrowRight size={16} />
+                {t('about.cta.requestQuote')} <ArrowRight size={16} />
               </Link>
             </div>
           </div>

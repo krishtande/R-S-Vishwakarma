@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import { ArrowRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import HeroSection from '../components/home/HeroSection';
@@ -16,6 +17,7 @@ import BeforeAfterSlider from '../components/home/BeforeAfterSlider';
 import CustomerReviewsSection from '../components/home/CustomerReviewsSection';
 
 const Home = () => {
+  const { t } = useLanguage();
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [featuredProjects, setFeaturedProjects] = useState([]);
 
@@ -80,8 +82,8 @@ const Home = () => {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="absolute -bottom-10 -right-10 bg-white/90 backdrop-blur-md p-10 rounded-[2.5rem] shadow-2xl hidden md:block border border-white"
               >
-                <span className="block text-6xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary mb-2">20+</span>
-                <span className="text-sm font-bold text-gray-500 uppercase tracking-widest">Years of<br />Excellence</span>
+                <span className="block text-6xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary mb-2">{t('home.story.yearsBadge')}</span>
+                <span className="text-sm font-bold text-gray-500 uppercase tracking-widest">{t('home.story.yearsLine1')}<br />{t('home.story.yearsLine2')}</span>
               </motion.div>
             </motion.div>
 
@@ -94,20 +96,20 @@ const Home = () => {
             >
               <div className="flex items-center gap-4 mb-4 sm:mb-8">
                 <div className="w-12 sm:w-16 h-[1px] bg-accent"></div>
-                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-xl md:text-2xl inline-block">Our Story</h4>
+                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-xl md:text-2xl inline-block">{t('home.story.badge')}</h4>
               </div>
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-dark mb-8 leading-[1.1]">
-                Where Craftsmanship<br/><span className="italic font-light text-primary">Meets Elegance</span>
+                {t('home.story.titleStart')}<br/><span className="italic font-light text-primary">{t('home.story.titleAccent')}</span>
               </h2>
               <p className="text-gray-500 text-lg leading-relaxed mb-6 font-light">
-                RS Vishwakarma & Company has been at the forefront of premium furniture design and manufacturing. We believe that furniture is not just functional—it's an expression of your personality and the soul of your space.
+                {t('home.story.p1')}
               </p>
               <p className="text-gray-500 text-lg leading-relaxed mb-12 font-light">
-                Our expert craftsmen combine traditional woodworking techniques with modern technology to create pieces that are visually stunning and built to withstand the test of time.
+                {t('home.story.p2')}
               </p>
               <Link to="/about" className="group relative inline-flex items-center justify-center gap-4 bg-dark text-white px-10 py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20">
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <span className="relative z-10 font-bold tracking-wide">Discover Our Heritage</span>
+                <span className="relative z-10 font-bold tracking-wide">{t('home.story.cta')}</span>
                 <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform" />
               </Link>
             </motion.div>
@@ -127,14 +129,14 @@ const Home = () => {
             <div>
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-16 h-[1px] bg-accent"></div>
-                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">Our Products</h4>
+                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.featuredProducts.badge')}</h4>
               </div>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark">
-                Masterpiece <span className="italic font-light text-primary">Collection</span>
+                {t('home.featuredProducts.titleStart')} <span className="italic font-light text-primary">{t('home.featuredProducts.titleAccent')}</span>
               </h2>
             </div>
             <Link to="/products" className="inline-flex items-center gap-3 font-bold text-dark hover:text-accent transition-colors pb-2 border-b border-dark hover:border-accent uppercase tracking-widest text-sm">
-              View All <ArrowRight size={16} />
+              {t('home.featuredProducts.viewAll')} <ArrowRight size={16} />
             </Link>
           </motion.div>
 
@@ -143,35 +145,38 @@ const Home = () => {
               { _id: '1', name: 'Classic Wooden Sofa', description: 'Handcrafted teak wood sofa with premium upholstery.', price: 45000, images: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80'] },
               { _id: '2', name: 'Minimalist Dining Set', description: 'Modern 6-seater dining table perfect for family gatherings.', price: 65000, images: ['https://images.unsplash.com/photo-1617806118233-18e1c0945594?auto=format&fit=crop&w=800&q=80'] },
               { _id: '3', name: 'Luxury King Bed', description: 'Solid wood bed frame with intricate carved details.', price: 85000, images: ['https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80'] }
-            ]).map((product, index) => (
-              <motion.div
-                key={product._id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                className="group relative bg-bg rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700"
-              >
-                <div className="relative h-[400px] overflow-hidden">
-                  <img src={product.images && product.images[0] ? product.images[0] : ''} alt={product.name} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            ]).map((product, index) => {
+              const prodName = t(`home.featuredProducts.fallbackItems.${product._id}.name`, product.name);
+              return (
+                <motion.div
+                  key={product._id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ delay: index * 0.1, duration: 0.6 }}
+                  className="group relative bg-bg rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700"
+                >
+                  <div className="relative h-[400px] overflow-hidden">
+                    <img src={product.images && product.images[0] ? product.images[0] : ''} alt={prodName} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    {/* Floating Action */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-[2px]">
+                      <Link to="/products" className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 bg-white/20 backdrop-blur-md border border-white/40 text-white font-bold tracking-widest uppercase text-xs px-8 py-4 rounded-full hover:bg-white hover:text-dark">
+                        {t('home.featuredProducts.discover')}
+                      </Link>
+                    </div>
+                  </div>
                   
-                  {/* Floating Action */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-[2px]">
-                    <Link to="/products" className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 bg-white/20 backdrop-blur-md border border-white/40 text-white font-bold tracking-widest uppercase text-xs px-8 py-4 rounded-full hover:bg-white hover:text-dark">
-                      Discover
-                    </Link>
+                  <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 z-10">
+                    <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/50">
+                      <h3 className="text-2xl font-heading font-bold text-dark mb-1 truncate">{prodName}</h3>
+                      <p className="text-accent font-bold text-lg">₹{product.price?.toLocaleString()}</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 z-10">
-                  <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/50">
-                    <h3 className="text-2xl font-heading font-bold text-dark mb-1 truncate">{product.name}</h3>
-                    <p className="text-accent font-bold text-lg">₹{product.price?.toLocaleString()}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -212,14 +217,14 @@ const Home = () => {
           >
             <div className="max-w-2xl">
               <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-6 flex items-center gap-4">
-                <div className="w-12 h-[1px] bg-accent"></div> Portfolio
+                <div className="w-12 h-[1px] bg-accent"></div> {t('home.portfolioCta.badge')}
               </h4>
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-white leading-tight">
-                Spaces Transformed by <span className="italic font-light text-accent">Wood</span>
+                {t('home.portfolioCta.titleStart')} <span className="italic font-light text-accent">{t('home.portfolioCta.titleAccent')}</span>
               </h2>
             </div>
             <Link to="/projects" className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-dark transition-all duration-300">
-              Explore Gallery <ArrowRight size={18} />
+              {t('home.portfolioCta.exploreGallery')} <ArrowRight size={18} />
             </Link>
           </motion.div>
 
@@ -228,35 +233,42 @@ const Home = () => {
               { _id: 'p1', title: 'Modern Villa', description: 'Custom woodwork for luxury villa.', location: 'Mumbai', images: ['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80'] },
               { _id: 'p2', title: 'Corporate HQ', description: 'Ergonomic office setup.', location: 'Pune', images: ['https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'] },
               { _id: 'p3', title: 'Boutique Hotel', description: 'Statement reception desk.', location: 'Goa', images: ['https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80'] }
-            ]).slice(0, 3).map((project, index) => (
-              <motion.div
-                key={project._id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2, duration: 0.8 }}
-                className={`group relative overflow-hidden rounded-[2rem] cursor-pointer ${
-                  index === 0 ? 'md:col-span-12 aspect-[21/9]' : 'md:col-span-6 aspect-[4/3]'
-                }`}
-              >
-                <img src={project.images && project.images[0] ? project.images[0] : ''} alt={project.title} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-700"></div>
+            ]).slice(0, 3).map((project, index) => {
+              const projTitle = t(`home.featuredProducts.fallbackProjects.${project._id}.title`, project.title);
+              const projDesc = t(`home.featuredProducts.fallbackProjects.${project._id}.description`, project.description);
+              const projLoc = project.location
+                ? t(`home.featuredProducts.fallbackProjects.${project._id}.location`, project.location)
+                : '';
+              return (
+                <motion.div
+                  key={project._id}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.2, duration: 0.8 }}
+                  className={`group relative overflow-hidden rounded-[2rem] cursor-pointer ${
+                    index === 0 ? 'md:col-span-12 aspect-[21/9]' : 'md:col-span-6 aspect-[4/3]'
+                  }`}
+                >
+                  <img src={project.images && project.images[0] ? project.images[0] : ''} alt={projTitle} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-700"></div>
 
-                <div className="absolute bottom-0 left-0 w-full p-10 md:p-14 translate-y-8 group-hover:translate-y-0 transition-transform duration-700">
-                  <div className="overflow-hidden mb-2">
-                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white drop-shadow-lg">{project.title}</h3>
+                  <div className="absolute bottom-0 left-0 w-full p-10 md:p-14 translate-y-8 group-hover:translate-y-0 transition-transform duration-700">
+                    <div className="overflow-hidden mb-2">
+                      <h3 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white drop-shadow-lg">{projTitle}</h3>
+                    </div>
+                    <div className="overflow-hidden h-0 group-hover:h-auto opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100">
+                      <p className="text-gray-300 mt-4 mb-6 font-light max-w-xl text-lg">{projDesc}</p>
+                      {projLoc && (
+                        <span className="inline-block border border-accent/50 text-accent px-5 py-2 rounded-full text-sm tracking-widest uppercase font-bold">
+                          {projLoc}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <div className="overflow-hidden h-0 group-hover:h-auto opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100">
-                    <p className="text-gray-300 mt-4 mb-6 font-light max-w-xl text-lg">{project.description}</p>
-                    {project.location && (
-                      <span className="inline-block border border-accent/50 text-accent px-5 py-2 rounded-full text-sm tracking-widest uppercase font-bold">
-                        {project.location}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -288,17 +300,17 @@ const Home = () => {
             <div className="relative z-10 p-12 md:p-20 lg:p-24 flex flex-col md:flex-row items-center justify-between gap-12">
               <div className="md:w-2/3">
                 <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-6 text-white leading-tight">
-                  Ready to Transform<br/>Your <span className="italic font-light text-accent">Space?</span>
+                  {t('home.ctaBanner.titleLine1')}<br/>{t('home.ctaBanner.titleLine2')} <span className="italic font-light text-accent">{t('home.ctaBanner.titleAccent')}</span>
                 </h2>
                 <p className="text-gray-300 text-xl font-light max-w-2xl leading-relaxed">
-                  Let's discuss your vision. Our design experts are ready to craft the perfect bespoke furniture pieces tailored exactly to your needs.
+                  {t('home.ctaBanner.subtitle')}
                 </p>
               </div>
 
               <div className="md:w-1/3 flex justify-center md:justify-end w-full">
                 <Link to="/contact" className="group relative w-full md:w-auto bg-white text-dark px-10 py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl text-center">
                   <div className="absolute inset-0 w-full h-full bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <span className="relative z-10 font-bold text-lg group-hover:text-white transition-colors duration-500">Contact Us Today</span>
+                  <span className="relative z-10 font-bold text-lg group-hover:text-white transition-colors duration-500">{t('home.ctaBanner.contactUsToday')}</span>
                 </Link>
               </div>
             </div>

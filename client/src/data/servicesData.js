@@ -5,6 +5,7 @@
  * to update both the Home Expertise preview and the full `/services` page.
  */
 export const companyServices = [
+  // Synced with locale keys under services.items.<id>
   {
     id: 'furniture-work',
     title: 'Furniture Work',

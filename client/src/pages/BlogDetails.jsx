@@ -3,8 +3,10 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Calendar, User, ArrowLeft, Share2, Tag, Eye } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useLanguage } from '../context/LanguageContext';
 
 const BlogDetails = () => {
+  const { t, language } = useLanguage();
   const { id } = useParams();
   const navigate = useNavigate();
   const [blog, setBlog] = useState(null);
@@ -45,7 +47,7 @@ const BlogDetails = () => {
       }).catch(console.error);
     } else {
       navigator.clipboard.writeText(window.location.href);
-      alert('Link copied to clipboard!');
+      alert(t('blogs.linkCopied'));
     }
   };
 
@@ -68,7 +70,7 @@ const BlogDetails = () => {
           className="inline-flex items-center gap-2 text-gray-500 hover:text-primary transition-colors font-medium mb-8 group"
         >
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-          Back to all articles
+          {t('blogs.backToAll')}
         </Link>
 
         {/* Header */}
@@ -91,24 +93,24 @@ const BlogDetails = () => {
                 <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold">
                   {blog.author ? blog.author.charAt(0) : 'A'}
                 </div>
-                <span>{blog.author || 'Admin'}</span>
+                <span>{blog.author || t('blogs.authorFallback')}</span>
               </div>
               
               <div className="flex items-center gap-2 text-gray-400 text-sm">
                 <Calendar size={16} />
-                {new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                {new Date(blog.createdAt).toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
               </div>
             </div>
             
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1 text-gray-400 text-sm">
                 <Eye size={16} />
-                {blog.views} views
+                {blog.views} {t('blogs.views')}
               </div>
               <button 
                 onClick={handleShare}
                 className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-all shadow-sm"
-                title="Share Article"
+                title={t('blogs.shareArticle')}
               >
                 <Share2 size={18} />
               </button>

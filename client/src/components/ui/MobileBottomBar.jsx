@@ -1,9 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, Sofa, FileText } from 'lucide-react';
 import { getTelHref, getWhatsAppHref } from '../../config/contactConfig';
+import { useLanguage } from '../../context/LanguageContext';
 
 const MobileBottomBar = () => {
   const location = useLocation();
+  const { t } = useLanguage();
   const whatsappUrl = getWhatsAppHref();
 
   // Hide on admin routes
@@ -24,7 +26,7 @@ const MobileBottomBar = () => {
           <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-0.5 shadow-sm">
             <Phone size={18} />
           </div>
-          <span className="text-[11px] font-bold text-gray-700 leading-tight">Call Now</span>
+          <span className="text-[11px] font-bold text-gray-700 leading-tight">{t('mobileBar.callNow')}</span>
         </a>
 
         {/* WhatsApp Direct Chat */}
@@ -37,7 +39,7 @@ const MobileBottomBar = () => {
           <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center mb-0.5 shadow-sm shadow-green-500/30">
             <MessageCircle size={20} />
           </div>
-          <span className="text-[11px] font-bold text-[#1da851] leading-tight">WhatsApp</span>
+          <span className="text-[11px] font-bold text-[#1da851] leading-tight">{t('mobileBar.whatsapp')}</span>
         </a>
 
         {/* Explore Products / Catalog */}
@@ -52,7 +54,7 @@ const MobileBottomBar = () => {
           }`}>
             <Sofa size={18} />
           </div>
-          <span className="text-[11px] font-bold leading-tight">Catalog</span>
+          <span className="text-[11px] font-bold leading-tight">{t('mobileBar.catalog')}</span>
         </Link>
 
         {/* Free Estimate / Quote */}
@@ -67,7 +69,7 @@ const MobileBottomBar = () => {
           }`}>
             <FileText size={18} />
           </div>
-          <span className="text-[11px] font-bold text-accent leading-tight">Get Quote</span>
+          <span className="text-[11px] font-bold text-accent leading-tight">{t('mobileBar.getQuote')}</span>
         </Link>
       </div>
     </div>

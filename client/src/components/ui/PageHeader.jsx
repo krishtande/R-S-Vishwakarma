@@ -1,7 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 
 const PageHeader = ({ title, subtitle, image }) => {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -30,7 +32,7 @@ const PageHeader = ({ title, subtitle, image }) => {
           className="max-w-3xl mx-auto"
         >
           <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-bold tracking-widest uppercase shadow-lg shadow-black/20">
-            R. S. Vishwakarma
+            {t('common.brandShort')}
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-white mb-6 drop-shadow-xl leading-tight">
             {title.split(' ').map((word, i) => (

@@ -18,6 +18,7 @@ import {
 import PageHeader from '../components/ui/PageHeader';
 import { companyServices } from '../data/servicesData';
 import { CONTACT_CONFIG, getTelHref } from '../config/contactConfig';
+import { useLanguage } from '../context/LanguageContext';
 
 const FALLBACK_SERVICE_IMAGE =
   'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80';
@@ -37,25 +38,25 @@ const iconMap = {
 };
 
 const Services = () => {
+  const { t } = useLanguage();
   return (
     <div className="bg-bg min-h-screen pb-24">
       <PageHeader
-        title="Turnkey Services"
-        subtitle="End-to-end custom furniture, architectural woodwork, civil construction, and interior finishing under one roof"
+        title={t('services.pageTitle')}
+        subtitle={t('services.pageSubtitle')}
         image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
       />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 mt-12 sm:mt-16">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <span className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm block mb-2">
-            Craftsmanship &amp; Execution
+            {t('services.introBadge')}
           </span>
           <h2 className="text-2xl sm:text-4xl font-heading font-bold text-dark mb-3">
-            Everything Your Space Needs
+            {t('services.introTitle')}
           </h2>
           <p className="text-gray-500 text-sm sm:text-base font-light">
-            Explore our specialized services below and request a tailored quote
-            for residential or commercial projects.
+            {t('services.introSubtitle')}
           </p>
         </div>
 
@@ -63,9 +64,12 @@ const Services = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {companyServices.map((service, index) => {
             const Icon = iconMap[service.iconName] || Sofa;
-            const visibleItems = (service.items || []).slice(0, 4);
-            const remainingCount =
-              (service.items || []).length - visibleItems.length;
+            const localizedTitle = t(`services.items.${service.id}.title`, service.title);
+            const localizedShortDesc = t(`services.items.${service.id}.shortDescription`, service.shortDescription);
+            const localizedFeatures = t(`services.items.${service.id}.features`);
+            const featuresList = Array.isArray(localizedFeatures) ? localizedFeatures : (service.items || []);
+            const visibleItems = featuresList.slice(0, 4);
+            const remainingCount = featuresList.length - visibleItems.length;
             const quoteHref = `/quote?service=${encodeURIComponent(service.title)}`;
 
             return (
@@ -81,7 +85,7 @@ const Services = () => {
                 <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-gray-100 shrink-0">
                   <img
                     src={service.image || FALLBACK_SERVICE_IMAGE}
-                    alt={service.title}
+                    alt={localizedTitle}
                     loading="lazy"
                     onError={(e) => {
                       if (e.currentTarget.src !== FALLBACK_SERVICE_IMAGE) {
@@ -99,10 +103,10 @@ const Services = () => {
                 {/* Card Body */}
                 <div className="p-6 sm:p-7 flex flex-col flex-grow">
                   <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark mb-2.5 group-hover:text-primary transition-colors">
-                    {service.title}
+                    {localizedTitle}
                   </h3>
                   <p className="text-gray-500 text-sm font-light leading-relaxed mb-5">
-                    {service.shortDescription}
+                    {localizedShortDesc}
                   </p>
 
                   {visibleItems.length > 0 && (
@@ -117,7 +121,7 @@ const Services = () => {
                       ))}
                       {remainingCount > 0 && (
                         <span className="text-xs font-medium text-primary bg-accent/15 px-2.5 py-1 rounded-full">
-                          +{remainingCount} more
+                          {t('services.moreTemplate', { count: remainingCount })}
                         </span>
                       )}
                     </div>
@@ -128,7 +132,7 @@ const Services = () => {
                       to={quoteHref}
                       className="w-full inline-flex items-center justify-between px-5 py-3 rounded-2xl bg-dark hover:bg-primary text-white font-semibold text-sm transition-colors duration-300 shadow-sm"
                     >
-                      <span>Get Quote</span>
+                      <span>{t('services.getQuoteBtn')}</span>
                       <ArrowRight
                         size={16}
                         className="text-accent group-hover:translate-x-1 transition-transform"
@@ -145,14 +149,13 @@ const Services = () => {
         <div className="mt-16 bg-dark text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
           <div>
             <p className="text-accent uppercase tracking-widest text-xs font-bold mb-2">
-              Turnkey Consultation
+              {t('services.consultationBadge')}
             </p>
             <h3 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2">
-              Need Complete Home or Commercial Execution?
+              {t('services.consultationTitle')}
             </h3>
             <p className="text-gray-300 text-sm md:text-base font-light max-w-2xl">
-              Book a free site visit in Ahmedabad, Gandhinagar, or across Gujarat
-              with our engineering and carpentry team.
+              {t('services.consultationSubtitle')}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
@@ -166,7 +169,7 @@ const Services = () => {
               to="/quote"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent text-white hover:bg-white hover:text-dark font-bold text-sm transition-colors"
             >
-              Get Free Quote <ArrowRight size={16} />
+              {t('services.consultationBtn')} <ArrowRight size={16} />
             </Link>
           </div>
         </div>

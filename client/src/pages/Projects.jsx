@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import TiltCard from '../components/ui/TiltCard';
 import { getWhatsAppHref } from '../config/contactConfig';
+import { useLanguage } from '../context/LanguageContext';
 
 const BASE_CATEGORIES = [
   'All',
@@ -162,6 +163,7 @@ const LazyProjectImage = ({ src, alt, className = '' }) => {
 };
 
 const Projects = () => {
+  const { t } = useLanguage();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -324,7 +326,7 @@ const Projects = () => {
           >
             <div className="w-8 sm:w-12 h-[1px] bg-accent"></div>
             <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-base md:text-lg">
-              Completed Work
+              {t('projects.sectionBadge')}
             </h4>
             <div className="w-8 sm:w-12 h-[1px] bg-accent"></div>
           </motion.div>
@@ -335,8 +337,8 @@ const Projects = () => {
             transition={{ delay: 0.1 }}
             className="text-3xl sm:text-5xl md:text-7xl font-heading font-bold text-dark mb-4 sm:mb-6 leading-tight"
           >
-            Architectural{' '}
-            <span className="italic font-light text-primary">Masterpieces</span>
+            {t('projects.titleStart')}{' '}
+            <span className="italic font-light text-primary">{t('projects.titleAccent')}</span>
           </motion.h1>
 
           <motion.p
@@ -345,9 +347,7 @@ const Projects = () => {
             transition={{ delay: 0.2 }}
             className="text-gray-500 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed"
           >
-            Explore our curated photo gallery of completed residential,
-            commercial, office, and villa woodwork. Click any photo to inspect
-            project details.
+            {t('projects.pageSubtitle')}
           </motion.p>
         </div>
       </section>
@@ -358,7 +358,7 @@ const Projects = () => {
           <div
             className="flex flex-wrap justify-center gap-2.5 sm:gap-3"
             role="group"
-            aria-label="Filter projects by category"
+            aria-label={t('projects.filterAriaLabel')}
           >
             {categories.map((cat) => {
               const isActive = activeCategory === cat;
@@ -375,7 +375,7 @@ const Projects = () => {
                       : 'bg-white text-gray-600 border-gray-200 hover:border-primary hover:text-dark'
                   }`}
                 >
-                  <span>{cat}</span>
+                  <span>{t(`projects.categories.${cat}`, cat)}</span>
                   <span
                     className={`text-[11px] px-1.5 py-0.5 rounded-full ${
                       isActive
@@ -393,14 +393,19 @@ const Projects = () => {
           {activeMaterial && (
             <div className="flex items-center justify-center gap-3 flex-wrap">
               <span className="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider border border-primary/20">
-                Material: {activeMaterial.replace('-', ' & ')}
+                {t('projects.materialBadgeTemplate', {
+                  material: t(
+                    `projects.materialsMap.${activeMaterial}`,
+                    activeMaterial.replace('-', ' & ')
+                  ),
+                })}
               </span>
               <button
                 type="button"
                 onClick={() => setSearchParams({})}
                 className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-dark text-xs font-semibold transition-colors cursor-pointer"
               >
-                Clear Filter
+                {t('projects.clearFilter')}
               </button>
             </div>
           )}
@@ -422,18 +427,17 @@ const Projects = () => {
           ) : displayedProjects.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm max-w-xl mx-auto px-6">
               <h3 className="text-2xl font-heading font-bold text-dark mb-2">
-                No Projects Found
+                {t('projects.noProjectsTitle')}
               </h3>
               <p className="text-gray-500 text-sm mb-6">
-                No completed projects match this filter yet. View all categories
-                to explore our portfolio.
+                {t('projects.noProjectsSubtitle')}
               </p>
               <button
                 type="button"
                 onClick={() => setSearchParams({})}
                 className="px-6 py-2.5 rounded-full bg-dark text-white text-sm font-semibold hover:bg-primary transition-colors cursor-pointer"
               >
-                Show All Projects
+                {t('projects.showAllProjects')}
               </button>
             </div>
           ) : (
@@ -448,6 +452,16 @@ const Projects = () => {
                       ? getRelativeUrl(project.images[0])
                       : FALLBACK_PROJECT_IMAGE;
                   const photoCount = project.images?.length || 1;
+                  const projTitle = project._id
+                    ? t(`projects.fallbackItems.${project._id}.title`, project.title)
+                    : project.title;
+                  const projDesc = project._id
+                    ? t(`projects.fallbackItems.${project._id}.description`, project.description)
+                    : project.description;
+                  const projLoc = project.location
+                    ? (project._id ? t(`projects.fallbackItems.${project._id}.location`, project.location) : project.location)
+                    : '';
+                  const projCat = t(`projects.categories.${project.resolvedCategory}`, project.resolvedCategory);
 
                   return (
                     <motion.div
@@ -470,12 +484,12 @@ const Projects = () => {
                               openProjectModal(project);
                             }
                           }}
-                          aria-label={`View ${project.title}`}
+                          aria-label={projTitle}
                           className="relative aspect-[4/3] overflow-hidden rounded-3xl cursor-pointer shadow-md hover:shadow-2xl transition-shadow duration-500 bg-dark focus:outline-none focus:ring-4 focus:ring-accent/40"
                         >
                           <LazyProjectImage
                             src={primaryImage}
-                            alt={project.title}
+                            alt={projTitle}
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                           />
 
@@ -485,7 +499,7 @@ const Projects = () => {
                           {/* Top Bar Badges */}
                           <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
                             <span className="px-3 py-1 rounded-full bg-dark/75 backdrop-blur-md text-accent text-[11px] font-bold uppercase tracking-wider border border-white/15">
-                              {project.resolvedCategory}
+                              {projCat}
                             </span>
                             <div className="flex items-center gap-2">
                               {photoCount > 1 && (
@@ -501,17 +515,17 @@ const Projects = () => {
 
                           {/* Bottom Details */}
                           <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-6">
-                            {project.location && (
+                            {projLoc && (
                               <p className="inline-flex items-center gap-1.5 text-accent uppercase tracking-[0.15em] text-[11px] font-bold mb-1.5">
                                 <MapPin size={12} />
-                                {project.location}
+                                {projLoc}
                               </p>
                             )}
                             <h3 className="font-heading font-bold text-white text-xl sm:text-2xl leading-snug mb-1.5 drop-shadow">
-                              {project.title}
+                              {projTitle}
                             </h3>
                             <p className="text-gray-200 text-xs sm:text-sm font-light line-clamp-2 leading-relaxed">
-                              {project.description}
+                              {projDesc}
                             </p>
                           </div>
                         </article>
@@ -528,160 +542,171 @@ const Projects = () => {
       {/* Lightbox Modal */}
       {createPortal(
         <AnimatePresence>
-          {selectedProject && (
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={selectedProject.title}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 backdrop-blur-md p-4 md:p-8 overflow-y-auto"
-              onClick={closeProjectModal}
-            >
-              <button
-                type="button"
-                aria-label="Close lightbox"
-                onClick={closeProjectModal}
-                className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[110] text-white/75 hover:text-white bg-black/60 hover:bg-white/15 rounded-full p-2.5 transition-all cursor-pointer border border-white/15"
-              >
-                <X size={26} />
-              </button>
+          {selectedProject && (() => {
+            const selTitle = selectedProject._id
+              ? t(`projects.fallbackItems.${selectedProject._id}.title`, selectedProject.title)
+              : selectedProject.title;
+            const selDesc = selectedProject._id
+              ? t(`projects.fallbackItems.${selectedProject._id}.description`, selectedProject.description)
+              : selectedProject.description;
+            const selLoc = selectedProject.location
+              ? (selectedProject._id ? t(`projects.fallbackItems.${selectedProject._id}.location`, selectedProject.location) : selectedProject.location)
+              : '';
+            const selCat = t(`projects.categories.${selectedProject.resolvedCategory}`, selectedProject.resolvedCategory);
 
+            return (
               <motion.div
-                initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25 }}
-                className="w-full max-w-5xl my-auto flex flex-col items-center relative"
-                onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-label={selTitle}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 backdrop-blur-md p-4 md:p-8 overflow-y-auto"
+                onClick={closeProjectModal}
               >
-                <div className="relative w-full h-[50vh] sm:h-[60vh] md:h-[68vh] flex items-center justify-center mb-5 bg-dark/50 rounded-2xl overflow-hidden border border-white/10">
-                  {selectedProject.images &&
-                    selectedProject.images.length > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          aria-label="Previous photo"
-                          onClick={prevImage}
-                          className="absolute left-3 z-20 text-white/80 hover:text-white bg-black/55 hover:bg-black/80 rounded-full p-2.5 transition-all cursor-pointer border border-white/15"
-                        >
-                          <ChevronLeft size={26} />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Next photo"
-                          onClick={nextImage}
-                          className="absolute right-3 z-20 text-white/80 hover:text-white bg-black/55 hover:bg-black/80 rounded-full p-2.5 transition-all cursor-pointer border border-white/15"
-                        >
-                          <ChevronRight size={26} />
-                        </button>
-                      </>
-                    )}
+                <button
+                  type="button"
+                  aria-label={t('projects.lightbox.closeAria')}
+                  onClick={closeProjectModal}
+                  className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[110] text-white/75 hover:text-white bg-black/60 hover:bg-white/15 rounded-full p-2.5 transition-all cursor-pointer border border-white/15"
+                >
+                  <X size={26} />
+                </button>
 
-                  {!lightboxImageLoaded && (
-                    <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm animate-pulse">
-                      Loading High-Res Photo...
-                    </span>
-                  )}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
+                  className="w-full max-w-5xl my-auto flex flex-col items-center relative"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="relative w-full h-[50vh] sm:h-[60vh] md:h-[68vh] flex items-center justify-center mb-5 bg-dark/50 rounded-2xl overflow-hidden border border-white/10">
+                    {selectedProject.images &&
+                      selectedProject.images.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            aria-label={t('projects.lightbox.prevPhotoAria')}
+                            onClick={prevImage}
+                            className="absolute left-3 z-20 text-white/80 hover:text-white bg-black/55 hover:bg-black/80 rounded-full p-2.5 transition-all cursor-pointer border border-white/15"
+                          >
+                            <ChevronLeft size={26} />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={t('projects.lightbox.nextPhotoAria')}
+                            onClick={nextImage}
+                            className="absolute right-3 z-20 text-white/80 hover:text-white bg-black/55 hover:bg-black/80 rounded-full p-2.5 transition-all cursor-pointer border border-white/15"
+                          >
+                            <ChevronRight size={26} />
+                          </button>
+                        </>
+                      )}
 
-                  <img
-                    src={activeLightboxSrc}
-                    alt={`${selectedProject.title} - Image ${
-                      currentImageIndex + 1
-                    }`}
-                    decoding="async"
-                    className={`relative z-10 w-full h-full object-contain rounded-2xl transition-opacity duration-300 ${
-                      lightboxImageLoaded ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    style={{ WebkitUserDrag: 'none' }}
-                    onLoad={() => setLightboxImageLoaded(true)}
-                  />
-
-                  {selectedProject.images &&
-                    selectedProject.images.length > 1 && (
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white text-xs font-semibold border border-white/10">
-                        {currentImageIndex + 1} / {selectedProject.images.length}
-                      </div>
-                    )}
-                </div>
-
-                {/* Multi-image Thumbnail Strip */}
-                {selectedProject.images && selectedProject.images.length > 1 && (
-                  <div className="flex items-center justify-center gap-2.5 mb-5 flex-wrap">
-                    {selectedProject.images.map((thumb, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        aria-label={`View image ${idx + 1}`}
-                        onClick={() => {
-                          if (idx !== currentImageIndex) {
-                            setLightboxImageLoaded(false);
-                            setCurrentImageIndex(idx);
-                          }
-                        }}
-                        className={`w-16 h-12 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                          idx === currentImageIndex
-                            ? 'border-accent scale-105 shadow-lg'
-                            : 'border-white/20 opacity-60 hover:opacity-100'
-                        }`}
-                      >
-                        <img
-                          src={getRelativeUrl(thumb)}
-                          alt={`${selectedProject.title} thumbnail ${idx + 1}`}
-                          loading="lazy"
-                          className="w-full h-full object-cover"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                <div className="text-center w-full max-w-3xl px-2">
-                  <div className="flex items-center justify-center gap-2.5 flex-wrap mb-2.5">
-                    <span className="px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-bold uppercase tracking-wider border border-accent/30">
-                      {selectedProject.resolvedCategory}
-                    </span>
-                    {selectedProject.location && (
-                      <span className="inline-flex items-center gap-1 text-gray-300 text-xs sm:text-sm font-medium">
-                        <MapPin size={13} className="text-accent" />
-                        {selectedProject.location}
+                    {!lightboxImageLoaded && (
+                      <span className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm animate-pulse">
+                        {t('projects.lightbox.loadingHighRes')}
                       </span>
                     )}
-                  </div>
 
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-2.5">
-                    {selectedProject.title}
-                  </h3>
-                  <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed mb-6">
-                    {selectedProject.description}
-                  </p>
+                    <img
+                      src={activeLightboxSrc}
+                      alt={`${selTitle} - ${currentImageIndex + 1}`}
+                      decoding="async"
+                      className={`relative z-10 w-full h-full object-contain rounded-2xl transition-opacity duration-300 ${
+                        lightboxImageLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                      style={{ WebkitUserDrag: 'none' }}
+                      onLoad={() => setLightboxImageLoaded(true)}
+                    />
 
-                  <div className="flex flex-wrap justify-center gap-3">
-                    <a
-                      href={getWhatsAppHref(
-                        `Hello! I saw your project "${selectedProject.title}" on your website and would like to consult with you for similar interior/furniture work.`
+                    {selectedProject.images &&
+                      selectedProject.images.length > 1 && (
+                        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white text-xs font-semibold border border-white/10">
+                          {currentImageIndex + 1} / {selectedProject.images.length}
+                        </div>
                       )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-all"
-                    >
-                      <MessageCircle size={16} /> Discuss on WhatsApp
-                    </a>
-                    <Link
-                      to={`/quote?project=${encodeURIComponent(
-                        selectedProject.title
-                      )}&interest=${encodeURIComponent('Interior Design')}`}
-                      onClick={closeProjectModal}
-                      className="inline-flex items-center gap-2 bg-white text-dark hover:bg-accent hover:text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-all"
-                    >
-                      Request Similar Quote <ArrowRight size={15} />
-                    </Link>
                   </div>
-                </div>
+
+                  {/* Multi-image Thumbnail Strip */}
+                  {selectedProject.images && selectedProject.images.length > 1 && (
+                    <div className="flex items-center justify-center gap-2.5 mb-5 flex-wrap">
+                      {selectedProject.images.map((thumb, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          aria-label={`${selTitle} ${idx + 1}`}
+                          onClick={() => {
+                            if (idx !== currentImageIndex) {
+                              setLightboxImageLoaded(false);
+                              setCurrentImageIndex(idx);
+                            }
+                          }}
+                          className={`w-16 h-12 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                            idx === currentImageIndex
+                              ? 'border-accent scale-105 shadow-lg'
+                              : 'border-white/20 opacity-60 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={getRelativeUrl(thumb)}
+                            alt={`${selTitle} ${idx + 1}`}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="text-center w-full max-w-3xl px-2">
+                    <div className="flex items-center justify-center gap-2.5 flex-wrap mb-2.5">
+                      <span className="px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-bold uppercase tracking-wider border border-accent/30">
+                        {selCat}
+                      </span>
+                      {selLoc && (
+                        <span className="inline-flex items-center gap-1 text-gray-300 text-xs sm:text-sm font-medium">
+                          <MapPin size={13} className="text-accent" />
+                          {selLoc}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-2.5">
+                      {selTitle}
+                    </h3>
+                    <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed mb-6">
+                      {selDesc}
+                    </p>
+
+                    <div className="flex flex-wrap justify-center gap-3">
+                      <a
+                        href={getWhatsAppHref(
+                          t('projects.lightbox.whatsappTemplate', { title: selTitle })
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-all"
+                      >
+                        <MessageCircle size={16} /> {t('projects.lightbox.discussWhatsapp')}
+                      </a>
+                      <Link
+                        to={`/quote?project=${encodeURIComponent(
+                          selectedProject.title
+                        )}&interest=${encodeURIComponent('Interior Design')}`}
+                        onClick={closeProjectModal}
+                        className="inline-flex items-center gap-2 bg-white text-dark hover:bg-accent hover:text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-xl transition-all"
+                      >
+                        {t('projects.lightbox.requestSimilarQuote')} <ArrowRight size={15} />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
               </motion.div>
-            </motion.div>
-          )}
+            );
+          })()}
         </AnimatePresence>,
         document.body
       )}

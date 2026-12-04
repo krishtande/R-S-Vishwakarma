@@ -21,7 +21,9 @@ import { companyServices } from '../data/servicesData';
 import {
   validateContactField,
   validateContactForm,
+  translateValidationError,
 } from '../utils/contactValidation';
+import { useLanguage } from '../context/LanguageContext';
 
 const EXTRA_SERVICE_OPTIONS = [
   'Custom Furniture',
@@ -68,7 +70,10 @@ const QUOTE_VALIDATION_OPTIONS = {
   isQuote: true,
 };
 
+const DIFFERENCE_ICONS = [Award, ShieldCheck, Hammer, Clock];
+
 const Quote = () => {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const initialProduct =
     searchParams.get('product') || searchParams.get('project') || '';
@@ -79,12 +84,12 @@ const Quote = () => {
     email: '',
     service: resolveServiceFromParams(searchParams),
     message: initialProduct
-      ? `Interested in: ${initialProduct}\nDimensions / Quantity: `
+      ? t('quote.prefillTemplate', { product: initialProduct })
       : '',
   }));
   const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
-  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const [feedback, setFeedback] = useState(null);
   const successTimerRef = useRef(null);
 
   useEffect(() => {
@@ -108,7 +113,7 @@ const Quote = () => {
         service: serviceParam || interestParam ? nextService : prev.service,
         message:
           product && !prev.message
-            ? `Interested in: ${product}\nDimensions / Quantity: `
+            ? t('quote.prefillTemplate', { product })
             : prev.message,
       }));
       setFieldErrors((prev) => {
@@ -118,14 +123,14 @@ const Quote = () => {
         return updated;
       });
     }
-  }, [searchParams]);
+  }, [searchParams, t]);
 
   const handleFieldChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
 
     if (status === 'error' || status === 'success') {
       setStatus('idle');
-      setFeedbackMessage('');
+      setFeedback(null);
     }
 
     if (fieldErrors[field]) {
@@ -178,9 +183,7 @@ const Quote = () => {
     if (!isValid) {
       setFieldErrors(errors);
       setStatus('error');
-      setFeedbackMessage(
-        'Please complete all required fields highlighted below.'
-      );
+      setFeedback({ key: 'quote.validationBanner' });
       const firstInvalid = Object.keys(errors)[0];
       if (firstInvalid) {
         document.getElementById(`quote-${firstInvalid}`)?.focus();
@@ -189,7 +192,7 @@ const Quote = () => {
     }
 
     setStatus('loading');
-    setFeedbackMessage('');
+    setFeedback(null);
     setFieldErrors({});
 
     try {
@@ -216,10 +219,7 @@ const Quote = () => {
 
       if (res.ok && data.success) {
         setStatus('success');
-        setFeedbackMessage(
-          data.message ||
-            "Thank you! Your free quote request has been saved and we'll get back to you with an estimate soon."
-        );
+        setFeedback({ key: 'quote.successFallback' });
         setFormData({
           name: '',
           phone: '',
@@ -230,22 +230,22 @@ const Quote = () => {
         setFieldErrors({});
         successTimerRef.current = setTimeout(() => {
           setStatus('idle');
-          setFeedbackMessage('');
+          setFeedback(null);
         }, 7000);
       } else {
         if (data.errors && typeof data.errors === 'object') {
           setFieldErrors(data.errors);
         }
         setStatus('error');
-        setFeedbackMessage(
-          data.message || 'Something went wrong. Please check your details and try again.'
+        setFeedback(
+          data.message
+            ? { text: data.message }
+            : { key: 'quote.errorFallback' }
         );
       }
     } catch {
       setStatus('error');
-      setFeedbackMessage(
-        'Unable to reach the server right now. Please check your connection or call us directly.'
-      );
+      setFeedback({ key: 'quote.networkError' });
     }
   };
 
@@ -274,6 +274,13 @@ const Quote = () => {
   };
 
   const detailsLength = formData.message.trim().length;
+  const feedbackDisplay = feedback?.key
+    ? t(feedback.key)
+    : feedback?.text || '';
+  const translatedDifference = t('quote.differenceItems');
+  const differenceItems = Array.isArray(translatedDifference)
+    ? translatedDifference
+    : [];
 
   return (
     <div className="pt-28 pb-20 bg-bg min-h-screen relative overflow-hidden">
@@ -290,15 +297,13 @@ const Quote = () => {
           className="text-center mb-10 sm:mb-16"
         >
           <span className="inline-block py-1 px-3 rounded-full bg-accent/10 text-accent font-bold tracking-widest uppercase text-xs mb-3 border border-accent/20">
-            Free Site Consultation &amp; Estimate
+            {t('quote.badge')}
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-heading font-bold text-dark mb-4 sm:mb-6 drop-shadow-sm">
-            Request a <span className="text-primary italic">Free Quote</span>
+            {t('quote.titleStart')} <span className="text-primary italic">{t('quote.titleAccent')}</span>
           </h1>
           <p className="text-gray-500 max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed font-light">
-            Tell us about your space, select a service, and share your
-            requirements. Our craftsmen will get back with a tailored estimate
-            within 24 hours.
+            {t('quote.subtitle')}
           </p>
         </motion.div>
 
@@ -324,59 +329,41 @@ const Quote = () => {
                 <ClipboardList size={26} className="text-accent" />
               </motion.div>
               <h3 className="text-2xl sm:text-3xl font-heading font-bold mb-4 sm:mb-8 leading-snug">
-                The R.S. Vishwakarma{' '}
-                <span className="text-accent italic">Difference</span>
+                {t('quote.differenceStart')}{' '}
+                <span className="text-accent italic">{t('quote.differenceAccent')}</span>
               </h3>
 
               <ul className="space-y-4 sm:space-y-6">
-                {[
-                  {
-                    icon: Award,
-                    title: 'Master Craftsmanship',
-                    desc: 'Decades of woodworking expertise',
-                  },
-                  {
-                    icon: ShieldCheck,
-                    title: 'Premium Materials',
-                    desc: 'Sourced for durability and beauty',
-                  },
-                  {
-                    icon: Hammer,
-                    title: 'Custom Tailored',
-                    desc: 'Designed exactly for your space',
-                  },
-                  {
-                    icon: Clock,
-                    title: 'Timely Delivery',
-                    desc: 'We respect your time and schedule',
-                  },
-                ].map((item, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 + index * 0.1 }}
-                    className="flex items-start gap-4"
-                  >
-                    <div className="mt-1 bg-accent/20 p-2 rounded-lg text-accent border border-accent/20">
-                      <item.icon size={20} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-white text-lg">
-                        {item.title}
-                      </h4>
-                      <p className="text-white/60 text-sm font-light">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </motion.li>
-                ))}
+                {differenceItems.map((item, index) => {
+                  const IconComponent = DIFFERENCE_ICONS[index] || Award;
+                  return (
+                    <motion.li
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.4 + index * 0.1 }}
+                      className="flex items-start gap-4"
+                    >
+                      <div className="mt-1 bg-accent/20 p-2 rounded-lg text-accent border border-accent/20">
+                        <IconComponent size={20} />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white text-lg">
+                          {item.title}
+                        </h4>
+                        <p className="text-white/60 text-sm font-light">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </motion.li>
+                  );
+                })}
               </ul>
             </div>
 
             <div className="relative z-10 mt-12 pt-8 border-t border-white/10">
               <p className="text-white/70 text-sm font-light italic">
-                &ldquo;Quality means doing it right when no one is looking.&rdquo;
+                {t('quote.quoteMotto')}
               </p>
             </div>
           </div>
@@ -398,10 +385,10 @@ const Quote = () => {
                     </div>
                     <div>
                       <h4 className="font-bold text-green-900">
-                        Quote Request Submitted
+                        {t('quote.successHeading')}
                       </h4>
                       <p className="text-sm text-green-700 mt-1">
-                        {feedbackMessage}
+                        {feedbackDisplay}
                       </p>
                     </div>
                   </div>
@@ -419,8 +406,7 @@ const Quote = () => {
                   <div className="p-5 bg-red-50/90 backdrop-blur-sm border border-red-200 text-red-700 rounded-2xl flex items-start gap-3.5 shadow-sm">
                     <AlertCircle size={20} className="text-red-500 shrink-0 mt-0.5" />
                     <span className="font-medium text-sm">
-                      {feedbackMessage ||
-                        'Something went wrong. Please try again later.'}
+                      {feedbackDisplay || t('quote.genericError')}
                     </span>
                   </div>
                 </motion.div>
@@ -441,7 +427,7 @@ const Quote = () => {
                     htmlFor="quote-name"
                     className="text-sm font-medium text-gray-700 ml-1 block"
                   >
-                    Full Name <span className="text-red-500">*</span>
+                    {t('quote.fields.nameLabel')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
@@ -466,7 +452,7 @@ const Quote = () => {
                         'name',
                         'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300'
                       )}
-                      placeholder="Rajesh Sharma"
+                      placeholder={t('quote.fields.namePlaceholder')}
                     />
                   </div>
                   {fieldErrors.name && (
@@ -475,7 +461,7 @@ const Quote = () => {
                       role="alert"
                       className="text-xs font-medium text-red-600 ml-1"
                     >
-                      {fieldErrors.name}
+                      {translateValidationError(fieldErrors.name, t)}
                     </p>
                   )}
                 </motion.div>
@@ -485,7 +471,7 @@ const Quote = () => {
                     htmlFor="quote-phone"
                     className="text-sm font-medium text-gray-700 ml-1 block"
                   >
-                    Phone Number <span className="text-red-500">*</span>
+                    {t('quote.fields.phoneLabel')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
@@ -510,7 +496,7 @@ const Quote = () => {
                         'phone',
                         'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300'
                       )}
-                      placeholder="+91 98765 43210"
+                      placeholder={t('quote.fields.phonePlaceholder')}
                     />
                   </div>
                   {fieldErrors.phone && (
@@ -519,7 +505,7 @@ const Quote = () => {
                       role="alert"
                       className="text-xs font-medium text-red-600 ml-1"
                     >
-                      {fieldErrors.phone}
+                      {translateValidationError(fieldErrors.phone, t)}
                     </p>
                   )}
                 </motion.div>
@@ -531,7 +517,7 @@ const Quote = () => {
                     htmlFor="quote-service"
                     className="text-sm font-medium text-gray-700 ml-1 block"
                   >
-                    Select Service <span className="text-red-500">*</span>
+                    {t('quote.fields.serviceLabel')} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-accent transition-colors">
@@ -554,17 +540,17 @@ const Quote = () => {
                         'w-full pl-11 pr-10 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all appearance-none shadow-sm text-gray-700 cursor-pointer'
                       )}
                     >
-                      <optgroup label="Our Turnkey Services">
+                      <optgroup label={t('quote.optgroupServices')}>
                         {companyServices.map((svc) => (
                           <option key={svc.id} value={svc.title}>
-                            {svc.title}
+                            {t(`services.items.${svc.id}.title`, svc.title)}
                           </option>
                         ))}
                       </optgroup>
-                      <optgroup label="Other Inquiries">
+                      <optgroup label={t('quote.optgroupOther')}>
                         {EXTRA_SERVICE_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>
-                            {opt}
+                            {t(`quote.extraServices.${opt}`, opt)}
                           </option>
                         ))}
                       </optgroup>
@@ -579,7 +565,7 @@ const Quote = () => {
                       role="alert"
                       className="text-xs font-medium text-red-600 ml-1"
                     >
-                      {fieldErrors.service}
+                      {translateValidationError(fieldErrors.service, t)}
                     </p>
                   )}
                 </motion.div>
@@ -589,9 +575,9 @@ const Quote = () => {
                     htmlFor="quote-email"
                     className="text-sm font-medium text-gray-700 ml-1 block"
                   >
-                    Email Address{' '}
+                    {t('quote.fields.emailLabel')}{' '}
                     <span className="text-gray-400 font-normal text-xs">
-                      (Optional)
+                      {t('quote.fields.optionalTag')}
                     </span>
                   </label>
                   <div className="relative group">
@@ -616,7 +602,7 @@ const Quote = () => {
                         'email',
                         'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300'
                       )}
-                      placeholder="name@example.com"
+                      placeholder={t('quote.fields.emailPlaceholder')}
                     />
                   </div>
                   {fieldErrors.email && (
@@ -625,7 +611,7 @@ const Quote = () => {
                       role="alert"
                       className="text-xs font-medium text-red-600 ml-1"
                     >
-                      {fieldErrors.email}
+                      {translateValidationError(fieldErrors.email, t)}
                     </p>
                   )}
                 </motion.div>
@@ -637,7 +623,7 @@ const Quote = () => {
                     htmlFor="quote-message"
                     className="text-sm font-medium text-gray-700"
                   >
-                    Project Details <span className="text-red-500">*</span>
+                    {t('quote.fields.detailsLabel')} <span className="text-red-500">*</span>
                   </label>
                   <span className="text-xs text-gray-400">
                     {detailsLength} / 2000
@@ -666,7 +652,7 @@ const Quote = () => {
                       'message',
                       'w-full pl-11 pr-4 py-3.5 bg-white border rounded-2xl focus:outline-none focus:ring-4 transition-all shadow-sm placeholder:text-gray-300 resize-none'
                     )}
-                    placeholder="Tell us about room dimensions, preferred wood or materials, location, and timeline..."
+                    placeholder={t('quote.fields.detailsPlaceholder')}
                   ></textarea>
                 </div>
                 {fieldErrors.message && (
@@ -675,7 +661,7 @@ const Quote = () => {
                     role="alert"
                     className="text-xs font-medium text-red-600 ml-1"
                   >
-                    {fieldErrors.message}
+                    {translateValidationError(fieldErrors.message, t)}
                   </p>
                 )}
               </motion.div>
@@ -689,8 +675,8 @@ const Quote = () => {
                   <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="relative z-10 flex items-center justify-center gap-3">
                     {status === 'loading'
-                      ? 'Submitting Request...'
-                      : 'Request a Free Quote'}
+                      ? t('quote.submittingBtn')
+                      : t('quote.submitBtn')}
                     <Send
                       size={18}
                       className={`transition-transform duration-300 ${

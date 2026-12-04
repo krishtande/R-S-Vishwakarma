@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Users, Gem, Clock, Shield, Headphones, IndianRupee } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 const features = [
   { icon: <Users size={32} />, title: 'Skilled Team', desc: 'Master artisans and experienced engineers.' },
@@ -11,6 +12,10 @@ const features = [
 ];
 
 const WhyChooseUs = () => {
+  const { t } = useLanguage();
+  const translatedFeatures = t('home.whyChooseUs.features');
+  const localizedFeatures = Array.isArray(translatedFeatures) ? translatedFeatures : [];
+
   return (
     <section className="py-28 bg-white relative">
       <div className="container mx-auto px-6 md:px-12">
@@ -22,26 +27,29 @@ const WhyChooseUs = () => {
             transition={{ duration: 0.6 }}
             className="w-full lg:w-1/2"
           >
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">The RS Vishwakarma Advantage</h4>
+            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.whyChooseUs.badge')}</h4>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark mb-6">
-              Why <span className="italic font-light text-primary">Choose Us?</span>
+              {t('home.whyChooseUs.titleStart')} <span className="italic font-light text-primary">{t('home.whyChooseUs.titleAccent')}</span>
             </h2>
             <p className="text-gray-500 text-lg leading-relaxed mb-8 font-light max-w-xl">
-              We don't just build spaces; we craft legacies. Our commitment to excellence, transparency, and superior craftsmanship makes us the preferred choice for premium interior projects.
+              {t('home.whyChooseUs.subtitle')}
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              {features.map((feature, index) => (
-                <div key={index} className="flex gap-4 items-start group">
-                  <div className="w-12 h-12 rounded-xl bg-gray-50 flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors duration-300 text-dark border border-gray-100">
-                    {feature.icon}
+              {features.map((feature, index) => {
+                const loc = localizedFeatures[index] || {};
+                return (
+                  <div key={index} className="flex gap-4 items-start group">
+                    <div className="w-12 h-12 rounded-xl bg-gray-50 flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors duration-300 text-dark border border-gray-100">
+                      {feature.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-dark mb-1 group-hover:text-accent transition-colors duration-300">{loc.title || feature.title}</h3>
+                      <p className="text-sm text-gray-500 leading-snug">{loc.desc || feature.desc}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-dark mb-1 group-hover:text-accent transition-colors duration-300">{feature.title}</h3>
-                    <p className="text-sm text-gray-500 leading-snug">{feature.desc}</p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
 
@@ -53,7 +61,7 @@ const WhyChooseUs = () => {
             className="w-full lg:w-1/2 relative"
           >
             <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-square lg:aspect-auto lg:h-[600px]">
-              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Why Choose Us" className="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt={t('home.whyChooseUs.guaranteeLabel')} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-tr from-dark/60 via-transparent to-transparent"></div>
               
               {/* Floating Badge */}
@@ -64,9 +72,9 @@ const WhyChooseUs = () => {
               >
                 <div className="flex items-center gap-4 mb-2">
                   <Shield className="text-accent" size={32} />
-                  <span className="text-2xl font-heading font-bold text-dark">100%</span>
+                  <span className="text-2xl font-heading font-bold text-dark">{t('home.whyChooseUs.guaranteeValue')}</span>
                 </div>
-                <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Quality Guaranteed</p>
+                <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">{t('home.whyChooseUs.guaranteeLabel')}</p>
               </motion.div>
             </div>
           </motion.div>

@@ -9,8 +9,8 @@
   --color-text: #444444;
   --color-success: #4CAF50;
   
-  --font-heading: "Playfair Display", serif;
-  --font-body: "Poppins", sans-serif;
+  --font-heading: "Playfair Display", "Noto Sans Devanagari", serif;
+  --font-body: "Poppins", "Noto Sans Devanagari", sans-serif;
 }
 
 @layer base {

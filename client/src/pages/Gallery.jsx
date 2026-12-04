@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLanguage } from '../context/LanguageContext';
 
 const categories = ['All', 'Residential', 'Commercial', 'Office', 'Hotels', 'Luxury Villas'];
 
@@ -24,6 +25,7 @@ const fallbackGallery = [
 ];
 
 const Gallery = () => {
+  const { t } = useLanguage();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -66,7 +68,7 @@ const Gallery = () => {
             className="flex items-center justify-center gap-4 mb-6"
           >
             <div className="w-12 h-[1px] bg-accent"></div>
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">Portfolio</h4>
+            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('gallery.badge')}</h4>
             <div className="w-12 h-[1px] bg-accent"></div>
           </motion.div>
           
@@ -76,7 +78,7 @@ const Gallery = () => {
             transition={{ delay: 0.1 }}
             className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-dark mb-8 leading-[1.1]"
           >
-            Our <span className="italic font-light text-primary">Gallery</span>
+            {t('gallery.titleStart')} <span className="italic font-light text-primary">{t('gallery.titleAccent')}</span>
           </motion.h1>
           
           <motion.p 
@@ -85,7 +87,7 @@ const Gallery = () => {
             transition={{ delay: 0.2 }}
             className="text-gray-500 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed"
           >
-            Discover our finest craftsmanship through a curated collection of bespoke interior and architectural projects.
+            {t('gallery.pageSubtitle')}
           </motion.p>
         </div>
       </section>
@@ -106,7 +108,7 @@ const Gallery = () => {
                   : 'bg-white text-gray-600 border-gray-200 hover:border-dark hover:text-dark'
               }`}
             >
-              {cat}
+              {t(`gallery.categories.${cat}`, cat)}
             </motion.button>
           ))}
         </div>
@@ -123,45 +125,53 @@ const Gallery = () => {
             </div>
           ) : filteredItems.length === 0 ? (
             <div className="text-center py-20 bg-white rounded-3xl border border-gray-100">
-              <h3 className="text-2xl font-bold text-dark mb-2">No Images Found</h3>
-              <p className="text-gray-500">There are no images in the {activeCategory} category yet.</p>
+              <h3 className="text-2xl font-bold text-dark mb-2">{t('gallery.noImagesTitle')}</h3>
+              <p className="text-gray-500">
+                {t('gallery.noImagesSubtitle', { category: t(`gallery.categories.${activeCategory}`, activeCategory) })}
+              </p>
             </div>
           ) : (
             <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-auto">
               <AnimatePresence>
-                {filteredItems.map((item, index) => (
-                  <motion.div 
-                    layout
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.4 }}
-                    key={item._id}
-                    className="group relative overflow-hidden rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500"
-                  >
-                    <img 
-                      src={item.imageUrl ? getRelativeUrl(item.imageUrl) : ''} 
-                      alt={item.caption || 'Gallery Image'} 
-                      className="w-full h-auto min-h-[300px] object-cover transition-transform duration-700 group-hover:scale-105" 
-                      loading="lazy"
-                    />
-                    
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                {filteredItems.map((item) => {
+                  const localizedCaption = item._id
+                    ? t(`gallery.fallbackCaptions.${item._id}`, item.caption || '')
+                    : item.caption;
+                  const localizedCategory = t(`gallery.categories.${item.category}`, item.category);
+                  return (
+                    <motion.div 
+                      layout
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: 0.4 }}
+                      key={item._id}
+                      className="group relative overflow-hidden rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500"
+                    >
+                      <img 
+                        src={item.imageUrl ? getRelativeUrl(item.imageUrl) : ''} 
+                        alt={localizedCaption || t('gallery.titleAccent')} 
+                        className="w-full h-auto min-h-[300px] object-cover transition-transform duration-700 group-hover:scale-105" 
+                        loading="lazy"
+                      />
+                      
+                      {/* Gradient Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                    {/* Content */}
-                    <div className="absolute inset-x-0 bottom-0 p-8 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="inline-block px-3 py-1 bg-accent/20 backdrop-blur-md border border-accent/30 text-accent text-xs font-bold uppercase tracking-wider rounded-full mb-3">
-                        {item.category}
+                      {/* Content */}
+                      <div className="absolute inset-x-0 bottom-0 p-8 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                        <div className="inline-block px-3 py-1 bg-accent/20 backdrop-blur-md border border-accent/30 text-accent text-xs font-bold uppercase tracking-wider rounded-full mb-3">
+                          {localizedCategory}
+                        </div>
+                        {localizedCaption && (
+                          <h3 className="text-white text-xl font-heading font-medium drop-shadow-md">
+                            {localizedCaption}
+                          </h3>
+                        )}
                       </div>
-                      {item.caption && (
-                        <h3 className="text-white text-xl font-heading font-medium drop-shadow-md">
-                          {item.caption}
-                        </h3>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
+                    </motion.div>
+                  );
+                })}
               </AnimatePresence>
             </motion.div>
           )}
