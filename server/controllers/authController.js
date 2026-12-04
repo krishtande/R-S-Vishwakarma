@@ -211,12 +211,14 @@ export const googleAuthLogin = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+  const googleClientSecret = (process.env.GOOGLE_CLIENT_SECRET || '').trim();
   if (!googleClientId) {
+    console.warn('[Google Auth Failed] reason="missing_GOOGLE_CLIENT_ID"');
     return res.status(503).json({
       success: false,
       code: 'GOOGLE_NOT_CONFIGURED',
       message:
-        'Google Sign-In is not configured on this server yet. Add GOOGLE_CLIENT_ID in server/.env.',
+        'Google Sign-In is not configured on this server yet. Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and ADMIN_EMAILS in server/.env.',
     });
   }
 
@@ -231,14 +233,26 @@ export const googleAuthLogin = async (req, res) => {
   }
 
   try {
-    const oauthClient = new OAuth2Client(googleClientId);
+    const oauthClient = googleClientSecret
+      ? new OAuth2Client(googleClientId, googleClientSecret)
+      : new OAuth2Client(googleClientId);
     const ticket = await oauthClient.verifyIdToken({
       idToken: credential,
       audience: googleClientId,
     });
 
     const payload = ticket.getPayload();
-    if (!payload || !payload.email || payload.email_verified !== true) {
+    const audienceList = Array.isArray(payload?.aud) ? payload.aud : [payload?.aud];
+    if (!payload || !audienceList.includes(googleClientId)) {
+      console.warn('[Google Auth Failed] reason="audience_mismatch"');
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid Google token audience.',
+      });
+    }
+
+    if (!payload.email || payload.email_verified !== true) {
+      console.warn('[Google Auth Failed] reason="email_not_verified"');
       return res.status(401).json({
         success: false,
         message: 'Google account email could not be verified.',
@@ -246,25 +260,15 @@ export const googleAuthLogin = async (req, res) => {
     }
 
     const matchedAccount = await findAdminByGoogleEmail(payload.email);
-    if (!matchedAccount) {
+    if (!matchedAccount || matchedAccount.googleAllowed === false) {
+      const reason = !matchedAccount ? 'not_in_ADMIN_EMAILS' : 'google_disabled_for_user';
       console.warn(
-        `[Google Auth Failed] email="${normalizeIdentifier(payload.email)}" reason="google_unauthorized"`
+        `[Google Auth Denied] email="${normalizeIdentifier(payload.email)}" reason="${reason}"`
       );
       return res.status(403).json({
         success: false,
-        code: 'GOOGLE_UNAUTHORIZED',
-        message: 'This Google account is not authorized for admin access.',
-      });
-    }
-
-    if (matchedAccount.googleAllowed === false) {
-      console.warn(
-        `[Google Auth Failed] email="${normalizeIdentifier(payload.email)}" reason="google_disabled_for_user"`
-      );
-      return res.status(403).json({
-        success: false,
-        code: 'GOOGLE_DISABLED_FOR_USER',
-        message: 'Google Sign-In is disabled for this admin account.',
+        code: 'ACCESS_DENIED',
+        message: 'Access denied',
       });
     }
 

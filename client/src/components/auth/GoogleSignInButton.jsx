@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 
-const GoogleMarkIcon = () => (
+export const GoogleMarkIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
     <path
       fill="#4285F4"
@@ -56,7 +56,6 @@ const loadGoogleGsiScript = () => {
 };
 
 const GoogleSignInButton = ({
-  googleEnabled = false,
   googleClientId = '',
   disabled = false,
   loading = false,
@@ -71,9 +70,11 @@ const GoogleSignInButton = ({
   onCredentialRef.current = onCredential;
 
   const [sdkReady, setSdkReady] = useState(false);
+  const cleanClientId = String(googleClientId || '').trim();
+  const isConfigured = Boolean(cleanClientId);
 
   useEffect(() => {
-    if (!googleEnabled || !googleClientId) {
+    if (!isConfigured) {
       setSdkReady(false);
       return;
     }
@@ -85,7 +86,7 @@ const GoogleSignInButton = ({
         if (cancelled || !window.google?.accounts?.id || !buttonHostRef.current) return;
 
         window.google.accounts.id.initialize({
-          client_id: googleClientId,
+          client_id: cleanClientId,
           callback: (response) => {
             if (response?.credential) {
               onCredentialRef.current?.(response.credential);
@@ -120,13 +121,13 @@ const GoogleSignInButton = ({
     return () => {
       cancelled = true;
     };
-  }, [googleEnabled, googleClientId, isDark, language, onScriptError]);
+  }, [isConfigured, cleanClientId, isDark, language, onScriptError]);
 
-  if (googleEnabled && googleClientId) {
+  if (isConfigured) {
     return (
       <div className="relative w-full">
         {loading && (
-          <div className="absolute inset-0 z-10 rounded-xl bg-white/80 dark:bg-[#191512]/80 backdrop-blur-[1px] flex items-center justify-center gap-2 text-sm font-medium text-dark dark:text-[#F5EFE6]">
+          <div className="absolute inset-0 z-10 rounded-xl bg-white/85 dark:bg-[#1B1714]/85 backdrop-blur-[1px] flex items-center justify-center gap-2 text-sm font-medium text-dark dark:text-[#F5EFE6]">
             <Loader2 size={16} className="animate-spin text-accent" />
             <span>{t('admin.login.googleSigningIn')}</span>
           </div>
@@ -156,7 +157,7 @@ const GoogleSignInButton = ({
       type="button"
       disabled={disabled || loading}
       onClick={onUnconfiguredClick}
-      className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#221D19] hover:bg-gray-50 dark:hover:bg-[#2C2621] text-dark dark:text-[#F5EFE6] text-sm font-semibold transition-all shadow-sm hover:shadow cursor-pointer disabled:opacity-60"
+      className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#241F1B] hover:bg-gray-50 dark:hover:bg-[#2E2722] text-dark dark:text-[#F5EFE6] text-sm font-semibold transition-all shadow-xs hover:shadow-sm cursor-pointer disabled:opacity-60"
     >
       <GoogleMarkIcon />
       <span>{t('admin.login.continueWithGoogle')}</span>

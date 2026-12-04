@@ -25,7 +25,9 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_ID
         sync: false
-      - key: ADMIN_GOOGLE_EMAILS
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: ADMIN_EMAILS
         sync: false
       - key: EMAIL_USER
         sync: false

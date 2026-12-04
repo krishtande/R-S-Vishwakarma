@@ -132,7 +132,7 @@ export const getEnvAdminBaseCredentials = () => {
 };
 
 export const getEnvGoogleEmails = () => {
-  const raw = String(process.env.ADMIN_GOOGLE_EMAILS || '');
+  const raw = String(process.env.ADMIN_EMAILS || '');
   return raw
     .split(',')
     .map((entry) => normalizeIdentifier(entry))
@@ -342,6 +342,13 @@ export const findAdminByGoogleEmail = async (googleEmail) => {
   const normalized = normalizeIdentifier(googleEmail);
   if (!isValidEmail(normalized)) return null;
 
+  // Strictly require the email to be present in the comma-separated ADMIN_EMAILS env variable
+  const allowlistedEmails = getEnvGoogleEmails();
+  const isAllowlisted = allowlistedEmails.some((allowed) => constantTimeEqual(normalized, allowed));
+  if (!isAllowlisted) {
+    return null;
+  }
+
   const accounts = await listAllAdminAccounts();
   const matchedAccount = accounts.find(
     (acc) => acc.email && constantTimeEqual(normalized, acc.email)
@@ -350,22 +357,16 @@ export const findAdminByGoogleEmail = async (googleEmail) => {
     return matchedAccount;
   }
 
-  // Also support additional Google emails explicitly allowlisted via ADMIN_GOOGLE_EMAILS
-  const allowlistedEmails = getEnvGoogleEmails();
-  if (allowlistedEmails.some((allowed) => constantTimeEqual(normalized, allowed))) {
-    return {
-      id: `google_${hashOpaqueToken(normalized).slice(0, 12)}`,
-      source: 'google_env',
-      name: normalized.split('@')[0],
-      username: normalized,
-      email: normalized,
-      passwordHash: '',
-      googleAllowed: true,
-      isPrimary: false,
-    };
-  }
-
-  return null;
+  return {
+    id: `google_${hashOpaqueToken(normalized).slice(0, 12)}`,
+    source: 'google_env',
+    name: normalized.split('@')[0],
+    username: normalized,
+    email: normalized,
+    passwordHash: '',
+    googleAllowed: true,
+    isPrimary: false,
+  };
 };
 
 export const checkLoginLockout = (identifier) => {
