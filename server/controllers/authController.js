@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { OAuth2Client } from 'google-auth-library';
 import User from '../models/User.js';
 import generateToken from '../utils/generateToken.js';
 import { isDbConnected } from '../config/db.js';
@@ -7,124 +8,120 @@ import {
   getCookieOptions,
   constantTimeEqual,
 } from '../utils/cookies.js';
+import {
+  isEmailServiceConfigured,
+  sendPasswordResetOtpEmail,
+} from '../utils/sendEmail.js';
+import {
+  normalizeIdentifier,
+  listAllAdminAccounts,
+  findAdminByIdentifier,
+  findAdminById,
+  findAdminByGoogleEmail,
+  checkLoginLockout,
+  recordFailedLoginAttempt,
+  recordSuccessfulLogin,
+  updateAdminPasswordById,
+  createAdminAccount,
+  updateAdminAccountSettings,
+  deleteAdminAccount,
+  sanitizePublicAdminAccount,
+  createPasswordResetOtp,
+  verifyPasswordResetOtp,
+  consumePasswordResetCredential,
+  maskEmailAddress,
+} from '../utils/adminAuthStore.js';
 
 // Constant dummy hash used when identifier does not match to keep bcrypt response timing uniform
 const DUMMY_BCRYPT_HASH = bcrypt.hashSync('rsv_dummy_constant_time_check_only', 12);
+const REMEMBER_ME_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const DEFAULT_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const MIN_PASSWORD_LENGTH = 8;
 
-let cachedFallbackHash = null;
-let warnedPlaintextFallback = false;
-
-const getConfiguredAdminCredentials = () => {
-  const username = (process.env.ADMIN_USERNAME || '').trim().toLowerCase();
-  const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-  const rawHash = (process.env.ADMIN_PASSWORD_HASH || '').trim();
-  const rawPlain = process.env.ADMIN_PASSWORD || '';
-
-  let passwordHash = '';
-  if (rawHash && /^\$2[aby]\$\d{2}\$.{53}$/.test(rawHash)) {
-    passwordHash = rawHash;
-  } else if (rawPlain) {
-    if (!cachedFallbackHash) {
-      cachedFallbackHash = bcrypt.hashSync(rawPlain, 12);
-    }
-    if (!warnedPlaintextFallback) {
-      warnedPlaintextFallback = true;
-      console.warn(
-        'Security Notice: Prefer ADMIN_PASSWORD_HASH (bcrypt hash) over plaintext ADMIN_PASSWORD in server/.env.'
-      );
-    }
-    passwordHash = cachedFallbackHash;
+const validatePasswordStrength = (password) => {
+  if (typeof password !== 'string' || password.length < MIN_PASSWORD_LENGTH) {
+    return `Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`;
   }
-
-  return { username, email, passwordHash };
+  if (password.length > 128) {
+    return 'Password cannot exceed 128 characters.';
+  }
+  return null;
 };
 
-// @desc    Authenticate admin by username (or email) & password, set HttpOnly JWT cookie
+const issueAdminSessionCookie = (req, res, account, rememberMe = false) => {
+  const sessionUser = {
+    _id: account.id,
+    name: account.name || 'Super Admin',
+    username: account.username || account.email || 'admin',
+    email: account.email || '',
+    role: 'admin',
+    googleAllowed: account.googleAllowed !== false,
+    lastLoginAt: new Date().toISOString(),
+  };
+
+  const maxAgeMs = rememberMe ? REMEMBER_ME_MAX_AGE_MS : DEFAULT_MAX_AGE_MS;
+  const token = generateToken(sessionUser, { rememberMe });
+  res.cookie(SESSION_COOKIE_NAME, token, getCookieOptions(req, maxAgeMs));
+  return sessionUser;
+};
+
+// @desc    Public auth capability metadata (never exposes secrets or admin emails)
+// @route   GET /api/auth/config
+// @access  Public
+export const getAuthConfig = (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+
+  return res.json({
+    success: true,
+    googleEnabled: Boolean(googleClientId),
+    googleClientId,
+    emailRecoveryEnabled: isEmailServiceConfigured(),
+    minPasswordLength: MIN_PASSWORD_LENGTH,
+  });
+};
+
+// @desc    Authenticate admin by email or username + matching password, set HttpOnly JWT cookie
 // @route   POST /api/auth/login
 // @access  Public
 export const authUser = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   const rawIdentifier =
-    typeof req.body?.username === 'string'
-      ? req.body.username
-      : typeof req.body?.identifier === 'string'
-        ? req.body.identifier
-        : typeof req.body?.email === 'string'
-          ? req.body.email
+    typeof req.body?.identifier === 'string'
+      ? req.body.identifier
+      : typeof req.body?.email === 'string'
+        ? req.body.email
+        : typeof req.body?.username === 'string'
+          ? req.body.username
           : '';
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  const rememberMe = Boolean(req.body?.rememberMe);
 
-  const identifier = rawIdentifier.trim().toLowerCase();
+  const identifier = normalizeIdentifier(rawIdentifier);
 
   if (!identifier || !password) {
     return res.status(400).json({
       success: false,
-      message: 'Please provide both username and password.',
+      message: 'Please provide both email/username and password.',
     });
   }
 
   try {
-    const { username, email, passwordHash } = getConfiguredAdminCredentials();
-    const hasEnvCredentials = Boolean((username || email) && passwordHash);
-
-    // 1. Verify against configured environment credentials (primary source of truth)
-    if (hasEnvCredentials) {
-      const matchesUsername = Boolean(username && constantTimeEqual(identifier, username));
-      const matchesEmail = Boolean(email && constantTimeEqual(identifier, email));
-      const idMatched = matchesUsername || matchesEmail;
-
-      const passwordMatched = await bcrypt.compare(
-        password,
-        idMatched ? passwordHash : DUMMY_BCRYPT_HASH
-      );
-
-      if (idMatched && passwordMatched) {
-        const sessionUser = {
-          _id: 'env_admin',
-          name: 'Super Admin',
-          username: username || email,
-          email: email || '',
-          role: 'admin',
-        };
-        const token = generateToken(sessionUser);
-        res.cookie(SESSION_COOKIE_NAME, token, getCookieOptions(req));
-
-        return res.json({
-          success: true,
-          user: sessionUser,
-        });
-      }
+    const lockout = checkLoginLockout(identifier);
+    if (lockout.locked) {
+      return res.status(429).json({
+        success: false,
+        code: 'ACCOUNT_LOCKED',
+        retryAfterSeconds: lockout.retryAfterSeconds,
+        message: `Too many failed attempts for this account. Try again in ${Math.ceil(
+          lockout.retryAfterSeconds / 60
+        )} minute(s).`,
+      });
     }
 
-    // 2. Optionally check MongoDB admin users if DB is connected
-    if (isDbConnected()) {
-      const user = await User.findOne({
-        $or: [{ username: identifier }, { email: identifier }],
-      }).select('+password');
-
-      if (user && user.role === 'admin') {
-        const isMatch = await user.matchPassword(password);
-        if (isMatch) {
-          const sessionUser = {
-            _id: String(user._id),
-            name: user.name,
-            username: user.username || user.email,
-            email: user.email,
-            role: user.role,
-          };
-          const token = generateToken(sessionUser);
-          res.cookie(SESSION_COOKIE_NAME, token, getCookieOptions(req));
-
-          return res.json({
-            success: true,
-            user: sessionUser,
-          });
-        }
-      }
-    }
-
-    if (!hasEnvCredentials && !isDbConnected()) {
+    const accounts = await listAllAdminAccounts();
+    if (accounts.length === 0) {
       return res.status(503).json({
         success: false,
         message:
@@ -132,12 +129,468 @@ export const authUser = async (req, res) => {
       });
     }
 
-    return res.status(401).json({
-      success: false,
-      message: 'Invalid username or password',
+    const matchedAccount = await findAdminByIdentifier(identifier);
+    const targetHash = matchedAccount?.passwordHash || DUMMY_BCRYPT_HASH;
+    const passwordMatched = await bcrypt.compare(password, targetHash);
+
+    if (!matchedAccount || !matchedAccount.passwordHash || !passwordMatched) {
+      const failInfo = recordFailedLoginAttempt(identifier);
+      if (failInfo.locked) {
+        return res.status(429).json({
+          success: false,
+          code: 'ACCOUNT_LOCKED',
+          retryAfterSeconds: failInfo.retryAfterSeconds,
+          message: `Too many failed login attempts. Account locked for ${Math.ceil(
+            failInfo.retryAfterSeconds / 60
+          )} minutes.`,
+        });
+      }
+
+      return res.status(401).json({
+        success: false,
+        code: 'INVALID_CREDENTIALS',
+        remainingAttempts: failInfo.remainingAttempts,
+        message: 'Invalid email/username or password',
+      });
+    }
+
+    await recordSuccessfulLogin(matchedAccount, 'password');
+    const sessionUser = issueAdminSessionCookie(req, res, matchedAccount, rememberMe);
+
+    return res.json({
+      success: true,
+      user: sessionUser,
     });
   } catch (error) {
     console.error('[Auth Login Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    Authenticate admin using verified Google ID token (GIS)
+// @route   POST /api/auth/google
+// @access  Public
+export const googleAuthLogin = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+  if (!googleClientId) {
+    return res.status(503).json({
+      success: false,
+      code: 'GOOGLE_NOT_CONFIGURED',
+      message:
+        'Google Sign-In is not configured on this server yet. Add GOOGLE_CLIENT_ID in server/.env.',
+    });
+  }
+
+  const credential = typeof req.body?.credential === 'string' ? req.body.credential.trim() : '';
+  const rememberMe = Boolean(req.body?.rememberMe);
+
+  if (!credential) {
+    return res.status(400).json({
+      success: false,
+      message: 'Google ID token credential is required.',
+    });
+  }
+
+  try {
+    const oauthClient = new OAuth2Client(googleClientId);
+    const ticket = await oauthClient.verifyIdToken({
+      idToken: credential,
+      audience: googleClientId,
+    });
+
+    const payload = ticket.getPayload();
+    if (!payload || !payload.email || payload.email_verified !== true) {
+      return res.status(401).json({
+        success: false,
+        message: 'Google account email could not be verified.',
+      });
+    }
+
+    const matchedAccount = await findAdminByGoogleEmail(payload.email);
+    if (!matchedAccount) {
+      return res.status(403).json({
+        success: false,
+        code: 'GOOGLE_UNAUTHORIZED',
+        message: 'This Google account is not authorized for admin access.',
+      });
+    }
+
+    if (matchedAccount.googleAllowed === false) {
+      return res.status(403).json({
+        success: false,
+        code: 'GOOGLE_DISABLED_FOR_USER',
+        message: 'Google Sign-In is disabled for this admin account.',
+      });
+    }
+
+    await recordSuccessfulLogin(matchedAccount, 'google');
+    const sessionUser = issueAdminSessionCookie(
+      req,
+      res,
+      {
+        ...matchedAccount,
+        name: matchedAccount.name || payload.name || 'Admin',
+        email: normalizeIdentifier(payload.email),
+      },
+      rememberMe
+    );
+
+    return res.json({
+      success: true,
+      user: sessionUser,
+    });
+  } catch (error) {
+    console.error('[Google Auth Error]:', error.message);
+    return res.status(401).json({
+      success: false,
+      message: 'Google authentication failed or token expired. Please try again.',
+    });
+  }
+};
+
+// @desc    Request a 6-digit password reset OTP emailed to the admin's registered address
+// @route   POST /api/auth/forgot-password
+// @access  Public
+export const forgotPassword = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  const rawIdentifier =
+    typeof req.body?.identifier === 'string'
+      ? req.body.identifier
+      : typeof req.body?.email === 'string'
+        ? req.body.email
+        : typeof req.body?.username === 'string'
+          ? req.body.username
+          : '';
+  const identifier = normalizeIdentifier(rawIdentifier);
+
+  if (!identifier) {
+    return res.status(400).json({
+      success: false,
+      message: 'Please enter your admin email address or username.',
+    });
+  }
+
+  if (!isEmailServiceConfigured()) {
+    return res.status(503).json({
+      success: false,
+      emailConfigured: false,
+      code: 'SMTP_NOT_CONFIGURED',
+      message:
+        'Password reset email delivery is not configured on this server yet. Configure EMAIL_USER and EMAIL_PASS in server/.env, or run `npm run hash-password` in server/.',
+    });
+  }
+
+  try {
+    const account = await findAdminByIdentifier(identifier);
+    if (!account || !account.email) {
+      return res.json({
+        success: true,
+        expiresInMinutes: 10,
+        resendCooldownSeconds: 60,
+        message:
+          'If an authorized administrator account matches, a 6-digit verification code has been sent to its registered email.',
+      });
+    }
+
+    const otpResult = createPasswordResetOtp(account);
+    if (!otpResult.ok) {
+      return res.status(429).json({
+        success: false,
+        retryAfterSeconds: otpResult.waitSeconds,
+        message: `Please wait ${otpResult.waitSeconds}s before requesting another code.`,
+      });
+    }
+
+    const emailRes = await sendPasswordResetOtpEmail({
+      to: account.email,
+      name: account.name || account.username,
+      otpCode: otpResult.otpCode,
+      expiresInMinutes: otpResult.expiresInMinutes,
+    });
+
+    if (!emailRes.sent) {
+      return res.status(502).json({
+        success: false,
+        emailConfigured: true,
+        code: 'EMAIL_SEND_FAILED',
+        message:
+          'Unable to send the verification email right now. Please verify SMTP settings in server/.env.',
+      });
+    }
+
+    return res.json({
+      success: true,
+      maskedEmail: maskEmailAddress(account.email),
+      expiresInMinutes: otpResult.expiresInMinutes,
+      resendCooldownSeconds: 60,
+      message: `Verification code sent to ${maskEmailAddress(account.email)}.`,
+    });
+  } catch (error) {
+    console.error('[Forgot Password Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    Verify 6-digit password reset OTP and issue short-lived resetSessionToken
+// @route   POST /api/auth/verify-reset-code
+// @access  Public
+export const verifyResetCode = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  const rawIdentifier =
+    typeof req.body?.identifier === 'string'
+      ? req.body.identifier
+      : typeof req.body?.email === 'string'
+        ? req.body.email
+        : '';
+  const identifier = normalizeIdentifier(rawIdentifier);
+  const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
+
+  if (!identifier || !code) {
+    return res.status(400).json({
+      success: false,
+      message: 'Account email/username and 6-digit code are required.',
+    });
+  }
+
+  try {
+    const account = await findAdminByIdentifier(identifier);
+    if (!account) {
+      return res.status(400).json({
+        success: false,
+        message: 'Verification code is invalid or expired.',
+      });
+    }
+
+    const result = verifyPasswordResetOtp(account, code);
+    if (!result.ok) {
+      return res.status(result.status || 400).json({
+        success: false,
+        message: result.message,
+      });
+    }
+
+    return res.json({
+      success: true,
+      resetSessionToken: result.resetSessionToken,
+      message: 'Code verified. You can now set a new password.',
+    });
+  } catch (error) {
+    console.error('[Verify Reset Code Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    Reset admin password using verified OTP or resetSessionToken
+// @route   POST /api/auth/reset-password
+// @access  Public
+export const resetPassword = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  const rawIdentifier =
+    typeof req.body?.identifier === 'string'
+      ? req.body.identifier
+      : typeof req.body?.email === 'string'
+        ? req.body.email
+        : '';
+  const identifier = normalizeIdentifier(rawIdentifier);
+  const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+  const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
+  const resetSessionToken =
+    typeof req.body?.resetSessionToken === 'string' ? req.body.resetSessionToken.trim() : '';
+
+  if (!identifier) {
+    return res.status(400).json({
+      success: false,
+      message: 'Account email or username is required.',
+    });
+  }
+
+  const strengthError = validatePasswordStrength(newPassword);
+  if (strengthError) {
+    return res.status(400).json({ success: false, message: strengthError });
+  }
+
+  try {
+    const account = await findAdminByIdentifier(identifier);
+    if (!account) {
+      return res.status(400).json({
+        success: false,
+        message: 'Reset session expired or invalid. Please request a new verification code.',
+      });
+    }
+
+    const verified = consumePasswordResetCredential(account, { code, resetSessionToken });
+    if (!verified.ok) {
+      return res.status(verified.status || 400).json({
+        success: false,
+        message: verified.message,
+      });
+    }
+
+    await updateAdminPasswordById(account, newPassword);
+
+    return res.json({
+      success: true,
+      message: 'Password updated successfully. You can now sign in with your new password.',
+    });
+  } catch (error) {
+    console.error('[Reset Password Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    Change password for authenticated admin
+// @route   POST /api/auth/change-password
+// @access  Private/Admin
+export const changePassword = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  const currentPassword =
+    typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
+  const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+
+  const strengthError = validatePasswordStrength(newPassword);
+  if (strengthError) {
+    return res.status(400).json({ success: false, message: strengthError });
+  }
+
+  try {
+    const account = await findAdminById(req.user._id);
+    if (!account) {
+      return res.status(404).json({ success: false, message: 'Admin account not found.' });
+    }
+
+    if (account.passwordHash) {
+      if (!currentPassword) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please enter your current password.',
+        });
+      }
+      const matchesCurrent = await bcrypt.compare(currentPassword, account.passwordHash);
+      if (!matchesCurrent) {
+        return res.status(401).json({
+          success: false,
+          message: 'Current password is incorrect.',
+        });
+      }
+      if (currentPassword === newPassword) {
+        return res.status(400).json({
+          success: false,
+          message: 'New password must be different from your current password.',
+        });
+      }
+    }
+
+    await updateAdminPasswordById(account, newPassword);
+
+    return res.json({
+      success: true,
+      message: 'Your password has been updated.',
+    });
+  } catch (error) {
+    console.error('[Change Password Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    List authorized admin accounts (hashes never returned)
+// @route   GET /api/auth/admins
+// @access  Private/Admin
+export const getAdminAccounts = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const accounts = await listAllAdminAccounts();
+    const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+    return res.json({
+      success: true,
+      accounts: accounts.map(sanitizePublicAdminAccount),
+      capabilities: {
+        googleEnabled: Boolean(googleClientId),
+        emailRecoveryEnabled: isEmailServiceConfigured(),
+      },
+    });
+  } catch (error) {
+    console.error('[List Admins Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    Create a new admin user with dedicated email/username & hashed password
+// @route   POST /api/auth/admins
+// @access  Private/Admin
+export const addAdminAccount = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const result = await createAdminAccount({
+      name: req.body?.name,
+      email: req.body?.email,
+      username: req.body?.username,
+      password: req.body?.password,
+      googleAllowed: req.body?.googleAllowed !== false,
+    });
+
+    if (!result.ok) {
+      return res.status(result.status || 400).json({
+        success: false,
+        message: result.message,
+      });
+    }
+
+    return res.status(201).json({
+      success: true,
+      account: result.account,
+    });
+  } catch (error) {
+    console.error('[Create Admin Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    Update admin account permissions (e.g., Google Sign-In toggle)
+// @route   PATCH /api/auth/admins/:id
+// @access  Private/Admin
+export const patchAdminAccount = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const updated = await updateAdminAccountSettings(req.params.id, {
+      googleAllowed:
+        typeof req.body?.googleAllowed === 'boolean' ? req.body.googleAllowed : undefined,
+      name: typeof req.body?.name === 'string' ? req.body.name : undefined,
+    });
+
+    if (!updated) {
+      return res.status(404).json({ success: false, message: 'Admin account not found.' });
+    }
+
+    return res.json({ success: true, account: updated });
+  } catch (error) {
+    console.error('[Update Admin Error]:', error.message);
+    return res.status(500).json({ success: false, message: 'Server Error' });
+  }
+};
+
+// @desc    Delete secondary admin account
+// @route   DELETE /api/auth/admins/:id
+// @access  Private/Admin
+export const removeAdminAccount = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const result = await deleteAdminAccount(req.params.id, req.user._id);
+    if (!result.ok) {
+      return res.status(result.status || 400).json({
+        success: false,
+        message: result.message,
+      });
+    }
+
+    return res.json({ success: true, message: 'Admin account removed.' });
+  } catch (error) {
+    console.error('[Delete Admin Error]:', error.message);
     return res.status(500).json({ success: false, message: 'Server Error' });
   }
 };

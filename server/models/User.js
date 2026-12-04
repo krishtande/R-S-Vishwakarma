@@ -36,6 +36,19 @@ const userSchema = new mongoose.Schema(
       enum: ['user', 'admin'],
       default: 'user',
     },
+    googleAllowed: {
+      type: Boolean,
+      default: true,
+    },
+    lastLoginAt: {
+      type: Date,
+      default: null,
+    },
+    lastLoginProvider: {
+      type: String,
+      enum: ['password', 'google', null],
+      default: null,
+    },
   },
   { timestamps: true }
 );

@@ -1,9 +1,8 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
-import { isDbConnected } from '../config/db.js';
 import { getJwtSecret } from '../utils/jwtSecret.js';
 import { JWT_ISSUER } from '../utils/generateToken.js';
 import { parseCookies, SESSION_COOKIE_NAME } from '../utils/cookies.js';
+import { findAdminById, findAdminByGoogleEmail, sanitizePublicAdminAccount } from '../utils/adminAuthStore.js';
 
 export const extractTokenFromRequest = (req) => {
   const cookies = parseCookies(req.headers.cookie || '');
@@ -34,36 +33,19 @@ export const verifyAdminTokenPayload = async (token) => {
     return null;
   }
 
-  if (!isDbConnected()) {
-    if (decoded.id === 'env_admin') {
-      return {
-        _id: 'env_admin',
-        name: 'Super Admin',
-        username: (process.env.ADMIN_USERNAME || 'admin').trim(),
-        email: (process.env.ADMIN_EMAIL || '').trim(),
-        role: 'admin',
-      };
-    }
+  let account = await findAdminById(decoded.id);
+  if (!account && decoded.email && String(decoded.id).startsWith('google_')) {
+    account = await findAdminByGoogleEmail(decoded.email);
+  }
+  if (!account) {
     return null;
   }
 
-  // If authenticated via environment admin while DB connected, allow matching 'env_admin' ONLY if no User doc ID matches
-  if (decoded.id === 'env_admin') {
-    return {
-      _id: 'env_admin',
-      name: 'Super Admin',
-      username: (process.env.ADMIN_USERNAME || 'admin').trim(),
-      email: (process.env.ADMIN_EMAIL || '').trim(),
-      role: 'admin',
-    };
-  }
-
-  const user = await User.findById(decoded.id).select('-password');
-  if (!user || user.role !== 'admin') {
-    return null;
-  }
-
-  return user;
+  return {
+    _id: account.id,
+    ...sanitizePublicAdminAccount(account),
+    role: 'admin',
+  };
 };
 
 const protect = async (req, res, next) => {

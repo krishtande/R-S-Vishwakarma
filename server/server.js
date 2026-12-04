@@ -40,8 +40,14 @@ app.set('trust proxy', 1);
 // Serve static uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Security Middlewares
-app.use(helmet({ contentSecurityPolicy: false }));
+// Security Middlewares (allow Google Identity Services popup opener & origin header)
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+    crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  })
+);
 app.use(cors({ origin: process.env.FRONTEND_URL || true, credentials: true }));
 
 // Health check endpoint (for Render / UptimeRobot keep-alive pings)

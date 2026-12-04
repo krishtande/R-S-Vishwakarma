@@ -36,6 +36,7 @@ const ManageMessages = lazy(() => import('./pages/admin/ManageMessages'));
 const ManageTestimonials = lazy(() => import('./pages/admin/ManageTestimonials'));
 const ManageEmployees = lazy(() => import('./pages/admin/ManageEmployees'));
 const ManageBlogs = lazy(() => import('./pages/admin/ManageBlogs'));
+const AdminSecurity = lazy(() => import('./pages/admin/AdminSecurity'));
 
 // Premium UI Components
 import ScrollProgress from './components/ui/ScrollProgress';
@@ -114,6 +115,7 @@ function AppContent() {
                 <Route path="testimonials" element={<ManageTestimonials />} />
                 <Route path="employees" element={<ManageEmployees />} />
                 <Route path="blogs" element={<ManageBlogs />} />
+                <Route path="security" element={<AdminSecurity />} />
               </Route>
             </Routes>
           </Suspense>

@@ -8,6 +8,28 @@ const escapeHtml = (value) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+const PLACEHOLDER_CREDENTIALS = new Set([
+  'your_email@gmail.com',
+  'your_app_password',
+  'your-email@gmail.com',
+  'your-app-password',
+  'changeme',
+  'example@example.com',
+]);
+
+const isPlaceholderValue = (val = '') => {
+  const normalized = String(val || '').trim().toLowerCase();
+  if (!normalized) return true;
+  if (PLACEHOLDER_CREDENTIALS.has(normalized)) return true;
+  return normalized.startsWith('your_') || normalized.endsWith('@example.com');
+};
+
+export const isEmailServiceConfigured = () => {
+  const smtpUser = (process.env.SMTP_USER || process.env.EMAIL_USER || '').trim();
+  const smtpPass = (process.env.SMTP_PASS || process.env.EMAIL_PASS || '').trim();
+  return !isPlaceholderValue(smtpUser) && !isPlaceholderValue(smtpPass);
+};
+
 /**
  * Builds Nodemailer transport configuration exclusively from environment variables.
  * Supports either custom SMTP (SMTP_HOST/SMTP_PORT/SMTP_SECURE) or Gmail service credentials.
@@ -16,7 +38,7 @@ export const createEmailTransporter = () => {
   const smtpUser = (process.env.SMTP_USER || process.env.EMAIL_USER || '').trim();
   const smtpPass = (process.env.SMTP_PASS || process.env.EMAIL_PASS || '').trim();
 
-  if (!smtpUser || !smtpPass) {
+  if (isPlaceholderValue(smtpUser) || isPlaceholderValue(smtpPass)) {
     return null;
   }
 
@@ -32,6 +54,7 @@ export const createEmailTransporter = () => {
         host: smtpHost,
         port: smtpPort,
         secure: smtpSecure,
+        ...(process.env.SMTP_IGNORE_TLS === 'true' ? { ignoreTLS: true } : {}),
         auth: { user: smtpUser, pass: smtpPass },
       }
     : {
@@ -144,6 +167,75 @@ export const sendContactEmailNotification = async ({
     return { sent: true, status: 'sent' };
   } catch (err) {
     console.error('[Contact Email] Failed to send notification:', err.message);
+    return { sent: false, status: 'failed', error: err.message };
+  }
+};
+
+/**
+ * Sends a 6-digit Admin Password Reset OTP via SMTP.
+ */
+export const sendPasswordResetOtpEmail = async ({
+  to,
+  name = 'Administrator',
+  otpCode,
+  expiresInMinutes = 10,
+}) => {
+  const transporter = createEmailTransporter();
+  if (!transporter || !to) {
+    return { sent: false, status: 'not_configured' };
+  }
+
+  const smtpUser = (process.env.SMTP_USER || process.env.EMAIL_USER || '').trim();
+  const fromAddress =
+    (process.env.SMTP_FROM || process.env.EMAIL_FROM || '').trim() ||
+    `"R.S. Vishwakarma & Company" <${smtpUser}>`;
+
+  const safeName = escapeHtml(name);
+  const safeOtp = escapeHtml(otpCode);
+
+  const textBody = [
+    `Hello ${name},`,
+    '',
+    'We received a request to reset your R.S. Vishwakarma & Company Admin Portal password.',
+    `Your verification code is: ${otpCode}`,
+    '',
+    `This code expires in ${expiresInMinutes} minutes.`,
+    'If you did not request this password reset, you can safely ignore this email.',
+  ].join('\n');
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; background: #F9F7F5; border: 1px solid #E8DFD5; border-radius: 14px; overflow: hidden;">
+      <div style="background: #1A1613; color: #FFFFFF; padding: 22px 26px; border-bottom: 3px solid #C8A97E;">
+        <h2 style="margin: 0; font-size: 18px; color: #C8A97E; letter-spacing: 0.4px;">R.S. Vishwakarma &amp; Company</h2>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #D4CCC2;">Admin Password Reset Verification</p>
+      </div>
+      <div style="padding: 28px 26px; background: #FFFFFF; color: #2B2520;">
+        <p style="margin: 0 0 12px; font-size: 15px;">Hello <strong>${safeName}</strong>,</p>
+        <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #524B44;">
+          Use the 6-digit verification code below to reset your Admin Portal password.
+          This code will expire in <strong>${expiresInMinutes} minutes</strong>.
+        </p>
+        <div style="margin: 22px 0; padding: 18px; background: #FAF7F2; border: 1px dashed #C8A97E; border-radius: 10px; text-align: center;">
+          <span style="font-family: 'Courier New', monospace; font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #1F1B18;">${safeOtp}</span>
+        </div>
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #7C7268;">
+          For your security, never share this code with anyone. If you did not request a password reset, please ignore this email.
+        </p>
+      </div>
+    </div>
+  `;
+
+  try {
+    await transporter.sendMail({
+      from: fromAddress,
+      to,
+      subject: `[R.S. Vishwakarma Admin] Password Reset Code: ${otpCode}`,
+      text: textBody,
+      html: htmlBody,
+    });
+    return { sent: true, status: 'sent' };
+  } catch (err) {
+    console.error('[Password Reset Email] Failed to send OTP:', err.message);
     return { sent: false, status: 'failed', error: err.message };
   }
 };

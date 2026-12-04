@@ -14,6 +14,7 @@ import {
   Star,
   ArrowRightLeft,
   FileText,
+  ShieldCheck,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import ThemeToggle from '../ui/ThemeToggle';
@@ -94,6 +95,7 @@ const AdminLayout = () => {
     { key: 'testimonials', name: t('admin.layout.nav.testimonials'), path: '/admin/testimonials', icon: Star },
     { key: 'employees', name: t('admin.layout.nav.employees'), path: '/admin/employees', icon: Users },
     { key: 'blogs', name: t('admin.layout.nav.blogs'), path: '/admin/blogs', icon: FileText },
+    { key: 'security', name: t('admin.layout.nav.security'), path: '/admin/security', icon: ShieldCheck },
   ];
 
   const initials = (adminUser?.name || adminUser?.username || 'SA')
@@ -203,7 +205,7 @@ const AdminLayout = () => {
               </div>
             }
           >
-            <Outlet />
+            <Outlet context={{ adminUser }} />
           </Suspense>
         </main>
       </div>
