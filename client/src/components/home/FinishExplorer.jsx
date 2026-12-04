@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Sparkles, Layers, PaintBucket, Droplet, Moon } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { resolveOptimizedImage } from '../../utils/imageUtils';
 
 const finishes = [
   { name: 'Laminate Finish', desc: 'Highly durable, scratch-resistant, and available in endless textures.', icon: <Layers size={24} />, image: 'https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&w=800&q=80' },
@@ -44,8 +45,10 @@ const FinishExplorer = () => {
                 className="group relative h-[350px] rounded-3xl overflow-hidden shadow-lg cursor-pointer"
               >
                 <img 
-                  src={finish.image} 
+                  src={resolveOptimizedImage(finish.image, 720)} 
                   alt={title} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent transition-opacity duration-300"></div>

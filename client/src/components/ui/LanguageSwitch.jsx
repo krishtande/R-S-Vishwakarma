@@ -68,7 +68,7 @@ const LanguageSwitch = ({ isSolid = true, variant = 'pill' }) => {
         onClick={() => setLanguage('en')}
         aria-pressed={language === 'en'}
         title={t('common.switchToEnglish')}
-        className={`px-2 py-1 rounded-full text-[11px] font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
+        className={`px-1.5 min-[360px]:px-2 py-1 rounded-full text-[10px] min-[360px]:text-[11px] font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
           language === 'en'
             ? isSolid
               ? 'bg-primary dark:bg-accent text-white dark:text-dark shadow-xs'
@@ -85,7 +85,7 @@ const LanguageSwitch = ({ isSolid = true, variant = 'pill' }) => {
         onClick={() => setLanguage('hi')}
         aria-pressed={language === 'hi'}
         title={t('common.switchToHindi')}
-        className={`px-2 py-1 rounded-full text-[11px] font-bold transition-all duration-200 whitespace-nowrap ${
+        className={`px-1.5 min-[360px]:px-2 py-1 rounded-full text-[10px] min-[360px]:text-[11px] font-bold transition-all duration-200 whitespace-nowrap ${
           language === 'hi'
             ? isSolid
               ? 'bg-primary dark:bg-accent text-white dark:text-dark shadow-xs'

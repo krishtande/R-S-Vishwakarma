@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
+import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
@@ -38,8 +39,17 @@ const app = express();
 // Trust upstream reverse proxy headers (Cloudflare Tunnel / Render) for rate limiting & IPs
 app.set('trust proxy', 1);
 
-// Serve static uploads
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// Gzip/Brotli HTTP compression for JS, CSS, JSON, SVG, HTML, and sitemap responses
+app.use(compression({ threshold: 1024 }));
+
+// Serve static uploads with long-lived HTTP caching
+app.use(
+  '/uploads',
+  express.static(path.join(__dirname, 'uploads'), {
+    maxAge: '30d',
+    etag: true,
+  })
+);
 
 // Build flexible CORS allowlist supporting comma-separated FRONTEND_URL, Render host, same-host, & local dev
 const parseAllowedOrigins = () => {
@@ -130,11 +140,25 @@ const clientDistPath = path.resolve(__dirname, '../client/dist');
 const hasBuiltFrontend = fs.existsSync(path.join(clientDistPath, 'index.html'));
 
 if (process.env.NODE_ENV === 'production' || hasBuiltFrontend) {
-    app.use(express.static(clientDistPath));
+    app.use(
+        express.static(clientDistPath, {
+            maxAge: '7d',
+            etag: true,
+            setHeaders: (res, filePath) => {
+                const normalized = filePath.replace(/\\/g, '/');
+                if (normalized.endsWith('/index.html')) {
+                    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+                } else if (normalized.includes('/assets/')) {
+                    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+                }
+            },
+        })
+    );
 
     // Express 5 compatible SPA wildcard handler
     app.use((req, res, next) => {
         if (req.method === 'GET' && !req.path.startsWith('/api') && !req.path.startsWith('/uploads')) {
+            res.setHeader('Cache-Control', 'no-cache, must-revalidate');
             return res.sendFile(path.join(clientDistPath, 'index.html'));
         }
         next();

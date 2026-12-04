@@ -2,19 +2,27 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { ArrowRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Suspense, lazy, useState, useEffect } from 'react';
 import HeroSection from '../components/home/HeroSection';
 import ServicesSection from '../components/home/ServicesSection';
-import InteractiveTimeline from '../components/home/InteractiveTimeline';
-import WhyChooseUs from '../components/home/WhyChooseUs';
-import TeamSection from '../components/home/TeamSection';
-import FAQSection from '../components/home/FAQSection';
-import FurnitureByMaterial from '../components/home/FurnitureByMaterial';
-import FinishExplorer from '../components/home/FinishExplorer';
-import MaterialComparison from '../components/home/MaterialComparison';
-import LuxuryBrandsSlider from '../components/home/LuxuryBrandsSlider';
-import BeforeAfterSlider from '../components/home/BeforeAfterSlider';
-import CustomerReviewsSection from '../components/home/CustomerReviewsSection';
+import { resolveOptimizedImage, handleImageFallback } from '../utils/imageUtils';
+
+const InteractiveTimeline = lazy(() => import('../components/home/InteractiveTimeline'));
+const BeforeAfterSlider = lazy(() => import('../components/home/BeforeAfterSlider'));
+const FurnitureByMaterial = lazy(() => import('../components/home/FurnitureByMaterial'));
+const FinishExplorer = lazy(() => import('../components/home/FinishExplorer'));
+const MaterialComparison = lazy(() => import('../components/home/MaterialComparison'));
+const LuxuryBrandsSlider = lazy(() => import('../components/home/LuxuryBrandsSlider'));
+const WhyChooseUs = lazy(() => import('../components/home/WhyChooseUs'));
+const CustomerReviewsSection = lazy(() => import('../components/home/CustomerReviewsSection'));
+const TeamSection = lazy(() => import('../components/home/TeamSection'));
+const FAQSection = lazy(() => import('../components/home/FAQSection'));
+
+const SectionFallback = () => (
+  <div className="py-20 flex items-center justify-center bg-bg" aria-hidden="true">
+    <div className="w-8 h-8 rounded-full border-2 border-accent/25 border-t-accent animate-spin" />
+  </div>
+);
 
 const Home = () => {
   const { t } = useLanguage();
@@ -50,9 +58,9 @@ const Home = () => {
   return (
     <div className="w-full overflow-hidden bg-bg relative">
       {/* Decorative Background Blobs */}
-      <div className="absolute top-[10%] left-[-10%] w-[40%] h-[40%] bg-accent/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob pointer-events-none"></div>
-      <div className="absolute top-[40%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob animation-delay-2000 pointer-events-none"></div>
-      <div className="absolute bottom-[10%] left-[20%] w-[40%] h-[40%] bg-secondary/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob animation-delay-4000 pointer-events-none"></div>
+      <div className="hidden md:block absolute top-[10%] left-[-10%] w-[40%] h-[40%] bg-accent/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 pointer-events-none" aria-hidden="true"></div>
+      <div className="hidden md:block absolute top-[40%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 pointer-events-none" aria-hidden="true"></div>
+      <div className="hidden md:block absolute bottom-[10%] left-[20%] w-[40%] h-[40%] bg-secondary/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 pointer-events-none" aria-hidden="true"></div>
 
       {/* 1. Hero Section */}
       <HeroSection />
@@ -72,7 +80,14 @@ const Home = () => {
               className="w-full lg:w-1/2 relative"
             >
               <div className="aspect-[4/5] overflow-hidden rounded-[2rem] md:rounded-[3rem] shadow-2xl relative">
-                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Workshop" className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" />
+                <img
+                  src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&fm=webp&w=760&q=78"
+                  alt="Workshop"
+                  loading="lazy"
+                  decoding="async"
+                  onError={handleImageFallback}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent"></div>
               </div>
               <motion.div 
@@ -142,9 +157,9 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {(featuredProducts.length > 0 ? featuredProducts : [
-              { _id: '1', name: 'Classic Wooden Sofa', description: 'Handcrafted teak wood sofa with premium upholstery.', price: 45000, images: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80'] },
-              { _id: '2', name: 'Minimalist Dining Set', description: 'Modern 6-seater dining table perfect for family gatherings.', price: 65000, images: ['https://images.unsplash.com/photo-1617806118233-18e1c0945594?auto=format&fit=crop&w=800&q=80'] },
-              { _id: '3', name: 'Luxury King Bed', description: 'Solid wood bed frame with intricate carved details.', price: 85000, images: ['https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80'] }
+              { _id: '1', name: 'Classic Wooden Sofa', description: 'Handcrafted teak wood sofa with premium upholstery.', price: 45000, images: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&fm=webp&w=720&q=78'] },
+              { _id: '2', name: 'Minimalist Dining Set', description: 'Modern 6-seater dining table perfect for family gatherings.', price: 65000, images: ['https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&fm=webp&w=720&q=78'] },
+              { _id: '3', name: 'Luxury King Bed', description: 'Solid wood bed frame with intricate carved details.', price: 85000, images: ['https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&fm=webp&w=720&q=78'] }
             ]).map((product, index) => {
               const prodName = t(`home.featuredProducts.fallbackItems.${product._id}.name`, product.name);
               return (
@@ -157,7 +172,14 @@ const Home = () => {
                   className="group relative bg-bg dark:bg-[#1B1714] rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700 border border-transparent dark:border-white/10"
                 >
                   <div className="relative h-[400px] overflow-hidden">
-                    <img src={product.images && product.images[0] ? product.images[0] : ''} alt={prodName} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+                    <img
+                      src={product.images && product.images[0] ? resolveOptimizedImage(product.images[0], 720) : ''}
+                      alt={prodName}
+                      loading="lazy"
+                      decoding="async"
+                      onError={handleImageFallback}
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     
                     {/* Floating Action */}
@@ -181,27 +203,29 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. INTERACTIVE TIMELINE */}
-      <InteractiveTimeline />
+      <Suspense fallback={<SectionFallback />}>
+        {/* 5. INTERACTIVE TIMELINE */}
+        <InteractiveTimeline />
 
-      {/* 5.5 Before & After Slider */}
-      <BeforeAfterSlider />
+        {/* 5.5 Before & After Slider */}
+        <BeforeAfterSlider />
 
-      {/* NEW PHASE 3 SECTIONS */}
-      {/* 5a. Furniture By Material */}
-      <FurnitureByMaterial />
-      
-      {/* 5b. Finish Explorer */}
-      <FinishExplorer />
-      
-      {/* 5c. Material Comparison */}
-      <MaterialComparison />
-      
-      {/* 5d. Luxury Brands Slider */}
-      <LuxuryBrandsSlider />
+        {/* NEW PHASE 3 SECTIONS */}
+        {/* 5a. Furniture By Material */}
+        <FurnitureByMaterial />
+        
+        {/* 5b. Finish Explorer */}
+        <FinishExplorer />
+        
+        {/* 5c. Material Comparison */}
+        <MaterialComparison />
+        
+        {/* 5d. Luxury Brands Slider */}
+        <LuxuryBrandsSlider />
 
-      {/* 6. WHY CHOOSE US */}
-      <WhyChooseUs />
+        {/* 6. WHY CHOOSE US */}
+        <WhyChooseUs />
+      </Suspense>
 
       {/* 7. FEATURED PROJECTS - Magazine Style */}
       <section className="py-32 bg-dark text-white overflow-hidden relative">
@@ -250,7 +274,14 @@ const Home = () => {
                     index === 0 ? 'md:col-span-12 aspect-[21/9]' : 'md:col-span-6 aspect-[4/3]'
                   }`}
                 >
-                  <img src={project.images && project.images[0] ? project.images[0] : ''} alt={projTitle} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105" />
+                  <img
+                    src={project.images && project.images[0] ? resolveOptimizedImage(project.images[0], index === 0 ? 1100 : 720) : ''}
+                    alt={projTitle}
+                    loading="lazy"
+                    decoding="async"
+                    onError={handleImageFallback}
+                    className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-700"></div>
 
                   <div className="absolute bottom-0 left-0 w-full p-10 md:p-14 translate-y-8 group-hover:translate-y-0 transition-transform duration-700">
@@ -273,14 +304,16 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 8. CUSTOMER REVIEWS SLIDER */}
-      <CustomerReviewsSection />
+      <Suspense fallback={<SectionFallback />}>
+        {/* 8. CUSTOMER REVIEWS SLIDER */}
+        <CustomerReviewsSection />
 
-      {/* 9. TEAM SECTION */}
-      <TeamSection />
+        {/* 9. TEAM SECTION */}
+        <TeamSection />
 
-      {/* 10. FAQ SECTION */}
-      <FAQSection />
+        {/* 10. FAQ SECTION */}
+        <FAQSection />
+      </Suspense>
 
       {/* 11. CONTACT CTA - Immersive Block */}
       <section className="py-12 bg-bg relative">
@@ -293,11 +326,18 @@ const Home = () => {
             className="relative rounded-[3rem] overflow-hidden bg-dark shadow-2xl"
           >
             <div className="absolute inset-0">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80" alt="CTA Background" className="w-full h-full object-cover opacity-30 mix-blend-luminosity" />
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&fm=webp&w=1200&q=75"
+                alt="CTA Background"
+                loading="lazy"
+                decoding="async"
+                onError={handleImageFallback}
+                className="w-full h-full object-cover opacity-30 mix-blend-luminosity"
+              />
               <div className="absolute inset-0 bg-gradient-to-r from-dark via-dark/80 to-primary/40"></div>
             </div>
 
-            <div className="relative z-10 p-12 md:p-20 lg:p-24 flex flex-col md:flex-row items-center justify-between gap-12">
+            <div className="relative z-10 p-6 sm:p-12 md:p-20 lg:p-24 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-12">
               <div className="md:w-2/3">
                 <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-6 text-white leading-tight">
                   {t('home.ctaBanner.titleLine1')}<br/>{t('home.ctaBanner.titleLine2')} <span className="italic font-light text-accent">{t('home.ctaBanner.titleAccent')}</span>

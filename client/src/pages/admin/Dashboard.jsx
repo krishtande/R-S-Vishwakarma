@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Package, MessageSquare, ImageIcon, FolderGit2, TrendingUp, Users, ArrowUpRight } from 'lucide-react';
 
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
+import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
 import { Link } from 'react-router-dom';
 import { Wrench } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
@@ -159,7 +159,7 @@ const Dashboard = () => {
           </div>
           
           <div className="space-y-6">
-            {recentActivity.length > 0 ? recentActivity.map((msg, i) => (
+            {recentActivity.length > 0 ? recentActivity.map((msg) => (
               <div key={msg._id} className="flex gap-4 group">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 dark:from-[#241F1B] dark:to-[#161311] border border-gray-200 dark:border-white/10 text-dark dark:text-[#F5EFE6] flex items-center justify-center font-heading font-bold text-lg shadow-sm group-hover:border-accent group-hover:text-accent transition-colors flex-shrink-0">
                   {msg.name ? msg.name.charAt(0).toUpperCase() : 'U'}

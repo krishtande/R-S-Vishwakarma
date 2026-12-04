@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { GripVertical } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { resolveOptimizedImage } from '../../utils/imageUtils';
 
 const BeforeAfterSlider = () => {
   const { t } = useLanguage();
@@ -33,35 +34,38 @@ const BeforeAfterSlider = () => {
     setSliderPosition(percentage);
   };
 
-  const handleMouseMove = (e) => {
-    if (!isDragging) return;
-    handleMove(e.clientX);
-  };
-
-  const handleTouchMove = (e) => {
-    if (!isDragging) return;
-    if (e.cancelable) e.preventDefault();
-    handleMove(e.touches[0].clientX);
-  };
-
   useEffect(() => {
+    const onMouseMove = (e) => {
+      handleMove(e.clientX);
+    };
+    const onTouchMove = (e) => {
+      if (e.cancelable) e.preventDefault();
+      handleMove(e.touches[0].clientX);
+    };
     const handleMouseUp = () => setIsDragging(false);
+
     if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mousemove', onMouseMove);
       window.addEventListener('mouseup', handleMouseUp);
-      window.addEventListener('touchmove', handleTouchMove, { passive: false });
+      window.addEventListener('touchmove', onTouchMove, { passive: false });
       window.addEventListener('touchend', handleMouseUp);
     }
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', handleMouseUp);
     };
   }, [isDragging]);
 
-  const beforeImg = transformation?.beforeImage || "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80";
-  const afterImg = transformation?.afterImage || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80";
+  const beforeImg = resolveOptimizedImage(
+    transformation?.beforeImage || "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&fm=webp&w=1080&q=78",
+    1080
+  );
+  const afterImg = resolveOptimizedImage(
+    transformation?.afterImage || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&fm=webp&w=1080&q=78",
+    1080
+  );
 
   return (
     <section className="py-24 bg-white dark:bg-[#161311] relative overflow-hidden transition-colors duration-300">
@@ -93,6 +97,8 @@ const BeforeAfterSlider = () => {
             <img
               src={afterImg}
               alt="Finished Masterpiece"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
               draggable="false"
             />
@@ -108,6 +114,8 @@ const BeforeAfterSlider = () => {
               <img
                 src={beforeImg}
                 alt={t('home.beforeAfter.beforeLabel')}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover filter contrast-90 brightness-95"
                 draggable="false"
               />

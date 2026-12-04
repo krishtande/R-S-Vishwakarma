@@ -1,17 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveOptimizedImage, handleImageFallback } from '../utils/imageUtils';
 
 const categories = ['All', 'Residential', 'Commercial', 'Office', 'Hotels', 'Luxury Villas'];
 
-const getRelativeUrl = (url) => {
-  if (!url) return '';
-  const parts = url.split('/uploads/');
-  if (parts.length > 1) {
-    return `/uploads/${parts[1]}`;
-  }
-  return url;
-};
+const getRelativeUrl = (url, width = 720) => resolveOptimizedImage(url, width);
 
 const fallbackGallery = [
   { _id: 'g1', category: 'Residential', imageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80', caption: 'Modern Living Room with Custom Oak Paneling' },
@@ -149,10 +143,12 @@ const Gallery = () => {
                       className="group relative overflow-hidden rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500"
                     >
                       <img 
-                        src={item.imageUrl ? getRelativeUrl(item.imageUrl) : ''} 
+                        src={item.imageUrl ? getRelativeUrl(item.imageUrl, 720) : ''} 
                         alt={localizedCaption || t('gallery.titleAccent')} 
                         className="w-full h-auto min-h-[300px] object-cover transition-transform duration-700 group-hover:scale-105" 
                         loading="lazy"
+                        decoding="async"
+                        onError={handleImageFallback}
                       />
                       
                       {/* Gradient Overlay */}

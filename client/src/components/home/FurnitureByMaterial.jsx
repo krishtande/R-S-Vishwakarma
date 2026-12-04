@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
+import { resolveOptimizedImage } from '../../utils/imageUtils';
 
 const materials = [
   { id: 'plywood', name: 'Plywood Furniture', desc: 'Durable, versatile, and structurally superior for long-lasting interiors.', icon: '🪵', image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80' },
@@ -68,8 +69,10 @@ const FurnitureByMaterial = () => {
                 className="absolute inset-0"
               >
                 <img 
-                  src={activeBase.image} 
+                  src={resolveOptimizedImage(activeBase.image, 900)} 
                   alt={activeName} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent"></div>

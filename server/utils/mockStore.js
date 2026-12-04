@@ -30,7 +30,7 @@ export const mockCategories = [
         _id: 'cat_5',
         name: 'Storage & Cabinets',
         description: 'Smart storage solutions and cabinets.',
-        image: 'https://images.unsplash.com/photo-1595514535415-05527a052e4f?auto=format&fit=crop&w=500&q=60'
+        image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&fm=webp&w=500&q=75'
     },
     {
         _id: 'cat_6',
@@ -97,7 +97,7 @@ export const mockProducts = [
         price: 145000,
         stock: 2,
         dimensions: '82" W x 86" L x 48" H',
-        images: ['https://images.unsplash.com/photo-1617806118233-18e1c0945594?auto=format&fit=crop&w=1200&q=80'],
+        images: ['https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&fm=webp&w=800&q=78'],
         featured: true,
         category: mockCategories[3]
     },
@@ -109,7 +109,7 @@ export const mockProducts = [
         price: 42000,
         stock: 6,
         dimensions: '48" W x 16" D x 74" H',
-        images: ['https://images.unsplash.com/photo-1595514535415-05527a052e4f?auto=format&fit=crop&w=1200&q=80'],
+        images: ['https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&fm=webp&w=800&q=78'],
         featured: false,
         category: mockCategories[4]
     },
@@ -121,7 +121,7 @@ export const mockProducts = [
         price: 185000,
         stock: 4,
         dimensions: '96" W x 24" D x 108" H',
-        images: ['https://images.unsplash.com/photo-1558997519-83ea9252def8?auto=format&fit=crop&w=1200&q=80'],
+        images: ['https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&fm=webp&w=800&q=78'],
         featured: true,
         category: mockCategories[3]
     },

@@ -28,7 +28,7 @@ const categories = [
     {
         name: 'Storage & Cabinets',
         description: 'Smart storage solutions and cabinets.',
-        image: 'https://images.unsplash.com/photo-1595514535415-05527a052e4f?auto=format&fit=crop&w=500&q=60'
+        image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&fm=webp&w=500&q=75'
     },
     {
         name: 'Hardware & Fittings',

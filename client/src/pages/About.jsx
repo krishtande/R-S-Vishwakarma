@@ -61,8 +61,10 @@ const About = () => {
         <motion.div style={{ y: y1 }} className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-dark/65 z-10" />
           <img
-            src="https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=2000&q=80"
+            src="https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&fm=webp&w=1400&q=78"
             alt="R.S. Vishwakarma Woodworking Workshop"
+            fetchPriority="high"
+            decoding="sync"
             className="w-full h-[120%] object-cover -mt-20"
           />
         </motion.div>
@@ -145,8 +147,10 @@ const About = () => {
             >
               <div className="aspect-[3/4] overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl relative">
                 <img
-                  src="/master_quality.png"
+                  src="/master_quality.webp"
                   alt="Master Woodworking Craftsmanship"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -257,9 +261,10 @@ const About = () => {
             >
               <div className="rounded-3xl overflow-hidden shadow-2xl relative group">
                 <img
-                  src="/craftsmanship.png"
+                  src="/craftsmanship.webp"
                   alt="Precision Carpentry & Wood Finish"
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-[380px] sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-1000"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent" />

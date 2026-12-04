@@ -61,7 +61,13 @@ const WhyChooseUs = () => {
             className="w-full lg:w-1/2 relative"
           >
             <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-square lg:aspect-auto lg:h-[600px]">
-              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt={t('home.whyChooseUs.guaranteeLabel')} className="w-full h-full object-cover" />
+              <img
+                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&fm=webp&w=800&q=78"
+                alt={t('home.whyChooseUs.guaranteeLabel')}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-tr from-dark/60 via-transparent to-transparent"></div>
               
               {/* Floating Badge */}

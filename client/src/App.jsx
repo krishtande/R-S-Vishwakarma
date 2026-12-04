@@ -5,7 +5,7 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import { Toaster } from 'react-hot-toast';
 
-// Eager load Home for instant First Contentful Paint
+// Eager load Home shell (below-the-fold sections remain code-split) for zero CLS & fast LCP
 import Home from './pages/Home';
 
 // Lazy load other user pages for faster initial load & code splitting

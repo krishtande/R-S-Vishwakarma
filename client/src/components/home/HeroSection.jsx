@@ -18,22 +18,21 @@ const HeroSection = () => {
   return (
     <section ref={ref} className="relative min-h-[92vh] md:h-screen flex items-center justify-center pt-24 pb-16 md:py-20 overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 z-0">
-        <motion.img
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 25, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
-          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80"
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&fm=webp&w=1280&q=78"
+          srcSet="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&fm=webp&w=720&q=74 720w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&fm=webp&w=1280&q=78 1280w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&fm=webp&w=1600&q=80 1600w"
+          sizes="100vw"
           alt="Luxury Architecture"
-          className="w-full h-full object-cover object-center"
+          fetchPriority="high"
+          decoding="sync"
+          className="w-full h-full object-cover object-center scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-dark/70 via-dark/50 to-dark/95 backdrop-blur-[2px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-dark/70 via-dark/50 to-dark/95"></div>
       </motion.div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 text-center text-white mt-4 sm:mt-8">
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          initial={false}
           className="text-3xl xs:text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-bold mb-4 sm:mb-6 max-w-5xl mx-auto leading-tight drop-shadow-2xl text-[#F5EFE6]"
         >
           {t('home.hero.titleLine1')}{' '}

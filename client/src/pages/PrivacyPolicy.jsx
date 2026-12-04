@@ -21,7 +21,7 @@ const PrivacyPolicy = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-[#1B1714] rounded-3xl p-8 md:p-12 shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10 space-y-8"
+          className="bg-white dark:bg-[#1B1714] rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10 space-y-6 sm:space-y-8"
         >
           <div className="flex items-center gap-3 text-primary dark:text-accent font-semibold text-sm border-b border-gray-100 dark:border-white/10 pb-6">
             <ShieldCheck className="text-accent shrink-0" size={22} />
@@ -39,15 +39,15 @@ const PrivacyPolicy = () => {
             </div>
           ))}
 
-          <div className="bg-bg dark:bg-[#161311] rounded-2xl p-6 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center border border-gray-200/70 dark:border-white/10">
-            <div className="flex items-center gap-3 text-sm text-dark dark:text-[#F5EFE6] font-medium">
-              <Mail size={18} className="text-accent" />
-              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-primary dark:hover:text-accent transition-colors">
+          <div className="bg-bg dark:bg-[#161311] rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between items-start sm:items-center border border-gray-200/70 dark:border-white/10">
+            <div className="flex items-center gap-2.5 sm:gap-3 text-sm text-dark dark:text-[#F5EFE6] font-medium min-w-0 max-w-full">
+              <Mail size={18} className="text-accent shrink-0" />
+              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-primary dark:hover:text-accent transition-colors break-all">
                 {CONTACT_CONFIG.email}
               </a>
             </div>
-            <div className="flex items-center gap-3 text-sm text-dark dark:text-[#F5EFE6] font-medium">
-              <Phone size={18} className="text-accent" />
+            <div className="flex items-center gap-2.5 sm:gap-3 text-sm text-dark dark:text-[#F5EFE6] font-medium shrink-0">
+              <Phone size={18} className="text-accent shrink-0" />
               <a href={getTelHref()} className="hover:text-primary dark:hover:text-accent transition-colors">
                 {CONTACT_CONFIG.primaryPhoneDisplay}
               </a>

@@ -33,10 +33,6 @@ const EXTRA_SERVICE_OPTIONS = [
   'Other',
 ];
 
-const SERVICE_OPTIONS = Array.from(
-  new Set([...companyServices.map((s) => s.title), ...EXTRA_SERVICE_OPTIONS])
-);
-
 const DEFAULT_SERVICE = companyServices[0]?.title || 'Furniture Work';
 
 const resolveServiceFromParams = (searchParams, servicesList = companyServices) => {
@@ -290,9 +286,9 @@ const Quote = () => {
   return (
     <div className="pt-28 pb-20 bg-bg min-h-screen relative overflow-hidden">
       {/* Decorative Blobs */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-30 animate-blob"></div>
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-30 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-32 left-1/2 w-96 h-96 bg-secondary/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-20 animate-blob animation-delay-4000"></div>
+      <div className="hidden md:block absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-30 pointer-events-none" aria-hidden="true"></div>
+      <div className="hidden md:block absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-30 pointer-events-none" aria-hidden="true"></div>
+      <div className="hidden md:block absolute -bottom-32 left-1/2 w-96 h-96 bg-secondary/10 rounded-full mix-blend-multiply dark:mix-blend-normal filter blur-3xl opacity-70 dark:opacity-20 pointer-events-none" aria-hidden="true"></div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <motion.div
@@ -317,8 +313,10 @@ const Quote = () => {
           <div className="w-full lg:w-2/5 relative min-h-[260px] sm:min-h-[350px] lg:min-h-[400px] bg-dark text-white p-6 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden">
             <div className="absolute inset-0 z-0">
               <img
-                src="https://images.unsplash.com/photo-1618220179428-22790b46a0eb?auto=format&fit=crop&w=1000&q=80"
+                src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&fm=webp&w=900&q=78"
                 alt="Craftsmanship"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-dark/95 via-dark/80 to-primary/90"></div>

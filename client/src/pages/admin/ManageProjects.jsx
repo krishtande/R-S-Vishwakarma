@@ -38,7 +38,7 @@ const ManageProjects = () => {
       if (data.success) {
         setProjects(data.data);
       }
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch projects');
     } finally {
       setLoading(false);

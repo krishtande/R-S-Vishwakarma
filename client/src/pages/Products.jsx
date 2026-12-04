@@ -6,15 +6,9 @@ import { ArrowRight, ShoppingBag, Search, Filter, X, Eye, SlidersHorizontal, Mes
 import TiltCard from '../components/ui/TiltCard';
 import { getWhatsAppHref } from '../config/contactConfig';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveOptimizedImage, handleImageFallback } from '../utils/imageUtils';
 
-const getRelativeUrl = (url) => {
-  if (!url) return '';
-  const parts = url.split('/uploads/');
-  if (parts.length > 1) {
-    return `/uploads/${parts[1]}`;
-  }
-  return url;
-};
+const getRelativeUrl = (url, width = 720) => resolveOptimizedImage(url, width);
 
 const fallbackCategories = [
   { _id: 'cat_1', name: 'Chairs & Seating' },
@@ -67,7 +61,7 @@ const fallbackProducts = [
     material: 'Mahogany, Leather Headboard',
     description: 'A luxurious king-size platform bed with a tufted genuine leather headboard and integrated nightstands.',
     price: 145000,
-    images: ['https://images.unsplash.com/photo-1617806118233-18e1c0945594?auto=format&fit=crop&w=1200&q=80'],
+    images: ['https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&fm=webp&w=800&q=78'],
     category: { _id: 'cat_4', name: 'Beds & Wardrobes' }
   },
   {
@@ -76,7 +70,7 @@ const fallbackProducts = [
     material: 'Marine Grade Plywood, Acrylic Finish',
     description: 'Floor-to-ceiling modular wardrobe system with soft-close hinges, glass display drawers, and concealed LED strip lighting.',
     price: 185000,
-    images: ['https://images.unsplash.com/photo-1558997519-83ea9252def8?auto=format&fit=crop&w=1200&q=80'],
+    images: ['https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&fm=webp&w=800&q=78'],
     category: { _id: 'cat_4', name: 'Beds & Wardrobes' }
   }
 ];
@@ -351,7 +345,7 @@ const Products = () => {
                         className="relative h-[260px] sm:h-[320px] md:h-[380px] overflow-hidden cursor-pointer"
                       >
                         {product.images && product.images[0] ? (
-                          <img src={getRelativeUrl(product.images[0])} alt={prodName} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
+                          <img src={getRelativeUrl(product.images[0], 720)} alt={prodName} loading="lazy" decoding="async" onError={handleImageFallback} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-gray-400 dark:text-[#9C9389] font-medium bg-gray-100 dark:bg-[#241F1B]">{t('products.noImage')}</div>
                         )}

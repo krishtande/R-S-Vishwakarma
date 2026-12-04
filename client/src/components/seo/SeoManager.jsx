@@ -45,7 +45,7 @@ const resolveRouteConfig = (pathname) => {
 };
 
 const toAbsoluteUrl = (pathOrUrl, origin) => {
-  if (!pathOrUrl) return `${origin}/craftsmanship.png`;
+  if (!pathOrUrl) return `${origin}/craftsmanship.webp`;
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
   const cleanPath = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
   return `${origin}${cleanPath}`;
@@ -81,7 +81,7 @@ const syncStructuredDataOrigin = (origin) => {
     if (schema && typeof schema === 'object') {
       schema.url = origin;
       schema['@id'] = `${origin}/#localbusiness`;
-      schema.image = `${origin}/craftsmanship.png`;
+      schema.image = `${origin}/craftsmanship.webp`;
       schema.logo = `${origin}/favicon.svg`;
       scriptEl.textContent = JSON.stringify(schema, null, 2);
     }

@@ -15,7 +15,6 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [suggestions, setSuggestions] = useState([]);
-  const [showSuggestions, setShowSuggestions] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -27,14 +26,12 @@ const Navbar = () => {
           const data = await res.json();
           if (data.success) {
             setSuggestions(data.data);
-            setShowSuggestions(true);
           }
-        } catch (error) {
+        } catch {
           console.error("Failed to fetch suggestions");
         }
       } else {
         setSuggestions([]);
-        setShowSuggestions(false);
       }
     };
     
@@ -51,7 +48,6 @@ const Navbar = () => {
       navigate(`/products?keyword=${searchQuery}`);
       setIsSearchOpen(false);
       setSearchQuery('');
-      setShowSuggestions(false);
     }
   };
   
@@ -82,11 +78,11 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 ${isSolid ? 'bg-white/75 dark:bg-[#14110F]/85 backdrop-blur-xl shadow-lg shadow-gray-200/20 dark:shadow-black/40 py-4 border-b border-white/50 dark:border-white/10' : 'bg-gradient-to-b from-dark/60 to-transparent py-6'}`}>
-      <div className="container mx-auto px-4 md:px-8 xl:px-12 flex justify-between items-center gap-3">
+    <nav className={`fixed w-full z-50 transition-all duration-500 ${isSolid ? 'bg-white/75 dark:bg-[#14110F]/85 backdrop-blur-xl shadow-lg shadow-gray-200/20 dark:shadow-black/40 py-3 sm:py-4 border-b border-white/50 dark:border-white/10' : 'bg-gradient-to-b from-dark/60 to-transparent py-4 sm:py-6'}`}>
+      <div className="container mx-auto px-3 sm:px-4 md:px-8 xl:px-12 flex justify-between items-center gap-1.5 sm:gap-3">
         {/* Logo */}
-        <Link to="/" className={`font-heading font-bold flex items-center gap-2 transition-colors duration-300 shrink-0 whitespace-nowrap ${isSolid ? 'text-primary dark:text-[#F5EFE6]' : 'text-white drop-shadow-md'}`}>
-          <span className="text-base sm:text-lg lg:text-xl xl:text-2xl tracking-tight">{t('common.brandName')}</span>
+        <Link to="/" className={`font-heading font-bold flex items-center gap-2 transition-colors duration-300 min-w-0 shrink ${isSolid ? 'text-primary dark:text-[#F5EFE6]' : 'text-white drop-shadow-md'}`}>
+          <span className="text-[13px] min-[360px]:text-base sm:text-lg lg:text-xl xl:text-2xl tracking-tight truncate">{t('common.brandName')}</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -147,7 +143,6 @@ const Navbar = () => {
                               onClick={() => {
                                 navigate(`/products?keyword=${product.name}`);
                                 setIsSearchOpen(false);
-                                setShowSuggestions(false);
                                 setSearchQuery('');
                               }}
                               className="flex items-center gap-3 p-3 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer border-b border-gray-50 dark:border-white/5 transition-colors"
@@ -215,16 +210,16 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Toggle */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 md:hidden shrink-0">
           <ThemeToggle isSolid={isSolid} />
           <LanguageSwitch isSolid={isSolid} />
           <button
             type="button"
             aria-label={isOpen ? t('nav.closeMenuAria') : t('nav.openMenuAria')}
-            className={`focus:outline-none transition-colors ${isSolid ? 'text-text dark:text-[#F5EFE6]' : 'text-white drop-shadow-md'}`}
+            className={`p-1 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg focus:outline-none transition-colors ${isSolid ? 'text-text dark:text-[#F5EFE6]' : 'text-white drop-shadow-md'}`}
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
+            {isOpen ? <X size={24} className="sm:w-7 sm:h-7" /> : <Menu size={24} className="sm:w-7 sm:h-7" />}
           </button>
         </div>
       </div>

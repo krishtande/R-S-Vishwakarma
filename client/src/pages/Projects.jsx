@@ -15,6 +15,7 @@ import {
 import TiltCard from '../components/ui/TiltCard';
 import { getWhatsAppHref } from '../config/contactConfig';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveOptimizedImage } from '../utils/imageUtils';
 
 const BASE_CATEGORIES = [
   'All',
@@ -26,16 +27,9 @@ const BASE_CATEGORIES = [
 ];
 
 const FALLBACK_PROJECT_IMAGE =
-  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80';
+  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&fm=webp&w=900&q=78';
 
-const getRelativeUrl = (url) => {
-  if (!url) return '';
-  const parts = url.split('/uploads/');
-  if (parts.length > 1) {
-    return `/uploads/${parts[1]}`;
-  }
-  return url;
-};
+const getRelativeUrl = (url, width = 800) => resolveOptimizedImage(url, width);
 
 const inferProjectCategory = (project) => {
   if (project?.category) return project.category;

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
-import { Calendar, User, ArrowLeft, Share2, Tag, Eye } from 'lucide-react';
+import { Calendar, ArrowLeft, Share2, Tag, Eye } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useLanguage } from '../context/LanguageContext';
@@ -158,6 +158,7 @@ const BlogDetails = () => {
             <img 
               src={blog.coverImage || blog.image} 
               alt={blog.title} 
+              decoding="async"
               className="w-full h-auto max-h-[600px] object-cover"
             />
           </div>

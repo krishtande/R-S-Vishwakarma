@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Trash2, Search, Mail, MailOpen, Phone, CheckCircle2, Clock, CheckCircle } from 'lucide-react';
+import { Trash2, Search, Mail, MailOpen, Phone } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';

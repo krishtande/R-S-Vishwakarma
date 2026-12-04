@@ -21,7 +21,7 @@ const TermsOfService = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-[#1B1714] rounded-3xl p-8 md:p-12 shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10 space-y-8"
+          className="bg-white dark:bg-[#1B1714] rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl dark:shadow-black/40 border border-gray-100 dark:border-white/10 space-y-6 sm:space-y-8"
         >
           <div className="flex items-center gap-3 text-primary dark:text-accent font-semibold text-sm border-b border-gray-100 dark:border-white/10 pb-6">
             <FileCheck2 className="text-accent shrink-0" size={22} />
@@ -39,9 +39,9 @@ const TermsOfService = () => {
             </div>
           ))}
 
-          <div className="bg-bg dark:bg-[#161311] rounded-2xl p-6 flex items-start gap-3 text-sm text-gray-600 dark:text-[#B5ADA3] border border-gray-200/70 dark:border-white/10">
+          <div className="bg-bg dark:bg-[#161311] rounded-2xl p-4 sm:p-6 flex items-start gap-3 text-sm text-gray-600 dark:text-[#B5ADA3] border border-gray-200/70 dark:border-white/10 min-w-0">
             <MapPin size={18} className="text-accent mt-0.5 shrink-0" />
-            <span>
+            <span className="break-words min-w-0">
               {t('legal.terms.officePrefix')} {CONTACT_CONFIG.office.address} · {t('legal.terms.workshopPrefix')} {CONTACT_CONFIG.workshop.address}
             </span>
           </div>

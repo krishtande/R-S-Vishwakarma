@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Plus, Trash2, Edit, Image as ImageIcon, Check, X, FileText } from 'lucide-react';
+import { Plus, Trash2, Edit, Image as ImageIcon, X, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import { adminFetch } from '../../utils/adminApi';

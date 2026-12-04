@@ -67,17 +67,17 @@ const Footer = () => {
               <MessageCircle className="text-accent flex-shrink-0" size={20} />
               <a href={getWhatsAppHref()} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">{t('footer.whatsappLabel')} {CONTACT_CONFIG.primaryPhoneDisplay}</a>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex items-center gap-3 min-w-0">
               <Mail className="text-accent flex-shrink-0" size={20} />
-              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-accent transition-colors">{CONTACT_CONFIG.email}</a>
+              <a href={`mailto:${CONTACT_CONFIG.email}`} className="hover:text-accent transition-colors break-all min-w-0">{CONTACT_CONFIG.email}</a>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm gap-4 text-center md:text-left">
         <p>&copy; {new Date().getFullYear()} {t('common.brandFull')}. {t('footer.copyright')}</p>
-        <div className="flex gap-6 mt-4 md:mt-0">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
           <Link to="/privacy" className="hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link>
           <Link to="/terms" className="hover:text-white transition-colors">{t('footer.termsOfService')}</Link>
           <Link to="/admin" className="hover:text-white transition-colors opacity-30 hover:opacity-100">{t('footer.admin')}</Link>

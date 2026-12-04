@@ -230,8 +230,8 @@ const Contact = () => {
   return (
     <div className="pt-24 pb-16 bg-bg min-h-screen relative overflow-hidden">
       {/* Decorative Background */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] -z-10"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+      <div className="hidden md:block absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] -z-10 pointer-events-none" aria-hidden="true"></div>
+      <div className="hidden md:block absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10 pointer-events-none" aria-hidden="true"></div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <motion.div
@@ -285,8 +285,10 @@ const Contact = () => {
           <div className="w-full lg:w-2/5 relative min-h-[280px] sm:min-h-[350px] lg:min-h-[400px]">
             <div className="absolute inset-0">
               <img
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&fm=webp&w=800&q=78"
                 alt="Showroom"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-dark/85 to-dark/50"></div>
@@ -542,12 +544,12 @@ const Contact = () => {
                 key={loc.key}
                 className="bg-white dark:bg-[#1B1714] rounded-3xl overflow-hidden shadow-lg dark:shadow-black/40 border border-gray-100 dark:border-white/10 flex flex-col"
               >
-                <div className="p-5 sm:p-6 border-b border-gray-100 dark:border-white/10 flex items-center justify-between gap-4">
-                  <div>
+                <div className="p-4 sm:p-6 border-b border-gray-100 dark:border-white/10 flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-3 sm:gap-4">
+                  <div className="min-w-0">
                     <p className="text-xs font-bold uppercase tracking-widest text-accent">
                       {loc.label}
                     </p>
-                    <h3 className="text-xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
+                    <h3 className="text-lg sm:text-xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
                       {loc.shortName}
                     </h3>
                   </div>
@@ -555,7 +557,7 @@ const Contact = () => {
                     href={loc.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark dark:bg-accent hover:bg-primary dark:hover:bg-white text-white dark:text-dark text-xs font-bold uppercase tracking-wider transition-colors shrink-0 shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark dark:bg-accent hover:bg-primary dark:hover:bg-white text-white dark:text-dark text-xs font-bold uppercase tracking-wider transition-colors shrink-0 self-start min-[380px]:self-auto shadow-sm"
                   >
                     <Navigation size={13} /> {t('contact.maps.getDirections')}
                   </a>

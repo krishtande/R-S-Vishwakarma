@@ -64,7 +64,7 @@ const ThemeToggle = ({ isSolid = true, variant = 'icon' }) => {
       aria-label={label}
       title={label}
       aria-pressed={isDark}
-      className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-300 shrink-0 cursor-pointer ${
+      className={`w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 rounded-full flex items-center justify-center border transition-all duration-300 shrink-0 cursor-pointer ${
         isSolid
           ? 'bg-bg/90 dark:bg-[#241F1B] border-gray-200 dark:border-white/15 text-dark dark:text-accent hover:border-accent hover:bg-white dark:hover:bg-[#2E2722] shadow-xs'
           : 'bg-dark/35 backdrop-blur-md border-white/25 text-white hover:bg-white/20'

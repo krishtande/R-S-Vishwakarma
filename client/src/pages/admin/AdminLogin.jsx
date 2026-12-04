@@ -480,22 +480,22 @@ const AdminLogin = () => {
   return (
     <div className="min-h-screen bg-[#F9F7F5] dark:bg-[#110F0D] flex flex-col justify-between py-6 px-4 sm:px-6 relative overflow-hidden transition-colors duration-300">
       {/* Subtle Brand Ambient Glow */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-32 left-1/4 w-[420px] h-[420px] rounded-full bg-[#C8A97E]/15 dark:bg-[#C8A97E]/10 blur-[130px]" />
-        <div className="absolute -bottom-32 right-1/4 w-[420px] h-[420px] rounded-full bg-[#5D4037]/12 dark:bg-[#8D6E63]/12 blur-[140px]" />
+      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+        <div className="hidden sm:block absolute -top-32 left-1/4 w-[420px] h-[420px] rounded-full bg-[#C8A97E]/15 dark:bg-[#C8A97E]/10 blur-[130px]" />
+        <div className="hidden sm:block absolute -bottom-32 right-1/4 w-[420px] h-[420px] rounded-full bg-[#5D4037]/12 dark:bg-[#8D6E63]/12 blur-[140px]" />
       </div>
 
       {/* Top Navigation Utility Bar */}
-      <header className="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <header className="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#5D4037] dark:text-[#D4CCC2] hover:text-[#C8A97E] dark:hover:text-[#C8A97E] bg-white/80 dark:bg-[#1B1714]/85 backdrop-blur-md px-3.5 py-2 rounded-full border border-[#E7DED3] dark:border-white/10 shadow-xs transition-colors"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium text-[#5D4037] dark:text-[#D4CCC2] hover:text-[#C8A97E] dark:hover:text-[#C8A97E] bg-white/80 dark:bg-[#1B1714]/85 backdrop-blur-md px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-[#E7DED3] dark:border-white/10 shadow-xs transition-colors min-w-0 truncate"
         >
-          <ArrowLeft size={15} />
-          <span>{t('admin.login.backToWebsite')}</span>
+          <ArrowLeft size={15} className="shrink-0" />
+          <span className="truncate">{t('admin.login.backToWebsite')}</span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <ThemeToggle isSolid />
           <LanguageSwitch isSolid />
         </div>
@@ -507,7 +507,7 @@ const AdminLogin = () => {
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full max-w-md bg-white dark:bg-[#1B1714] rounded-3xl shadow-2xl shadow-[#5D4037]/10 dark:shadow-black/60 border border-[#EAE1D6] dark:border-white/10 p-7 sm:p-9 relative overflow-hidden"
+          className="w-full max-w-md bg-white dark:bg-[#1B1714] rounded-3xl shadow-2xl shadow-[#5D4037]/10 dark:shadow-black/60 border border-[#EAE1D6] dark:border-white/10 p-5 sm:p-9 relative overflow-hidden"
         >
           {/* Top Accent Hairline */}
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#5D4037] via-[#C8A97E] to-[#5D4037]" />
