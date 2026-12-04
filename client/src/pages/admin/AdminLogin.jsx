@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useLanguage } from '../../context/LanguageContext';
+import { getApiUrl, parseJsonSafe } from '../../utils/adminApi';
 import ThemeToggle from '../../components/ui/ThemeToggle';
 import LanguageSwitch from '../../components/ui/LanguageSwitch';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
@@ -88,7 +89,7 @@ const AdminLogin = () => {
   useEffect(() => {
     let active = true;
 
-    fetch('/api/auth/verify', { credentials: 'include' })
+    fetch(getApiUrl('/api/auth/verify'), { credentials: 'include' })
       .then((res) => {
         if (active && res.ok) {
           navigate('/admin/dashboard', { replace: true });
@@ -96,8 +97,8 @@ const AdminLogin = () => {
       })
       .catch(() => {});
 
-    fetch('/api/auth/config', { credentials: 'include' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetch(getApiUrl('/api/auth/config'), { credentials: 'include' })
+      .then((res) => (res.ok ? parseJsonSafe(res) : null))
       .then((data) => {
         if (active && data?.success) {
           setAuthConfig({
@@ -150,7 +151,7 @@ const AdminLogin = () => {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(getApiUrl('/api/auth/login'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -161,22 +162,22 @@ const AdminLogin = () => {
         }),
       });
 
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
 
-      if (res.ok && data.success) {
+      if (res.ok && data?.success) {
         toast.success(t('admin.login.welcomeToast'));
         navigate('/admin/dashboard', { replace: true });
         return;
       }
 
-      if (res.status === 429 && data.retryAfterSeconds) {
+      if (res.status === 429 && data?.retryAfterSeconds) {
         setLockoutSeconds(data.retryAfterSeconds);
         setRemainingAttempts(0);
-      } else if (typeof data.remainingAttempts === 'number') {
+      } else if (typeof data?.remainingAttempts === 'number') {
         setRemainingAttempts(data.remainingAttempts);
       }
 
-      setError(data.message || t('admin.login.loginFailed'));
+      setError(data?.message || t('admin.login.loginFailed'));
     } catch {
       setError(t('admin.login.networkError'));
     } finally {
@@ -192,21 +193,21 @@ const AdminLogin = () => {
     setGoogleLoading(true);
 
     try {
-      const res = await fetch('/api/auth/google', {
+      const res = await fetch(getApiUrl('/api/auth/google'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ credential, rememberMe }),
       });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
 
-      if (res.ok && data.success) {
+      if (res.ok && data?.success) {
         toast.success(t('admin.login.welcomeToast'));
         navigate('/admin/dashboard', { replace: true });
         return;
       }
 
-      setError(data.message || t('admin.login.googleAuthFailed'));
+      setError(data?.message || t('admin.login.googleAuthFailed'));
     } catch {
       setError(t('admin.login.networkError'));
     } finally {
@@ -246,28 +247,28 @@ const AdminLogin = () => {
     setForgotLoading(true);
 
     try {
-      const res = await fetch('/api/auth/forgot-password', {
+      const res = await fetch(getApiUrl('/api/auth/forgot-password'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier: targetId }),
       });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
 
-      if (res.status === 503 && data.code === 'SMTP_NOT_CONFIGURED') {
+      if (res.status === 503 && data?.code === 'SMTP_NOT_CONFIGURED') {
         setSmtpConfigNotice(true);
         setForgotError(data.message || t('admin.login.forgot.smtpNotConfigured'));
         return;
       }
 
-      if (res.status === 429 && data.retryAfterSeconds) {
+      if (res.status === 429 && data?.retryAfterSeconds) {
         setResendSeconds(data.retryAfterSeconds);
         setForgotError(data.message);
         return;
       }
 
-      if (!res.ok || !data.success) {
-        setForgotError(data.message || t('admin.login.forgot.sendFailed'));
+      if (!res.ok || !data?.success) {
+        setForgotError(data?.message || t('admin.login.forgot.sendFailed'));
         return;
       }
 
@@ -345,7 +346,7 @@ const AdminLogin = () => {
     setForgotLoading(true);
 
     try {
-      const res = await fetch('/api/auth/verify-reset-code', {
+      const res = await fetch(getApiUrl('/api/auth/verify-reset-code'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -354,10 +355,10 @@ const AdminLogin = () => {
           code: otpValue,
         }),
       });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
 
-      if (!res.ok || !data.success || !data.resetSessionToken) {
-        setForgotError(data.message || t('admin.login.forgot.invalidCode'));
+      if (!res.ok || !data?.success || !data?.resetSessionToken) {
+        setForgotError(data?.message || t('admin.login.forgot.invalidCode'));
         return;
       }
 
@@ -386,7 +387,7 @@ const AdminLogin = () => {
     setForgotLoading(true);
 
     try {
-      const res = await fetch('/api/auth/reset-password', {
+      const res = await fetch(getApiUrl('/api/auth/reset-password'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -396,10 +397,10 @@ const AdminLogin = () => {
           newPassword,
         }),
       });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
 
-      if (!res.ok || !data.success) {
-        setForgotError(data.message || t('admin.login.forgot.resetFailed'));
+      if (!res.ok || !data?.success) {
+        setForgotError(data?.message || t('admin.login.forgot.resetFailed'));
         return;
       }
 

@@ -40,6 +40,17 @@ app.set('trust proxy', 1);
 // Serve static uploads
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// Build flexible CORS allowlist supporting comma-separated FRONTEND_URL, Render host, same-host, & local dev
+const parseAllowedOrigins = () => {
+  const raw = [process.env.FRONTEND_URL, process.env.RENDER_EXTERNAL_URL]
+    .filter(Boolean)
+    .join(',');
+  return raw
+    .split(',')
+    .map((item) => item.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+};
+
 // Security Middlewares (allow Google Identity Services popup opener & origin header)
 app.use(
   helmet({
@@ -48,7 +59,34 @@ app.use(
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   })
 );
-app.use(cors({ origin: process.env.FRONTEND_URL || true, credentials: true }));
+app.use(
+  cors((req, callback) => {
+    const origin = req.headers.origin;
+    if (!origin) {
+      return callback(null, { origin: true, credentials: true });
+    }
+
+    const normalizedOrigin = origin.replace(/\/+$/, '');
+    const host = (req.headers['x-forwarded-host'] || req.get('host') || '').split(',')[0].trim();
+    let sameHost = false;
+    let isLocalDevOrigin = false;
+    try {
+      const parsed = new URL(normalizedOrigin);
+      sameHost = Boolean(host && parsed.host === host);
+      isLocalDevOrigin = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+    } catch {
+      sameHost = false;
+    }
+
+    const allowlist = parseAllowedOrigins();
+    const isAllowed =
+      sameHost ||
+      allowlist.includes(normalizedOrigin) ||
+      (process.env.NODE_ENV !== 'production' && isLocalDevOrigin);
+
+    return callback(null, { origin: isAllowed, credentials: true });
+  })
+);
 
 // Health check endpoint (for Render / UptimeRobot keep-alive pings)
 app.get('/api/health', (req, res) => {

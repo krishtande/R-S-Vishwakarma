@@ -20,7 +20,10 @@ const MAX_LOGIN_FAILURES = 5;
 const LOCKOUT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
 let cachedLegacyEnvHash = null;
+let cachedLegacyEnvPlain = null;
 let warnedPlaintextFallback = false;
+let warnedInvalidHash = false;
+let warnedWhitespacePassword = false;
 
 const defaultState = () => ({
   primaryEnvOverride: null,
@@ -94,10 +97,26 @@ export const getEnvAdminBaseCredentials = () => {
   const rawPlain = process.env.ADMIN_PASSWORD || '';
 
   let passwordHash = '';
-  if (rawHash && /^\$2[aby]\$\d{2}\$.{53}$/.test(rawHash)) {
-    passwordHash = rawHash;
-  } else if (rawPlain) {
-    if (!cachedLegacyEnvHash) {
+  if (rawHash) {
+    if (/^\$2[aby]\$\d{2}\$.{53}$/.test(rawHash)) {
+      passwordHash = rawHash;
+    } else if (!warnedInvalidHash) {
+      warnedInvalidHash = true;
+      console.error(
+        `[Auth Config Error] ADMIN_PASSWORD_HASH (length=${rawHash.length}) is not a valid 60-character bcrypt hash ($2b$12$...). Run "npm run hash-password" inside server/.`
+      );
+    }
+  }
+
+  if (!passwordHash && rawPlain) {
+    if (rawPlain !== rawPlain.trim() && !warnedWhitespacePassword) {
+      warnedWhitespacePassword = true;
+      console.warn(
+        '[Auth Config Notice] ADMIN_PASSWORD contains leading or trailing whitespace. Double-check your env value.'
+      );
+    }
+    if (!cachedLegacyEnvHash || cachedLegacyEnvPlain !== rawPlain) {
+      cachedLegacyEnvPlain = rawPlain;
       cachedLegacyEnvHash = bcrypt.hashSync(rawPlain, 12);
     }
     if (!warnedPlaintextFallback) {
@@ -209,25 +228,114 @@ export const listAllAdminAccounts = async () => {
   return combined;
 };
 
-export const findAdminByIdentifier = async (identifier) => {
+export const findAdminCandidatesByIdentifier = async (identifier) => {
   const normalized = normalizeIdentifier(identifier);
-  if (!normalized) return null;
+  if (!normalized) return [];
 
-  const accounts = await listAllAdminAccounts();
-  return (
-    accounts.find(
-      (acc) =>
-        (acc.email && constantTimeEqual(normalized, acc.email)) ||
-        (acc.username && constantTimeEqual(normalized, acc.username))
-    ) || null
-  );
+  const state = loadAuthState();
+  const candidates = [];
+
+  const envAccount = buildPrimaryEnvAdminAccount(state);
+  if (
+    envAccount &&
+    ((envAccount.email && constantTimeEqual(normalized, envAccount.email)) ||
+      (envAccount.username && constantTimeEqual(normalized, envAccount.username)))
+  ) {
+    candidates.push(envAccount);
+  }
+
+  for (const acc of state.accounts) {
+    if (!acc || typeof acc !== 'object') continue;
+    const accEmail = normalizeIdentifier(acc.email || '');
+    const accUsername = normalizeIdentifier(acc.username || '');
+    if (
+      (accEmail && constantTimeEqual(normalized, accEmail)) ||
+      (accUsername && constantTimeEqual(normalized, accUsername))
+    ) {
+      candidates.push({
+        id: String(acc.id),
+        source: 'file',
+        name: acc.name || accUsername || accEmail || 'Admin',
+        username: accUsername || accEmail,
+        email: accEmail,
+        passwordHash: acc.passwordHash || '',
+        googleAllowed: acc.googleAllowed !== false,
+        lastLoginAt: acc.lastLoginAt || null,
+        lastLoginProvider: acc.lastLoginProvider || null,
+        passwordUpdatedAt: acc.passwordUpdatedAt || acc.updatedAt || null,
+        createdAt: acc.createdAt || null,
+        isPrimary: false,
+      });
+    }
+  }
+
+  if (isDbConnected()) {
+    const dbUsers = await User.find({
+      role: 'admin',
+      $or: [{ email: normalized }, { username: normalized }],
+    })
+      .select('+password')
+      .lean();
+
+    for (const user of dbUsers) {
+      const email = normalizeIdentifier(user.email);
+      const username = normalizeIdentifier(user.username || '');
+      candidates.push({
+        id: String(user._id),
+        source: 'db',
+        name: user.name || 'Admin',
+        username: username || email,
+        email,
+        passwordHash: user.password || '',
+        googleAllowed: user.googleAllowed !== false,
+        lastLoginAt: user.lastLoginAt || null,
+        lastLoginProvider: user.lastLoginProvider || null,
+        passwordUpdatedAt: user.updatedAt || null,
+        createdAt: user.createdAt || null,
+        isPrimary: false,
+      });
+    }
+  }
+
+  return candidates;
+};
+
+export const findAdminByIdentifier = async (identifier) => {
+  const candidates = await findAdminCandidatesByIdentifier(identifier);
+  if (candidates.length === 0) return null;
+  return candidates.find((c) => Boolean(c.passwordHash)) || candidates[0];
 };
 
 export const findAdminById = async (id) => {
   if (!id) return null;
   const target = String(id);
   const accounts = await listAllAdminAccounts();
-  return accounts.find((acc) => acc.id === target) || null;
+  const matched = accounts.find((acc) => acc.id === target);
+  if (matched) return matched;
+
+  if (isDbConnected() && target !== 'env_admin' && !target.startsWith('adm_') && !target.startsWith('google_')) {
+    const user = await User.findById(target).select('+password').lean().catch(() => null);
+    if (user && user.role === 'admin') {
+      const email = normalizeIdentifier(user.email);
+      const username = normalizeIdentifier(user.username || '');
+      return {
+        id: String(user._id),
+        source: 'db',
+        name: user.name || 'Admin',
+        username: username || email,
+        email,
+        passwordHash: user.password || '',
+        googleAllowed: user.googleAllowed !== false,
+        lastLoginAt: user.lastLoginAt || null,
+        lastLoginProvider: user.lastLoginProvider || null,
+        passwordUpdatedAt: user.updatedAt || null,
+        createdAt: user.createdAt || null,
+        isPrimary: false,
+      };
+    }
+  }
+
+  return null;
 };
 
 export const findAdminByGoogleEmail = async (googleEmail) => {

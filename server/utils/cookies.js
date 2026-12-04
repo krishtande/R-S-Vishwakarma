@@ -26,18 +26,38 @@ export const parseCookies = (cookieHeader = '') => {
   return cookies;
 };
 
+const isCrossSiteRequest = (req) => {
+  const origin = req.headers.origin;
+  const host = (req.headers['x-forwarded-host'] || req.get('host') || '').split(',')[0].trim();
+  if (!origin || !host) return false;
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return false;
+  }
+};
+
 /**
- * Derive a deterministic-within-process pepper only needed if computing cookie metadata;
- * JWT itself is signed with `getJwtSecret()`.
+ * Compute HttpOnly session cookie attributes cleanly across localhost, Vite proxy,
+ * single-service HTTPS hosts (Render/Cloudflare), and split cross-origin deployments.
  */
 export const getCookieOptions = (req, maxAgeMs = 12 * 60 * 60 * 1000) => {
   const forwardedProto = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
   const isHttps = req.secure || forwardedProto === 'https';
+  const secure = Boolean(isHttps || process.env.COOKIE_SECURE === 'true');
+
+  const envSameSite = (process.env.COOKIE_SAMESITE || '').trim().toLowerCase();
+  let sameSite = 'lax';
+  if (envSameSite === 'none' || envSameSite === 'strict' || envSameSite === 'lax') {
+    sameSite = envSameSite;
+  } else if (secure && isCrossSiteRequest(req)) {
+    sameSite = 'none';
+  }
 
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: Boolean(isHttps || process.env.COOKIE_SECURE === 'true'),
+    sameSite,
+    secure: sameSite === 'none' ? true : secure,
     path: '/',
     maxAge: maxAgeMs,
   };

@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { getApiUrl, parseJsonSafe } from '../../utils/adminApi';
 import ThemeToggle from '../ui/ThemeToggle';
 import LanguageSwitch from '../ui/LanguageSwitch';
 
@@ -32,7 +33,7 @@ const AdminLayout = () => {
   useEffect(() => {
     let active = true;
 
-    fetch('/api/auth/verify', {
+    fetch(getApiUrl('/api/auth/verify'), {
       credentials: 'include',
     })
       .then(async (res) => {
@@ -41,8 +42,8 @@ const AdminLayout = () => {
           navigate('/admin', { replace: true });
           return;
         }
-        const data = await res.json();
-        if (active && data.success) {
+        const data = await parseJsonSafe(res);
+        if (active && data?.success) {
           setAdminUser(data.user || null);
           setAuthState('authenticated');
         } else if (active) {
@@ -62,7 +63,7 @@ const AdminLayout = () => {
 
   const handleLogout = async () => {
     try {
-      await fetch('/api/auth/logout', {
+      await fetch(getApiUrl('/api/auth/logout'), {
         method: 'POST',
         credentials: 'include',
       });

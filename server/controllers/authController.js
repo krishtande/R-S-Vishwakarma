@@ -15,6 +15,7 @@ import {
 import {
   normalizeIdentifier,
   listAllAdminAccounts,
+  findAdminCandidatesByIdentifier,
   findAdminByIdentifier,
   findAdminById,
   findAdminByGoogleEmail,
@@ -101,6 +102,9 @@ export const authUser = async (req, res) => {
   const identifier = normalizeIdentifier(rawIdentifier);
 
   if (!identifier || !password) {
+    console.warn(
+      `[Auth Login Failed] reason="missing_fields" hasIdentifier=${Boolean(identifier)} hasPassword=${Boolean(password)}`
+    );
     return res.status(400).json({
       success: false,
       message: 'Please provide both email/username and password.',
@@ -110,6 +114,9 @@ export const authUser = async (req, res) => {
   try {
     const lockout = checkLoginLockout(identifier);
     if (lockout.locked) {
+      console.warn(
+        `[Auth Login Blocked] identifier="${identifier}" reason="account_locked" retryAfterSeconds=${lockout.retryAfterSeconds}`
+      );
       return res.status(429).json({
         success: false,
         code: 'ACCOUNT_LOCKED',
@@ -122,19 +129,46 @@ export const authUser = async (req, res) => {
 
     const accounts = await listAllAdminAccounts();
     if (accounts.length === 0) {
+      console.error(
+        `[Auth Login Error] reason="no_admin_accounts_configured" dbConnected=${isDbConnected()}`
+      );
       return res.status(503).json({
         success: false,
         message:
-          'Admin credentials are not configured. Set ADMIN_USERNAME and ADMIN_PASSWORD_HASH in server/.env.',
+          'Admin credentials are not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH) in environment variables.',
       });
     }
 
-    const matchedAccount = await findAdminByIdentifier(identifier);
-    const targetHash = matchedAccount?.passwordHash || DUMMY_BCRYPT_HASH;
-    const passwordMatched = await bcrypt.compare(password, targetHash);
+    const candidates = await findAdminCandidatesByIdentifier(identifier);
+    const verifiableCandidates = candidates.filter((acc) => Boolean(acc.passwordHash));
 
-    if (!matchedAccount || !matchedAccount.passwordHash || !passwordMatched) {
+    let matchedAccount = null;
+    if (verifiableCandidates.length === 0) {
+      await bcrypt.compare(password, DUMMY_BCRYPT_HASH);
+    } else {
+      for (const candidate of verifiableCandidates) {
+        if (await bcrypt.compare(password, candidate.passwordHash)) {
+          matchedAccount = candidate;
+          break;
+        }
+      }
+    }
+
+    if (!matchedAccount) {
       const failInfo = recordFailedLoginAttempt(identifier);
+      const failureReason =
+        candidates.length === 0
+          ? 'account_not_found'
+          : verifiableCandidates.length === 0
+            ? 'empty_password_hash'
+            : 'password_mismatch';
+
+      console.warn(
+        `[Auth Login Failed] identifier="${identifier}" reason="${failureReason}" checkedSources="${
+          candidates.map((c) => c.source).join(',') || 'none'
+        }" remainingAttempts=${failInfo.remainingAttempts} dbConnected=${isDbConnected()}`
+      );
+
       if (failInfo.locked) {
         return res.status(429).json({
           success: false,
@@ -156,6 +190,9 @@ export const authUser = async (req, res) => {
 
     await recordSuccessfulLogin(matchedAccount, 'password');
     const sessionUser = issueAdminSessionCookie(req, res, matchedAccount, rememberMe);
+    console.info(
+      `[Auth Login Success] identifier="${identifier}" accountId="${matchedAccount.id}" source="${matchedAccount.source}" rememberMe=${rememberMe}`
+    );
 
     return res.json({
       success: true,
@@ -210,6 +247,9 @@ export const googleAuthLogin = async (req, res) => {
 
     const matchedAccount = await findAdminByGoogleEmail(payload.email);
     if (!matchedAccount) {
+      console.warn(
+        `[Google Auth Failed] email="${normalizeIdentifier(payload.email)}" reason="google_unauthorized"`
+      );
       return res.status(403).json({
         success: false,
         code: 'GOOGLE_UNAUTHORIZED',
@@ -218,6 +258,9 @@ export const googleAuthLogin = async (req, res) => {
     }
 
     if (matchedAccount.googleAllowed === false) {
+      console.warn(
+        `[Google Auth Failed] email="${normalizeIdentifier(payload.email)}" reason="google_disabled_for_user"`
+      );
       return res.status(403).json({
         success: false,
         code: 'GOOGLE_DISABLED_FOR_USER',
@@ -226,6 +269,9 @@ export const googleAuthLogin = async (req, res) => {
     }
 
     await recordSuccessfulLogin(matchedAccount, 'google');
+    console.info(
+      `[Google Auth Success] email="${normalizeIdentifier(payload.email)}" accountId="${matchedAccount.id}"`
+    );
     const sessionUser = issueAdminSessionCookie(
       req,
       res,

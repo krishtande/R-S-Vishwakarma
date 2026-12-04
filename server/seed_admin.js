@@ -10,7 +10,7 @@ await connectDB();
 
 const seedAdmin = async () => {
     try {
-        const adminEmail = (process.env.ADMIN_EMAIL || '').trim();
+        const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
         const adminPassword = process.env.ADMIN_PASSWORD || '';
 
         if (!adminEmail || !adminPassword) {
