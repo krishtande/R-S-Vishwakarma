@@ -325,9 +325,9 @@ const Projects = () => {
             className="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-6"
           >
             <div className="w-8 sm:w-12 h-[1px] bg-accent"></div>
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-base md:text-lg">
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-base md:text-lg">
               {t('projects.sectionBadge')}
-            </h4>
+            </p>
             <div className="w-8 sm:w-12 h-[1px] bg-accent"></div>
           </motion.div>
 
@@ -426,9 +426,9 @@ const Projects = () => {
             </div>
           ) : displayedProjects.length === 0 ? (
             <div className="text-center py-16 bg-white dark:bg-[#1B1714] rounded-3xl border border-gray-100 dark:border-white/10 shadow-sm max-w-xl mx-auto px-6">
-              <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">
+              <h2 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">
                 {t('projects.noProjectsTitle')}
-              </h3>
+              </h2>
               <p className="text-gray-500 dark:text-[#A9A197] text-sm mb-6">
                 {t('projects.noProjectsSubtitle')}
               </p>
@@ -521,9 +521,9 @@ const Projects = () => {
                                 {projLoc}
                               </p>
                             )}
-                            <h3 className="font-heading font-bold text-white text-xl sm:text-2xl leading-snug mb-1.5 drop-shadow">
+                            <h2 className="font-heading font-bold text-white text-xl sm:text-2xl leading-snug mb-1.5 drop-shadow">
                               {projTitle}
-                            </h3>
+                            </h2>
                             <p className="text-gray-200 text-xs sm:text-sm font-light line-clamp-2 leading-relaxed">
                               {projDesc}
                             </p>
@@ -674,9 +674,9 @@ const Projects = () => {
                       )}
                     </div>
 
-                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-2.5">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-2.5">
                       {selTitle}
-                    </h3>
+                    </h2>
                     <p className="text-gray-300 text-sm sm:text-base font-light leading-relaxed mb-6">
                       {selDesc}
                     </p>

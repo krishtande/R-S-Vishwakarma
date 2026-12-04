@@ -46,8 +46,27 @@ const en = {
     privacy: 'Privacy Policy | R. S. Vishwakarma & Company',
     terms: 'Terms of Service | R. S. Vishwakarma & Company',
     admin: 'Admin Login | R. S. Vishwakarma & Company',
+    adminDashboard: 'Admin Dashboard | R. S. Vishwakarma & Company',
     blogDetails: 'Article | R. S. Vishwakarma & Company',
     notFound: 'Page Not Found | R. S. Vishwakarma & Company',
+  },
+
+  seo: {
+    home: 'R. S. Vishwakarma & Company crafts luxury custom wooden furniture, modular kitchens, CNC woodwork, and turnkey interior construction in Ahmedabad, Gujarat since 2005.',
+    about: 'Discover the legacy of R. S. Vishwakarma & Company — 20+ years of master woodworking, modern CNC fabrication, and turnkey interior execution across Gujarat.',
+    services: 'Explore our turnkey interior contracting, villa interiors, corporate offices, modular kitchens, and custom solid teak furniture services in Ahmedabad.',
+    products: 'Browse handcrafted solid wood beds, executive office desks, modular wardrobes, pooja mandirs, and designer doors custom-built in Ahmedabad.',
+    projects: 'View 500+ completed residential, commercial, hospitality, and luxury villa interior projects by R. S. Vishwakarma & Company across Ahmedabad and Gujarat.',
+    gallery: 'Explore our curated gallery of custom woodwork, CNC carved panels, luxury interiors, and bespoke carpentry crafted at our Zundal, Ahmedabad workshop.',
+    blogs: 'Read expert interior design guides, solid wood vs plywood insights, CNC woodworking tips, and architectural trends from R. S. Vishwakarma & Company.',
+    blogDetails: 'Read insights on custom woodwork, turnkey interior construction, and luxury furniture craftsmanship by R. S. Vishwakarma & Company.',
+    contact: 'Visit R. S. Vishwakarma & Company in Chandkheda & Zundal, Ahmedabad or call +91 8808728154 for bespoke furniture and turnkey interior consultations.',
+    quote: 'Request a free estimate for custom solid wood furniture, modular kitchens, or complete turnkey interior construction across Ahmedabad and Gujarat.',
+    privacy: 'Read the Privacy Policy of R. S. Vishwakarma & Company explaining how inquiry and quotation contact details are protected.',
+    terms: 'Review the Terms of Service for interior design consultations, custom woodworking fabrication, and turnkey contracting with R. S. Vishwakarma & Company.',
+    admin: 'Authorized administrator sign-in portal for R. S. Vishwakarma & Company.',
+    adminDashboard: 'Administrator management dashboard for R. S. Vishwakarma & Company services, projects, and inquiries.',
+    notFound: 'The requested page on R. S. Vishwakarma & Company could not be found. Return home to explore our furniture and turnkey interior services.',
   },
 
   nav: {

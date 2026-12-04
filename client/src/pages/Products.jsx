@@ -383,12 +383,12 @@ const Products = () => {
                       
                       {/* Product Content */}
                       <div className="p-5 sm:p-6 md:p-8 flex flex-col flex-grow relative bg-white dark:bg-[#1B1714]">
-                        <h3 
+                        <h2 
                           onClick={() => setQuickViewProduct(product)}
                           className="text-lg sm:text-xl md:text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2 leading-snug group-hover:text-primary dark:group-hover:text-accent transition-colors duration-300 truncate cursor-pointer"
                         >
                           {prodName}
-                        </h3>
+                        </h2>
                         <p className="text-gray-500 dark:text-[#A9A197] text-xs sm:text-sm mb-4 sm:mb-6 line-clamp-2 flex-grow leading-relaxed font-light">{prodDesc}</p>
                         
                         <div className="flex justify-between items-end mt-auto pt-3 border-t border-gray-100 dark:border-white/10">

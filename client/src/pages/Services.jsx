@@ -155,9 +155,9 @@ const Services = () => {
             <p className="text-accent uppercase tracking-widest text-xs font-bold mb-2">
               {t('services.consultationBadge')}
             </p>
-            <h3 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2">
+            <h2 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2">
               {t('services.consultationTitle')}
-            </h3>
+            </h2>
             <p className="text-gray-300 text-sm md:text-base font-light max-w-2xl">
               {t('services.consultationSubtitle')}
             </p>

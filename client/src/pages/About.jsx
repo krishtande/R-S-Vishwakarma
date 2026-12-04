@@ -160,9 +160,9 @@ const About = () => {
                     {t('about.qualityBadgeYears')}
                   </span>
                 </div>
-                <h4 className="font-heading font-bold text-lg text-dark dark:text-[#F5EFE6] mb-1">
+                <p className="font-heading font-bold text-lg text-dark dark:text-[#F5EFE6] mb-1">
                   {t('about.qualityBadgeTitle')}
-                </h4>
+                </p>
                 <p className="text-gray-500 dark:text-[#A9A197] text-xs sm:text-sm leading-relaxed">
                   {t('about.qualityBadgeDesc')}
                 </p>
@@ -178,9 +178,9 @@ const About = () => {
             >
               <div className="flex items-center gap-4 mb-5">
                 <div className="w-12 h-[2px] bg-accent" />
-                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base">
+                <p className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base">
                   {t('about.storyBadge')}
-                </h4>
+                </p>
               </div>
               <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6 leading-tight">
                 {t('about.storyTitleStart')}{' '}
@@ -211,9 +211,9 @@ const About = () => {
             >
               <div className="flex items-center gap-4 mb-5">
                 <div className="w-12 h-[2px] bg-accent" />
-                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base">
+                <p className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base">
                   {t('about.missionBadge')}
-                </h4>
+                </p>
               </div>
               <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6 leading-tight">
                 {t('about.missionTitleStart')}{' '}
@@ -281,9 +281,9 @@ const About = () => {
       <section className="py-20 bg-bg">
         <div className="container mx-auto px-4 sm:px-6 md:px-12">
           <div className="text-center mb-12 sm:mb-16">
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base mb-3">
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base mb-3">
               {t('about.behindBadge')}
-            </h4>
+            </p>
             <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
               {t('about.behindTitleStart')} <span className="italic text-primary dark:text-accent">{t('about.behindTitleAccent')}</span>
             </h2>
@@ -340,9 +340,9 @@ const About = () => {
               <p className="text-accent uppercase tracking-widest text-xs font-bold mb-2">
                 {t('about.cta.badge')}
               </p>
-              <h3 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2">
+              <h2 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2">
                 {t('about.cta.title')}
-              </h3>
+              </h2>
               <p className="text-gray-300 text-sm md:text-base font-light max-w-2xl">
                 {t('about.cta.subtitle')}
               </p>

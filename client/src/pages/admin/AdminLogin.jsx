@@ -853,9 +853,9 @@ const AdminLogin = () => {
                   <div className="w-12 h-12 rounded-2xl bg-[#C8A97E]/15 text-[#5D4037] dark:text-[#C8A97E] flex items-center justify-center mb-4">
                     <KeyRound size={22} />
                   </div>
-                  <h2 className="text-2xl font-heading font-bold text-[#1F1F1F] dark:text-[#F5EFE6]">
+                  <h1 className="text-2xl font-heading font-bold text-[#1F1F1F] dark:text-[#F5EFE6]">
                     {t('admin.login.forgot.title')}
-                  </h2>
+                  </h1>
                   <p className="text-sm text-[#6B6259] dark:text-[#A9A197] mt-1.5">
                     {forgotStep === 1 && t('admin.login.forgot.step1Subtitle')}
                     {forgotStep === 2 &&

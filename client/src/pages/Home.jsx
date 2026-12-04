@@ -96,7 +96,7 @@ const Home = () => {
             >
               <div className="flex items-center gap-4 mb-4 sm:mb-8">
                 <div className="w-12 sm:w-16 h-[1px] bg-accent"></div>
-                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-xl md:text-2xl inline-block">{t('home.story.badge')}</h4>
+                <p className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-xl md:text-2xl inline-block">{t('home.story.badge')}</p>
               </div>
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-8 leading-[1.1]">
                 {t('home.story.titleStart')}<br/><span className="italic font-light text-primary dark:text-accent">{t('home.story.titleAccent')}</span>
@@ -129,7 +129,7 @@ const Home = () => {
             <div>
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-16 h-[1px] bg-accent"></div>
-                <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.featuredProducts.badge')}</h4>
+                <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.featuredProducts.badge')}</p>
               </div>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
                 {t('home.featuredProducts.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.featuredProducts.titleAccent')}</span>
@@ -216,9 +216,9 @@ const Home = () => {
             className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8"
           >
             <div className="max-w-2xl">
-              <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-6 flex items-center gap-4">
-                <div className="w-12 h-[1px] bg-accent"></div> {t('home.portfolioCta.badge')}
-              </h4>
+              <div className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-6 flex items-center gap-4">
+                <span className="w-12 h-[1px] bg-accent inline-block"></span> {t('home.portfolioCta.badge')}
+              </div>
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-white leading-tight">
                 {t('home.portfolioCta.titleStart')} <span className="italic font-light text-accent">{t('home.portfolioCta.titleAccent')}</span>
               </h2>

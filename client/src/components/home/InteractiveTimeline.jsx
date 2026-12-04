@@ -12,7 +12,7 @@ const InteractiveTimeline = () => {
       
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center mb-20">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.timeline.badge')}</h4>
+          <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.timeline.badge')}</p>
           <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6 text-white drop-shadow-md">
             {t('home.timeline.titleStart')} <span className="italic text-accent">{t('home.timeline.titleAccent')}</span>
           </h2>

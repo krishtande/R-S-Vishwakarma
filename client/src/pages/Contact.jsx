@@ -239,9 +239,9 @@ const Contact = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10 sm:mb-16"
         >
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2 sm:mb-4">
+          <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2 sm:mb-4">
             {t('contact.introBadge')}
-          </h4>
+          </p>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4 sm:mb-6">
             {t('contact.pageTitle')}
           </h1>
@@ -269,9 +269,9 @@ const Contact = () => {
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-bg dark:bg-[#241F1B] rounded-xl sm:rounded-2xl flex items-center justify-center text-accent mb-4 sm:mb-6 group-hover:bg-accent group-hover:text-white transition-colors duration-500 shadow-sm">
                   {card.icon}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2 sm:mb-4">
+                <h2 className="text-xl sm:text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2 sm:mb-4">
                   {card.title}
-                </h3>
+                </h2>
                 <p className="text-gray-500 dark:text-[#A9A197] text-xs sm:text-sm whitespace-pre-line leading-relaxed group-hover:text-dark dark:group-hover:text-[#F5EFE6] transition-colors">
                   {card.desc}
                 </p>
@@ -293,9 +293,9 @@ const Contact = () => {
             </div>
 
             <div className="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col h-full justify-end text-white">
-              <h3 className="text-2xl sm:text-3xl font-heading font-bold mb-2 sm:mb-4 drop-shadow-md text-white">
+              <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-2 sm:mb-4 drop-shadow-md text-white">
                 {t('contact.workshopCard.title')}
-              </h3>
+              </h2>
               <p className="text-gray-200 text-xs sm:text-sm font-light leading-relaxed max-w-sm mb-4 drop-shadow-md">
                 {t('contact.workshopCard.desc')}
               </p>
@@ -315,9 +315,9 @@ const Contact = () => {
           </div>
 
           <div className="w-full lg:w-3/5 p-6 sm:p-10 lg:p-16">
-            <h3 className="text-3xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">
+            <h2 className="text-3xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">
               {t('contact.form.title')}
-            </h3>
+            </h2>
             <p className="text-gray-500 dark:text-[#A9A197] mb-8 font-light">
               {t('contact.form.subtitle')}
             </p>
@@ -547,9 +547,9 @@ const Contact = () => {
                     <p className="text-xs font-bold uppercase tracking-widest text-accent">
                       {loc.label}
                     </p>
-                    <h4 className="text-xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
+                    <h3 className="text-xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
                       {loc.shortName}
-                    </h4>
+                    </h3>
                   </div>
                   <a
                     href={loc.mapUrl}

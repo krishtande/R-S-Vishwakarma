@@ -83,7 +83,7 @@ const HeroSection = () => {
             { value: t('home.hero.stats.satisfaction.value'), label: t('home.hero.stats.satisfaction.label') }
           ].map((stat, index) => (
             <div key={index} className="text-center group bg-white/5 backdrop-blur-sm p-3 sm:p-4 rounded-2xl border border-white/10">
-              <h3 className="text-2xl sm:text-3xl md:text-5xl font-heading text-accent mb-1 group-hover:scale-105 transition-transform duration-500">{stat.value}</h3>
+              <p className="text-2xl sm:text-3xl md:text-5xl font-heading text-accent mb-1 group-hover:scale-105 transition-transform duration-500">{stat.value}</p>
               <p className="text-[11px] sm:text-xs md:text-base text-gray-300 uppercase tracking-wider">{stat.label}</p>
             </div>
           ))}

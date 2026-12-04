@@ -28,7 +28,7 @@ const MaterialComparison = () => {
     <section className="py-28 bg-white dark:bg-[#161311] relative transition-colors duration-300">
       <div className="container mx-auto px-6 md:px-12 max-w-6xl">
         <div className="text-center mb-16">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.materialComparison.badge')}</h4>
+          <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.materialComparison.badge')}</p>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
             {t('home.materialComparison.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.materialComparison.titleAccent')}</span>
           </h2>

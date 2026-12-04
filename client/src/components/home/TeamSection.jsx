@@ -11,9 +11,9 @@ const TeamSection = ({ bgClass = 'bg-bg' }) => {
     >
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <div className="text-center mb-12 sm:mb-16">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base md:text-lg mb-3 inline-block">
+          <p className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base md:text-lg mb-3 inline-block">
             {t('about.team.badge')}
-          </h4>
+          </p>
           <h2
             id="team-section-heading"
             className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mb-4 sm:mb-6 text-dark dark:text-[#F5EFE6]"

@@ -109,9 +109,9 @@ const Blogs = () => {
                     </div>
                     
                     <Link to={`/blogs/${blog.slug || blog._id}`} className="inline-block">
-                      <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4 leading-tight group-hover:text-primary dark:group-hover:text-accent transition-colors line-clamp-2">
+                      <h2 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4 leading-tight group-hover:text-primary dark:group-hover:text-accent transition-colors line-clamp-2">
                         {title}
-                      </h3>
+                      </h2>
                     </Link>
                     
                     <p className="text-gray-500 dark:text-[#A9A197] mb-6 line-clamp-3 leading-relaxed font-light">
@@ -139,7 +139,7 @@ const Blogs = () => {
         ) : (
           <div className="text-center py-20 bg-white dark:bg-[#1B1714] rounded-3xl border border-gray-100 dark:border-white/10 shadow-sm">
             <BookOpen size={64} className="mx-auto text-gray-200 dark:text-white/15 mb-4" />
-            <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">{t('blogs.noArticlesTitle')}</h3>
+            <h2 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2">{t('blogs.noArticlesTitle')}</h2>
             <p className="text-gray-500 dark:text-[#A9A197] max-w-md mx-auto">{t('blogs.noArticlesSubtitle')}</p>
           </div>
         )}

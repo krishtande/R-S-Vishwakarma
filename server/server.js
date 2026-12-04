@@ -17,6 +17,7 @@ import galleryRoutes from './routes/galleryRoutes.js';
 import transformationRoutes from './routes/transformationRoutes.js';
 import employeeRoutes from './routes/employeeRoutes.js';
 import blogRoutes from './routes/blogRoutes.js';
+import seoRoutes from './routes/seoRoutes.js';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -120,6 +121,9 @@ app.use('/api/gallery', galleryRoutes);
 app.use('/api/transformations', transformationRoutes);
 app.use('/api/employees', employeeRoutes);
 app.use('/api/blogs', blogRoutes);
+
+// Dynamic robots.txt and sitemap.xml (served before static frontend)
+app.use('/', seoRoutes);
 
 // Serve frontend in production or if build exists
 const clientDistPath = path.resolve(__dirname, '../client/dist');

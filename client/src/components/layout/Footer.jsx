@@ -10,7 +10,7 @@ const Footer = () => {
       <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 border-b border-gray-700 dark:border-white/10 pb-12">
         {/* Brand */}
         <div className="space-y-4">
-          <h3 className="text-3xl font-heading text-accent">{t('common.brandFull')}</h3>
+          <p className="text-3xl font-heading text-accent">{t('common.brandFull')}</p>
           <p className="text-gray-400 leading-relaxed">
             {t('footer.tagline')}
           </p>
@@ -24,7 +24,7 @@ const Footer = () => {
 
         {/* Quick Links */}
         <div>
-          <h4 className="text-xl font-heading mb-6">{t('footer.quickLinksTitle')}</h4>
+          <h2 className="text-xl font-heading mb-6">{t('footer.quickLinksTitle')}</h2>
           <ul className="space-y-3 text-gray-400">
             <li><Link to="/about" className="hover:text-accent transition-colors">{t('footer.quickLinks.about')}</Link></li>
             <li><Link to="/services" className="hover:text-accent transition-colors">{t('footer.quickLinks.services')}</Link></li>
@@ -37,7 +37,7 @@ const Footer = () => {
 
         {/* Categories */}
         <div>
-          <h4 className="text-xl font-heading mb-6">{t('footer.categoriesTitle')}</h4>
+          <h2 className="text-xl font-heading mb-6">{t('footer.categoriesTitle')}</h2>
           <ul className="space-y-3 text-gray-400">
             <li><Link to="/products?keyword=sofa" className="hover:text-accent transition-colors">{t('footer.categories.sofas')}</Link></li>
             <li><Link to="/products?keyword=bed" className="hover:text-accent transition-colors">{t('footer.categories.beds')}</Link></li>
@@ -49,7 +49,7 @@ const Footer = () => {
 
         {/* Contact Info */}
         <div>
-          <h4 className="text-xl font-heading mb-6">{t('footer.contactTitle')}</h4>
+          <h2 className="text-xl font-heading mb-6">{t('footer.contactTitle')}</h2>
           <ul className="space-y-4 text-gray-400">
             <li className="flex items-start gap-3">
               <Building className="text-accent mt-1 flex-shrink-0" size={20} />

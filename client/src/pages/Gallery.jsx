@@ -68,7 +68,7 @@ const Gallery = () => {
             className="flex items-center justify-center gap-4 mb-6"
           >
             <div className="w-12 h-[1px] bg-accent"></div>
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('gallery.badge')}</h4>
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('gallery.badge')}</p>
             <div className="w-12 h-[1px] bg-accent"></div>
           </motion.div>
           
@@ -125,7 +125,7 @@ const Gallery = () => {
             </div>
           ) : filteredItems.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-[#1B1714] rounded-3xl border border-gray-100 dark:border-white/10">
-              <h3 className="text-2xl font-bold text-dark dark:text-[#F5EFE6] mb-2">{t('gallery.noImagesTitle')}</h3>
+              <h2 className="text-2xl font-bold text-dark dark:text-[#F5EFE6] mb-2">{t('gallery.noImagesTitle')}</h2>
               <p className="text-gray-500 dark:text-[#A9A197]">
                 {t('gallery.noImagesSubtitle', { category: t(`gallery.categories.${activeCategory}`, activeCategory) })}
               </p>
@@ -164,9 +164,9 @@ const Gallery = () => {
                           {localizedCategory}
                         </div>
                         {localizedCaption && (
-                          <h3 className="text-white text-xl font-heading font-medium drop-shadow-md">
+                          <h2 className="text-white text-xl font-heading font-medium drop-shadow-md">
                             {localizedCaption}
-                          </h3>
+                          </h2>
                         )}
                       </div>
                     </motion.div>

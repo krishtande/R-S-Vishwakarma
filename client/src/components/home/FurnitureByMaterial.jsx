@@ -24,7 +24,7 @@ const FurnitureByMaterial = () => {
         <div className="flex flex-col lg:flex-row gap-16">
           {/* Left: Interactive List */}
           <div className="lg:w-1/3 flex flex-col justify-center">
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.materials.badge')}</h4>
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.materials.badge')}</p>
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-10">
               {t('home.materials.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.materials.titleAccent')}</span>
             </h2>

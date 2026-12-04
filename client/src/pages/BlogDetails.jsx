@@ -1,13 +1,36 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Calendar, User, ArrowLeft, Share2, Tag, Eye } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useLanguage } from '../context/LanguageContext';
+import { emitSeoOverride } from '../components/seo/SeoManager';
+
+const createNormalizedHeadingComponents = (content = '') => {
+  const levels = [];
+  for (const match of String(content).matchAll(/^\s*(#{1,6})\s+\S/gm)) {
+    levels.push(match[1].length);
+  }
+  const minLevel = levels.length ? Math.min(...levels) : 2;
+  const shift = 2 - minLevel;
+  const mapHeading = (lvl) => {
+    const Tag = `h${Math.min(6, Math.max(2, lvl + shift))}`;
+    return ({ children }) => <Tag>{children}</Tag>;
+  };
+  return {
+    h1: mapHeading(1),
+    h2: mapHeading(2),
+    h3: mapHeading(3),
+    h4: mapHeading(4),
+    h5: mapHeading(5),
+    h6: mapHeading(6),
+  };
+};
 
 const BlogDetails = () => {
   const { t, language } = useLanguage();
   const { id } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const [blog, setBlog] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -22,7 +45,18 @@ const BlogDetails = () => {
         const data = await res.json();
         
         if (data.success) {
-          setBlog(data.data);
+          const loadedBlog = data.data;
+          setBlog(loadedBlog);
+          const cleanDesc =
+            loadedBlog.excerpt ||
+            (loadedBlog.content ? loadedBlog.content.replace(/[#*_`>[\]]/g, '').slice(0, 155).trim() : '');
+          emitSeoOverride({
+            pathname: location.pathname,
+            title: `${loadedBlog.title} | ${t('common.brandFull')}`,
+            description: cleanDesc || t('seo.blogDetails'),
+            image: loadedBlog.coverImage || loadedBlog.image,
+            type: 'article',
+          });
         } else {
           // Redirect to blogs if not found
           navigate('/blogs');
@@ -36,7 +70,7 @@ const BlogDetails = () => {
     };
     
     fetchBlog();
-  }, [id, navigate]);
+  }, [id, navigate, location.pathname, t]);
 
   const handleShare = () => {
     if (navigator.share) {
@@ -131,7 +165,10 @@ const BlogDetails = () => {
 
         {/* Content */}
         <article className="prose prose-lg prose-gray dark:prose-invert max-w-none prose-headings:font-heading prose-headings:font-bold prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-a:text-primary dark:prose-a:text-accent hover:prose-a:text-accent dark:hover:prose-a:text-white prose-img:rounded-2xl">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={createNormalizedHeadingComponents(blog.content)}
+          >
             {blog.content}
           </ReactMarkdown>
         </article>

@@ -27,7 +27,7 @@ const WhyChooseUs = () => {
             transition={{ duration: 0.6 }}
             className="w-full lg:w-1/2"
           >
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.whyChooseUs.badge')}</h4>
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.whyChooseUs.badge')}</p>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
               {t('home.whyChooseUs.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.whyChooseUs.titleAccent')}</span>
             </h2>

@@ -44,6 +44,7 @@ import BackgroundGlow from './components/ui/BackgroundGlow';
 import PageTransition from './components/ui/PageTransition';
 import FloatingContactButtons from './components/ui/FloatingContactButtons';
 import MobileBottomBar from './components/ui/MobileBottomBar';
+import SeoManager from './components/seo/SeoManager';
 import { useLanguage } from './context/LanguageContext';
 
 const PageLoader = () => {
@@ -56,44 +57,17 @@ const PageLoader = () => {
   );
 };
 
-const ROUTE_TITLE_KEYS = {
-  '/': 'titles.home',
-  '/about': 'titles.about',
-  '/services': 'titles.services',
-  '/products': 'titles.products',
-  '/projects': 'titles.projects',
-  '/gallery': 'titles.gallery',
-  '/blogs': 'titles.blogs',
-  '/contact': 'titles.contact',
-  '/quote': 'titles.quote',
-  '/privacy': 'titles.privacy',
-  '/terms': 'titles.terms',
-  '/admin': 'titles.admin',
-};
-
 function AppContent() {
   const location = useLocation();
-  const { t, language } = useLanguage();
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  useEffect(() => {
-    if (ROUTE_TITLE_KEYS[location.pathname]) {
-      document.title = t(ROUTE_TITLE_KEYS[location.pathname]);
-    } else if (location.pathname.startsWith('/blogs/')) {
-      document.title = t('titles.blogDetails');
-    } else if (location.pathname.startsWith('/admin')) {
-      document.title = t('titles.admin');
-    } else {
-      document.title = t('common.brandFull');
-    }
-  }, [location.pathname, language, t]);
-
   return (
     <div className="flex flex-col min-h-screen relative overflow-x-clip">
+      <SeoManager />
       {!isAdminRoute && <ScrollProgress />}
       <BackgroundGlow />
       {!isAdminRoute && <Navbar />}

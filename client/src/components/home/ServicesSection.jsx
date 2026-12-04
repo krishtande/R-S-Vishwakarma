@@ -21,7 +21,7 @@ const ServicesSection = () => {
     <section className="py-16 md:py-28 bg-bg relative">
       <div className="container mx-auto px-4 sm:px-6 md:px-12">
         <div className="text-center mb-10 sm:mb-20">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-2 sm:mb-4">{t('home.servicesSection.badge')}</h4>
+          <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-2 sm:mb-4">{t('home.servicesSection.badge')}</p>
           <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-3 sm:mb-6 leading-tight">
             {t('home.servicesSection.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.servicesSection.titleAccent')}</span>
           </h2>

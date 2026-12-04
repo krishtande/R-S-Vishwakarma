@@ -20,7 +20,7 @@ const FinishExplorer = () => {
     <section className="py-28 bg-bg relative">
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
-          <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.finishes.badge')}</h4>
+          <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.finishes.badge')}</p>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
             {t('home.finishes.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.finishes.titleAccent')}</span>
           </h2>

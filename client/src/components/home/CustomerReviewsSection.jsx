@@ -33,9 +33,9 @@ const CustomerReviewsSection = () => {
         {/* Header + Slider Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="text-center md:text-left">
-            <h4 className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-3">
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-3">
               {t('home.reviews.badge')}
-            </h4>
+            </p>
             <h2
               id="customer-reviews-heading"
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6] leading-tight"

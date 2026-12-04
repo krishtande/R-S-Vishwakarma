@@ -333,10 +333,10 @@ const Quote = () => {
               >
                 <ClipboardList size={26} className="text-accent" />
               </motion.div>
-              <h3 className="text-2xl sm:text-3xl font-heading font-bold mb-4 sm:mb-8 leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-4 sm:mb-8 leading-snug">
                 {t('quote.differenceStart')}{' '}
                 <span className="text-accent italic">{t('quote.differenceAccent')}</span>
-              </h3>
+              </h2>
 
               <ul className="space-y-4 sm:space-y-6">
                 {differenceItems.map((item, index) => {
@@ -353,9 +353,9 @@ const Quote = () => {
                         <IconComponent size={20} />
                       </div>
                       <div>
-                        <h4 className="font-bold text-white text-lg">
+                        <h3 className="font-bold text-white text-lg">
                           {item.title}
-                        </h4>
+                        </h3>
                         <p className="text-white/60 text-sm font-light">
                           {item.desc}
                         </p>
@@ -389,9 +389,9 @@ const Quote = () => {
                       <CheckCircle2 size={22} className="text-green-600 dark:text-green-400" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-green-900 dark:text-green-100">
+                      <h3 className="font-bold text-green-900 dark:text-green-100">
                         {t('quote.successHeading')}
-                      </h4>
+                      </h3>
                       <p className="text-sm text-green-700 dark:text-green-300 mt-1">
                         {feedbackDisplay}
                       </p>
