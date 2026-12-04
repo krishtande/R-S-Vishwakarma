@@ -3,6 +3,7 @@ import { Trash2, Search, Mail, MailOpen, Phone, CheckCircle2, Clock, CheckCircle
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageMessages = () => {
   const [messages, setMessages] = useState([]);
@@ -15,13 +16,10 @@ const ManageMessages = () => {
   const [messageToDelete, setMessageToDelete] = useState(null);
 
   const fetchMessages = async () => {
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch('/api/messages', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
+      const res = await adminFetch('/api/messages');
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setMessages(data.data);
       }
     } catch (error) {
@@ -37,42 +35,34 @@ const ManageMessages = () => {
   }, []);
 
   const handleToggleRead = async (id, currentIsRead) => {
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/messages/${id}`, {
+      const res = await adminFetch(`/api/messages/${id}`, {
         method: 'PUT',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}` 
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isRead: !currentIsRead })
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         fetchMessages();
       }
-    } catch (error) {
+    } catch {
       toast.error('Error updating status');
     }
   };
 
   const handleUpdateStatus = async (id, newStatus) => {
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/messages/${id}`, {
+      const res = await adminFetch(`/api/messages/${id}`, {
         method: 'PUT',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}` 
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success(`Quote marked as ${newStatus}`);
         fetchMessages();
       }
-    } catch (error) {
+    } catch {
       toast.error('Error updating status');
     }
   };
@@ -84,20 +74,18 @@ const ManageMessages = () => {
 
   const executeDelete = async () => {
     if (!messageToDelete) return;
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/messages/${messageToDelete}`, {
+      const res = await adminFetch(`/api/messages/${messageToDelete}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Deleted successfully');
         fetchMessages();
       } else {
-        toast.error('Failed to delete');
+        toast.error(data.message || 'Failed to delete');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);
@@ -105,16 +93,22 @@ const ManageMessages = () => {
     }
   };
 
+  const quotesCount = messages.filter(m => (m.type || 'Message') === 'Quote').length;
+  const generalCount = messages.filter(m => (m.type || 'Message') !== 'Quote').length;
+
   // Default type to 'Message' if missing (for older data)
   const filteredData = messages.filter(m => {
     const type = m.type || 'Message';
     if (activeTab === 'Quotes' && type !== 'Quote') return false;
     if (activeTab === 'Messages' && type !== 'Message') return false;
     
+    const q = searchTerm.toLowerCase();
     return (
-      (m.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
-      (m.email || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (m.phone || '').toLowerCase().includes(searchTerm.toLowerCase())
+      (m.name || '').toLowerCase().includes(q) || 
+      (m.email || '').toLowerCase().includes(q) ||
+      (m.phone || '').toLowerCase().includes(q) ||
+      (m.service || '').toLowerCase().includes(q) ||
+      (m.message || '').toLowerCase().includes(q)
     );
   });
 
@@ -129,15 +123,15 @@ const ManageMessages = () => {
         <div className="flex bg-white dark:bg-[#1B1714] rounded-xl shadow-sm p-1 border border-gray-100 dark:border-white/10">
           <button 
             onClick={() => setActiveTab('Quotes')}
-            className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'Quotes' ? 'bg-dark dark:bg-accent text-white dark:text-dark shadow-md' : 'text-gray-500 dark:text-[#A9A197] hover:text-dark dark:hover:text-[#F5EFE6]'}`}
+            className={`px-5 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'Quotes' ? 'bg-dark dark:bg-accent text-white dark:text-dark shadow-md' : 'text-gray-500 dark:text-[#A9A197] hover:text-dark dark:hover:text-[#F5EFE6]'}`}
           >
-            Quote Requests
+            Quote Requests ({quotesCount})
           </button>
           <button 
             onClick={() => setActiveTab('Messages')}
-            className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'Messages' ? 'bg-dark dark:bg-accent text-white dark:text-dark shadow-md' : 'text-gray-500 dark:text-[#A9A197] hover:text-dark dark:hover:text-[#F5EFE6]'}`}
+            className={`px-5 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'Messages' ? 'bg-dark dark:bg-accent text-white dark:text-dark shadow-md' : 'text-gray-500 dark:text-[#A9A197] hover:text-dark dark:hover:text-[#F5EFE6]'}`}
           >
-            General Messages
+            General Messages ({generalCount})
           </button>
         </div>
       </div>

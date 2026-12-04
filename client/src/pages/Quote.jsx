@@ -18,6 +18,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { companyServices } from '../data/servicesData';
+import { useServices, getLocalizedService } from '../hooks/useServices';
 import {
   validateContactField,
   validateContactForm,
@@ -38,30 +39,33 @@ const SERVICE_OPTIONS = Array.from(
 
 const DEFAULT_SERVICE = companyServices[0]?.title || 'Furniture Work';
 
-const resolveServiceFromParams = (searchParams) => {
+const resolveServiceFromParams = (searchParams, servicesList = companyServices) => {
   const serviceParam = (searchParams.get('service') || '').trim();
   const interestParam = (searchParams.get('interest') || '').trim();
+  const availableOptions = Array.from(
+    new Set([...servicesList.map((s) => s.title), ...EXTRA_SERVICE_OPTIONS])
+  );
 
   if (serviceParam) {
-    const byId = companyServices.find(
-      (s) => s.id.toLowerCase() === serviceParam.toLowerCase()
+    const byId = servicesList.find(
+      (s) => s.id && s.id.toLowerCase() === serviceParam.toLowerCase()
     );
     if (byId) return byId.title;
 
-    const byTitle = SERVICE_OPTIONS.find(
+    const byTitle = availableOptions.find(
       (opt) => opt.toLowerCase() === serviceParam.toLowerCase()
     );
     if (byTitle) return byTitle;
   }
 
   if (interestParam) {
-    const byInterest = SERVICE_OPTIONS.find(
+    const byInterest = availableOptions.find(
       (opt) => opt.toLowerCase() === interestParam.toLowerCase()
     );
     if (byInterest) return byInterest;
   }
 
-  return DEFAULT_SERVICE;
+  return servicesList[0]?.title || DEFAULT_SERVICE;
 };
 
 const QUOTE_VALIDATION_OPTIONS = {
@@ -74,6 +78,7 @@ const DIFFERENCE_ICONS = [Award, ShieldCheck, Hammer, Clock];
 
 const Quote = () => {
   const { t } = useLanguage();
+  const { services } = useServices();
   const [searchParams] = useSearchParams();
   const initialProduct =
     searchParams.get('product') || searchParams.get('project') || '';
@@ -82,7 +87,7 @@ const Quote = () => {
     name: '',
     phone: '',
     email: '',
-    service: resolveServiceFromParams(searchParams),
+    service: resolveServiceFromParams(searchParams, companyServices),
     message: initialProduct
       ? t('quote.prefillTemplate', { product: initialProduct })
       : '',
@@ -107,7 +112,7 @@ const Quote = () => {
       searchParams.get('product') || searchParams.get('project') || '';
 
     if (serviceParam || interestParam || product) {
-      const nextService = resolveServiceFromParams(searchParams);
+      const nextService = resolveServiceFromParams(searchParams, services);
       setFormData((prev) => ({
         ...prev,
         service: serviceParam || interestParam ? nextService : prev.service,
@@ -123,7 +128,7 @@ const Quote = () => {
         return updated;
       });
     }
-  }, [searchParams, t]);
+  }, [searchParams, services, t]);
 
   const handleFieldChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -541,11 +546,14 @@ const Quote = () => {
                       )}
                     >
                       <optgroup label={t('quote.optgroupServices')}>
-                        {companyServices.map((svc) => (
-                          <option key={svc.id} value={svc.title}>
-                            {t(`services.items.${svc.id}.title`, svc.title)}
-                          </option>
-                        ))}
+                        {services.map((svc) => {
+                          const { title: localizedTitle } = getLocalizedService(svc, t);
+                          return (
+                            <option key={svc._id || svc.id} value={svc.title}>
+                              {localizedTitle}
+                            </option>
+                          );
+                        })}
                       </optgroup>
                       <optgroup label={t('quote.optgroupOther')}>
                         {EXTRA_SERVICE_OPTIONS.map((opt) => (

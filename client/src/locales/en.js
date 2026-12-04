@@ -1010,13 +1010,16 @@ const en = {
   admin: {
     login: {
       badge: 'Admin Access',
-      subtitle: 'Sign in to manage RS Vishwakarma',
+      subtitle: 'Sign in with your administrator username & password',
+      usernameLabel: 'Username',
+      usernamePlaceholder: 'admin',
       emailLabel: 'Email Address',
       emailPlaceholder: 'admin@rsvishwakarma.com',
       passwordLabel: 'Password',
       signIn: 'Sign In to Dashboard',
       signingIn: 'Signing in...',
-      loginFailed: 'Login failed',
+      loginFailed: 'Invalid username or password',
+      sessionExpired: 'Your admin session has expired. Please sign in again.',
       networkError: 'Server connection error. Is the backend running?',
     },
     layout: {
@@ -1027,6 +1030,7 @@ const en = {
       logout: 'Logout',
       nav: {
         dashboard: 'Dashboard',
+        services: 'Services',
         products: 'Products',
         categories: 'Categories',
         gallery: 'Gallery',

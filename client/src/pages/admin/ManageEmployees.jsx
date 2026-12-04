@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Plus, Trash2, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageEmployees = () => {
   const [employees, setEmployees] = useState([]);
@@ -21,17 +22,14 @@ const ManageEmployees = () => {
 
   const fetchEmployees = async () => {
     try {
-      const token = localStorage.getItem('adminToken');
-      const res = await fetch('/api/employees', {
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
+      const res = await adminFetch('/api/employees');
       const data = await res.json();
-      if (Array.isArray(data)) {
+      if (res.ok && Array.isArray(data)) {
         setEmployees(data);
+      } else if (res.ok && Array.isArray(data?.data)) {
+        setEmployees(data.data);
       }
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch employees');
     } finally {
       setLoading(false);
@@ -43,19 +41,17 @@ const ManageEmployees = () => {
     setSubmitting(true);
 
     try {
-      const token = localStorage.getItem('adminToken');
-      const res = await fetch('/api/employees', {
+      const res = await adminFetch('/api/employees', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({ name, phone }),
       });
 
       const data = await res.json();
 
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Employee added successfully');
         setIsAddModalOpen(false);
         setName('');
@@ -64,7 +60,7 @@ const ManageEmployees = () => {
       } else {
         toast.error(data.message || 'Failed to add employee');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setSubmitting(false);
@@ -80,23 +76,19 @@ const ManageEmployees = () => {
     if (!itemToDelete) return;
     
     try {
-      const token = localStorage.getItem('adminToken');
-      const res = await fetch(`/api/employees/${itemToDelete}`, {
+      const res = await adminFetch(`/api/employees/${itemToDelete}`, {
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
       });
       
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Employee removed');
         fetchEmployees();
       } else {
-        toast.error('Failed to delete employee');
+        toast.error(data.message || 'Failed to delete employee');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);

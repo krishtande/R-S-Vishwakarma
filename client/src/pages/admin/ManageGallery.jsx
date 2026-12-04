@@ -3,6 +3,7 @@ import { Plus, Trash2, X, Image as ImageIcon } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import { adminFetch } from '../../utils/adminApi';
 
 const categories = ['Residential', 'Commercial', 'Office', 'Hotels', 'Luxury Villas'];
 
@@ -64,32 +65,29 @@ const ManageGallery = () => {
     }
 
     setUploading(true);
-    const token = localStorage.getItem('adminToken');
     
     try {
-      // 1. Upload image to Cloudinary via backend route
+      // 1. Upload image via backend route
       const imgData = new FormData();
       imgData.append('image', imageFile);
       
-      const uploadRes = await fetch('/api/upload', {
+      const uploadRes = await adminFetch('/api/upload', {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` },
         body: imgData
       });
       const uploadResult = await uploadRes.json();
       
-      if (!uploadResult.success) {
-        toast.error('Image upload failed');
+      if (!uploadRes.ok || !uploadResult.success) {
+        toast.error(uploadResult.message || 'Image upload failed');
         setUploading(false);
         return;
       }
 
       // 2. Save gallery item
-      const res = await fetch('/api/gallery', {
+      const res = await adminFetch('/api/gallery', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
           imageUrl: uploadResult.url,
@@ -99,14 +97,14 @@ const ManageGallery = () => {
       });
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Image added to gallery');
         setShowForm(false);
         fetchGalleryItems();
       } else {
         toast.error(data.message || 'Failed to add image');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setUploading(false);
@@ -120,21 +118,19 @@ const ManageGallery = () => {
 
   const executeDelete = async () => {
     if (!itemToDelete) return;
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/gallery/${itemToDelete}`, {
+      const res = await adminFetch(`/api/gallery/${itemToDelete}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Image removed from gallery');
         fetchGalleryItems();
       } else {
-        toast.error('Failed to delete image');
+        toast.error(data.message || 'Failed to delete image');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);

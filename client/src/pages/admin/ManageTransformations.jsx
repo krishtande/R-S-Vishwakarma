@@ -3,6 +3,7 @@ import { Plus, Trash2, X, Image as ImageIcon, CheckCircle2 } from 'lucide-react'
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageTransformations = () => {
   const [items, setItems] = useState([]);
@@ -61,16 +62,15 @@ const ManageTransformations = () => {
     setShowForm(true);
   };
 
-  const uploadImage = async (file, token) => {
+  const uploadImage = async (file) => {
     const imgData = new FormData();
     imgData.append('image', file);
-    const res = await fetch('/api/upload', {
+    const res = await adminFetch('/api/upload', {
       method: 'POST',
-      headers: { 'Authorization': `Bearer ${token}` },
       body: imgData
     });
     const result = await res.json();
-    if (!result.success) throw new Error('Image upload failed');
+    if (!res.ok || !result.success) throw new Error('Image upload failed');
     return result.url;
   };
 
@@ -86,19 +86,17 @@ const ManageTransformations = () => {
     }
 
     setUploading(true);
-    const token = localStorage.getItem('adminToken');
     
     try {
       // Upload both images
-      const beforeUrl = await uploadImage(beforeFile, token);
-      const afterUrl = await uploadImage(afterFile, token);
+      const beforeUrl = await uploadImage(beforeFile);
+      const afterUrl = await uploadImage(afterFile);
 
       // Save transformation
-      const res = await fetch('/api/transformations', {
+      const res = await adminFetch('/api/transformations', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
           title: formData.title,
@@ -108,14 +106,14 @@ const ManageTransformations = () => {
       });
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Transformation added successfully');
         setShowForm(false);
         fetchTransformations();
       } else {
         toast.error(data.message || 'Failed to add transformation');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server or uploading images');
     } finally {
       setUploading(false);
@@ -129,21 +127,19 @@ const ManageTransformations = () => {
 
   const executeDelete = async () => {
     if (!itemToDelete) return;
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/transformations/${itemToDelete}`, {
+      const res = await adminFetch(`/api/transformations/${itemToDelete}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Transformation removed');
         fetchTransformations();
       } else {
-        toast.error('Failed to delete transformation');
+        toast.error(data.message || 'Failed to delete transformation');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);

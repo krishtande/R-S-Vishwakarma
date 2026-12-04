@@ -3,6 +3,7 @@ import { Plus, Edit, Trash2, Search, X, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageProducts = () => {
   const [products, setProducts] = useState([]);
@@ -107,7 +108,6 @@ const ManageProducts = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('adminToken');
     
     let uploadedImageUrl = null;
     if (imageFile) {
@@ -116,20 +116,19 @@ const ManageProducts = () => {
       imgData.append('image', imageFile);
       
       try {
-        const uploadRes = await fetch('/api/upload', {
+        const uploadRes = await adminFetch('/api/upload', {
           method: 'POST',
-          headers: { 'Authorization': `Bearer ${token}` },
           body: imgData
         });
         const uploadResult = await uploadRes.json();
-        if (uploadResult.success) {
+        if (uploadRes.ok && uploadResult.success) {
           uploadedImageUrl = uploadResult.url;
         } else {
-          toast.error('Image upload failed');
+          toast.error(uploadResult.message || 'Image upload failed');
           setUploadingImage(false);
           return;
         }
-      } catch (err) {
+      } catch {
         toast.error('Error uploading image');
         setUploadingImage(false);
         return;
@@ -146,24 +145,23 @@ const ManageProducts = () => {
       const url = editMode ? `/api/products/${editId}` : '/api/products';
       const method = editMode ? 'PUT' : 'POST';
       
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(finalData)
       });
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success(`Product successfully ${editMode ? 'updated' : 'added'}`);
         setShowForm(false);
         fetchProducts(); // Refresh list
       } else {
         toast.error(data.message || `Failed to ${editMode ? 'update' : 'add'} product`);
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     }
   };
@@ -175,21 +173,19 @@ const ManageProducts = () => {
 
   const executeDelete = async () => {
     if (!productToDelete) return;
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/products/${productToDelete}`, {
+      const res = await adminFetch(`/api/products/${productToDelete}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Product deleted successfully');
         fetchProducts();
       } else {
-        toast.error('Failed to delete product');
+        toast.error(data.message || 'Failed to delete product');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);

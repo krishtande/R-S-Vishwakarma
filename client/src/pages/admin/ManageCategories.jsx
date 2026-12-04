@@ -3,6 +3,7 @@ import { Plus, Trash2, Search, X, Edit } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageCategories = () => {
   const [categories, setCategories] = useState([]);
@@ -44,21 +45,19 @@ const ManageCategories = () => {
 
   const handleAddSubmit = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('adminToken');
     const url = editMode ? `/api/categories/${editId}` : '/api/categories';
     const method = editMode ? 'PUT' : 'POST';
     
     try {
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method: method,
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(formData)
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success(editMode ? 'Category updated successfully' : 'Category added successfully');
         setShowAddForm(false);
         setEditMode(false);
@@ -68,7 +67,7 @@ const ManageCategories = () => {
       } else {
         toast.error(data.message || (editMode ? 'Failed to update category' : 'Failed to add category'));
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     }
   };
@@ -90,20 +89,18 @@ const ManageCategories = () => {
 
   const executeDelete = async () => {
     if (!categoryToDelete) return;
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/categories/${categoryToDelete}`, {
+      const res = await adminFetch(`/api/categories/${categoryToDelete}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Category deleted successfully');
         fetchCategories();
       } else {
-        toast.error('Failed to delete category');
+        toast.error(data.message || 'Failed to delete category');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);

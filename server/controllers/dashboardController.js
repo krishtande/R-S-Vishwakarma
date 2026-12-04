@@ -1,9 +1,13 @@
 import Product from '../models/Product.js';
 import Category from '../models/Category.js';
 import Project from '../models/Project.js';
+import Service from '../models/Service.js';
 import ContactMessage from '../models/ContactMessage.js';
 import { isDbConnected } from '../config/db.js';
-import { mockProducts, mockCategories, mockProjects, mockMessages } from '../utils/mockStore.js';
+import { mockProducts, mockCategories } from '../utils/mockStore.js';
+import { getFallbackMessages } from '../utils/contactFallbackStore.js';
+import { getFallbackProjects } from '../utils/projectFallbackStore.js';
+import { getFallbackServices } from '../utils/serviceFallbackStore.js';
 
 // @desc    Get dashboard statistics
 // @route   GET /api/dashboard/stats
@@ -11,16 +15,21 @@ import { mockProducts, mockCategories, mockProjects, mockMessages } from '../uti
 export const getDashboardStats = async (req, res) => {
     try {
         if (!isDbConnected()) {
+            const fallbackMessages = getFallbackMessages();
+            const fallbackProjects = getFallbackProjects();
+            const fallbackServices = getFallbackServices();
+
             return res.json({
                 success: true,
                 data: {
                     stats: {
                         products: mockProducts.length,
                         categories: mockCategories.length,
-                        projects: mockProjects.length,
-                        messages: mockMessages.length || 8
+                        projects: fallbackProjects.length,
+                        services: fallbackServices.length,
+                        messages: fallbackMessages.length
                     },
-                    recentActivity: mockMessages.slice(0, 5),
+                    recentActivity: fallbackMessages.slice(0, 5),
                     chartData: [
                         { date: 'Mon', inquiries: 3 },
                         { date: 'Tue', inquiries: 5 },
@@ -37,6 +46,7 @@ export const getDashboardStats = async (req, res) => {
         const productCount = await Product.countDocuments();
         const categoryCount = await Category.countDocuments();
         const projectCount = await Project.countDocuments();
+        const serviceCount = await Service.countDocuments();
         const messageCount = await ContactMessage.countDocuments();
         const recentMessages = await ContactMessage.find().sort({ createdAt: -1 }).limit(5);
 
@@ -78,6 +88,7 @@ export const getDashboardStats = async (req, res) => {
                     products: productCount,
                     categories: categoryCount,
                     projects: projectCount,
+                    services: serviceCount,
                     messages: messageCount
                 },
                 recentActivity: recentMessages,

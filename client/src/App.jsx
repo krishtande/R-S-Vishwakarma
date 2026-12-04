@@ -26,6 +26,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
+const ManageServices = lazy(() => import('./pages/admin/ManageServices'));
 const ManageProducts = lazy(() => import('./pages/admin/ManageProducts'));
 const ManageCategories = lazy(() => import('./pages/admin/ManageCategories'));
 const ManageProjects = lazy(() => import('./pages/admin/ManageProjects'));
@@ -92,30 +93,18 @@ function AppContent() {
 
   return (
     <div className="flex flex-col min-h-screen relative overflow-x-clip">
-      <ScrollProgress />
+      {!isAdminRoute && <ScrollProgress />}
       <BackgroundGlow />
       {!isAdminRoute && <Navbar />}
-      <main className="flex-grow relative z-10 pb-16 md:pb-0">
-        <Suspense fallback={<PageLoader />}>
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<PageTransition><Home /></PageTransition>} />
-              <Route path="/about" element={<PageTransition><About /></PageTransition>} />
-              <Route path="/services" element={<PageTransition><Services /></PageTransition>} />
-              <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
-              <Route path="/projects" element={<PageTransition><Projects /></PageTransition>} />
-              <Route path="/gallery" element={<PageTransition><Gallery /></PageTransition>} />
-              <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
-              <Route path="/quote" element={<PageTransition><Quote /></PageTransition>} />
-              <Route path="/blogs" element={<PageTransition><Blogs /></PageTransition>} />
-              <Route path="/blogs/:id" element={<PageTransition><BlogDetails /></PageTransition>} />
-              <Route path="/privacy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
-              <Route path="/terms" element={<PageTransition><TermsOfService /></PageTransition>} />
 
-              {/* Admin Routes */}
-              <Route path="/admin" element={<PageTransition><AdminLogin /></PageTransition>} />
-              <Route path="/admin/*" element={<PageTransition><AdminLayout /></PageTransition>}>
+      {isAdminRoute ? (
+        <main className="flex-grow relative z-10">
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/admin" element={<AdminLogin />} />
+              <Route path="/admin/*" element={<AdminLayout />}>
                 <Route path="dashboard" element={<Dashboard />} />
+                <Route path="services" element={<ManageServices />} />
                 <Route path="products" element={<ManageProducts />} />
                 <Route path="categories" element={<ManageCategories />} />
                 <Route path="projects" element={<ManageProjects />} />
@@ -126,11 +115,33 @@ function AppContent() {
                 <Route path="employees" element={<ManageEmployees />} />
                 <Route path="blogs" element={<ManageBlogs />} />
               </Route>
-              <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
             </Routes>
-          </AnimatePresence>
-        </Suspense>
-      </main>
+          </Suspense>
+        </main>
+      ) : (
+        <main className="flex-grow relative z-10 pb-16 md:pb-0">
+          <Suspense fallback={<PageLoader />}>
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+                <Route path="/about" element={<PageTransition><About /></PageTransition>} />
+                <Route path="/services" element={<PageTransition><Services /></PageTransition>} />
+                <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
+                <Route path="/projects" element={<PageTransition><Projects /></PageTransition>} />
+                <Route path="/gallery" element={<PageTransition><Gallery /></PageTransition>} />
+                <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+                <Route path="/quote" element={<PageTransition><Quote /></PageTransition>} />
+                <Route path="/blogs" element={<PageTransition><Blogs /></PageTransition>} />
+                <Route path="/blogs/:id" element={<PageTransition><BlogDetails /></PageTransition>} />
+                <Route path="/privacy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
+                <Route path="/terms" element={<PageTransition><TermsOfService /></PageTransition>} />
+                <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
+              </Routes>
+            </AnimatePresence>
+          </Suspense>
+        </main>
+      )}
+
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <FloatingContactButtons />}
       {!isAdminRoute && <MobileBottomBar />}

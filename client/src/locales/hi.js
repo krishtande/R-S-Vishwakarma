@@ -1010,13 +1010,16 @@ const hi = {
   admin: {
     login: {
       badge: 'एडमिन प्रवेश',
-      subtitle: 'आर. एस. विश्वकर्मा को प्रबंधित करने के लिए साइन इन करें',
+      subtitle: 'अपने एडमिन यूज़रनेम और पासवर्ड से साइन इन करें',
+      usernameLabel: 'यूज़रनेम (Username)',
+      usernamePlaceholder: 'admin',
       emailLabel: 'ईमेल पता',
       emailPlaceholder: 'admin@rsvishwakarma.com',
       passwordLabel: 'पासवर्ड',
       signIn: 'डैशबोर्ड में साइन इन करें',
       signingIn: 'साइन इन हो रहा है...',
-      loginFailed: 'लॉगिन विफल रहा',
+      loginFailed: 'गलत यूज़रनेम या पासवर्ड',
+      sessionExpired: 'आपका एडमिन सत्र समाप्त हो गया है। कृपया पुनः लॉगिन करें।',
       networkError: 'सर्वर कनेक्शन त्रुटि। क्या बैकएंड चालू है?',
     },
     layout: {
@@ -1027,6 +1030,7 @@ const hi = {
       logout: 'लॉगआउट',
       nav: {
         dashboard: 'डैशबोर्ड',
+        services: 'सेवाएं',
         products: 'उत्पाद',
         categories: 'श्रेणियां',
         gallery: 'गैलरी',

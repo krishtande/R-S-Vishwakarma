@@ -8,6 +8,7 @@ import authRoutes from './routes/authRoutes.js';
 import productRoutes from './routes/productRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
+import serviceRoutes from './routes/serviceRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import testimonialRoutes from './routes/testimonialRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
@@ -19,6 +20,7 @@ import blogRoutes from './routes/blogRoutes.js';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { sanitizeRequestBody } from './middleware/sanitizeMiddleware.js';
 
 // Load env vars
 dotenv.config();
@@ -54,14 +56,16 @@ const limiter = rateLimit({
 });
 app.use('/api', limiter);
 
-// Body parser
-app.use(express.json());
+// Body parser & request sanitization
+app.use(express.json({ limit: '2mb' }));
+app.use(sanitizeRequestBody);
 
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/projects', projectRoutes);
+app.use('/api/services', serviceRoutes);
 app.use('/api/messages', contactRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/quotes', contactRoutes);

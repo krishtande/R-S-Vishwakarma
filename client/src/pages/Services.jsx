@@ -12,11 +12,12 @@ import {
   GlassWater,
   Blinds,
   Wind,
+  Wrench,
   ArrowRight,
   Phone,
 } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
-import { companyServices } from '../data/servicesData';
+import { useServices, getLocalizedService } from '../hooks/useServices';
 import { CONTACT_CONFIG, getTelHref } from '../config/contactConfig';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -35,10 +36,12 @@ const iconMap = {
   GlassWater,
   Blinds,
   Wind,
+  Wrench,
 };
 
 const Services = () => {
   const { t } = useLanguage();
+  const { services } = useServices();
   return (
     <div className="bg-bg min-h-screen pb-24">
       <PageHeader
@@ -62,19 +65,20 @@ const Services = () => {
 
         {/* Responsive Service Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {companyServices.map((service, index) => {
+          {services.map((service, index) => {
             const Icon = iconMap[service.iconName] || Sofa;
-            const localizedTitle = t(`services.items.${service.id}.title`, service.title);
-            const localizedShortDesc = t(`services.items.${service.id}.shortDescription`, service.shortDescription);
-            const localizedFeatures = t(`services.items.${service.id}.features`);
-            const featuresList = Array.isArray(localizedFeatures) ? localizedFeatures : (service.items || []);
+            const {
+              title: localizedTitle,
+              shortDescription: localizedShortDesc,
+              items: featuresList,
+            } = getLocalizedService(service, t);
             const visibleItems = featuresList.slice(0, 4);
             const remainingCount = featuresList.length - visibleItems.length;
             const quoteHref = `/quote?service=${encodeURIComponent(service.title)}`;
 
             return (
               <motion.article
-                key={service.id}
+                key={service._id || service.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}

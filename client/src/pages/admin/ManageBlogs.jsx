@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Plus, Trash2, Edit, Image as ImageIcon, Check, X, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageBlogs = () => {
   const [blogs, setBlogs] = useState([]);
@@ -29,12 +30,12 @@ const ManageBlogs = () => {
 
   const fetchBlogs = async () => {
     try {
-      const res = await fetch('/api/blogs?admin=true');
+      const res = await adminFetch('/api/blogs?admin=true');
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setBlogs(data.data);
       }
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch blogs');
     } finally {
       setLoading(false);
@@ -50,23 +51,19 @@ const ManageBlogs = () => {
 
     setUploadingImage(true);
     try {
-      const token = localStorage.getItem('adminToken');
-      const res = await fetch('/api/upload', {
+      const res = await adminFetch('/api/upload', {
         method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        },
         body: formData
       });
       const data = await res.json();
       
-      if (data.success) {
-        setCoverImage(data.data.url);
+      if (res.ok && data.success) {
+        setCoverImage(data.url || data.data?.url || '');
         toast.success('Image uploaded successfully');
       } else {
         toast.error(data.message || 'Image upload failed');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error uploading image');
     } finally {
       setUploadingImage(false);
@@ -100,7 +97,6 @@ const ManageBlogs = () => {
     e.preventDefault();
     setSubmitting(true);
 
-    const token = localStorage.getItem('adminToken');
     const tagsArray = tags.split(',').map(tag => tag.trim()).filter(tag => tag);
 
     const payload = {
@@ -116,25 +112,24 @@ const ManageBlogs = () => {
       const url = editingBlog ? `/api/blogs/${editingBlog._id}` : '/api/blogs';
       const method = editingBlog ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(payload)
       });
 
       const data = await res.json();
 
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success(`Blog ${editingBlog ? 'updated' : 'added'} successfully`);
         resetForm();
         fetchBlogs();
       } else {
         toast.error(data.message || `Failed to ${editingBlog ? 'update' : 'add'} blog`);
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setSubmitting(false);
@@ -150,23 +145,19 @@ const ManageBlogs = () => {
     if (!itemToDelete) return;
     
     try {
-      const token = localStorage.getItem('adminToken');
-      const res = await fetch(`/api/blogs/${itemToDelete}`, {
+      const res = await adminFetch(`/api/blogs/${itemToDelete}`, {
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
       });
       
       const data = await res.json();
       
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Blog deleted successfully');
         fetchBlogs();
       } else {
-        toast.error('Failed to delete blog');
+        toast.error(data.message || 'Failed to delete blog');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);

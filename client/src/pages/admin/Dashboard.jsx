@@ -3,7 +3,10 @@ import { motion } from 'framer-motion';
 import { Package, MessageSquare, ImageIcon, FolderGit2, TrendingUp, Users, ArrowUpRight } from 'lucide-react';
 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
+import { Link } from 'react-router-dom';
+import { Wrench } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { adminFetch } from '../../utils/adminApi';
 
 const StatCard = ({ title, value, icon: Icon, gradient, delay, trend }) => (
   <motion.div
@@ -35,7 +38,7 @@ const StatCard = ({ title, value, icon: Icon, gradient, delay, trend }) => (
 
 const Dashboard = () => {
   const { isDark } = useTheme();
-  const [stats, setStats] = useState({ products: 0, categories: 0, projects: 0, messages: 0 });
+  const [stats, setStats] = useState({ products: 0, categories: 0, projects: 0, services: 0, messages: 0 });
   const [recentActivity, setRecentActivity] = useState([]);
   const [chartData, setChartData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -43,14 +46,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const userInfo = JSON.parse(localStorage.getItem('adminInfo') || localStorage.getItem('userInfo'));
-        const token = userInfo ? userInfo.token : '';
-        
-        const res = await fetch('/api/dashboard/stats', {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        });
+        const res = await adminFetch('/api/dashboard/stats');
         const data = await res.json();
         if (data.success) {
           setStats(data.data.stats);
@@ -91,7 +87,8 @@ const Dashboard = () => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-6 mb-10">
+        <StatCard title="Services" value={stats.services || 0} icon={Wrench} gradient="from-amber-600 to-amber-400" delay={0.05} />
         <StatCard title="Total Products" value={stats.products} icon={Package} gradient="from-blue-600 to-blue-400" delay={0.1} />
         <StatCard title="Categories" value={stats.categories} icon={FolderGit2} gradient="from-indigo-600 to-indigo-400" delay={0.2} />
         <StatCard title="Completed Projects" value={stats.projects} icon={ImageIcon} gradient="from-[#C8A97E] to-[#8D6E63]" delay={0.3} />
@@ -156,9 +153,9 @@ const Dashboard = () => {
         >
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-xl font-heading font-bold text-dark dark:text-[#F5EFE6]">Recent Inquiries</h2>
-            <button className="text-accent text-sm font-bold flex items-center gap-1 hover:text-dark dark:hover:text-[#F5EFE6] transition-colors">
+            <Link to="/admin/messages" className="text-accent text-sm font-bold flex items-center gap-1 hover:text-dark dark:hover:text-[#F5EFE6] transition-colors">
               View All <ArrowUpRight size={16} />
-            </button>
+            </Link>
           </div>
           
           <div className="space-y-6">

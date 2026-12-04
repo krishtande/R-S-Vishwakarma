@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Sofa, PenTool, Building2, Zap, Palette, Paintbrush, Droplets, Hammer, GlassWater, Blinds, Wind, ArrowRight } from 'lucide-react';
-import { companyServices } from '../../data/servicesData';
+import { Sofa, PenTool, Building2, Zap, Palette, Paintbrush, Droplets, Hammer, GlassWater, Blinds, Wind, Wrench, ArrowRight } from 'lucide-react';
+import { useServices, getLocalizedService } from '../../hooks/useServices';
 import { useLanguage } from '../../context/LanguageContext';
 
 const iconMap = {
   Sofa, PenTool, Building2, Zap, Palette, Paintbrush,
-  Droplets, Hammer, GlassWater, Blinds, Wind,
+  Droplets, Hammer, GlassWater, Blinds, Wind, Wrench,
 };
 
 const fadeUpVariant = {
@@ -16,6 +16,7 @@ const fadeUpVariant = {
 
 const ServicesSection = () => {
   const { t } = useLanguage();
+  const { services } = useServices();
   return (
     <section className="py-16 md:py-28 bg-bg relative">
       <div className="container mx-auto px-4 sm:px-6 md:px-12">
@@ -30,14 +31,12 @@ const ServicesSection = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-          {companyServices.map((service, index) => {
+          {services.map((service, index) => {
             const Icon = iconMap[service.iconName] || Sofa;
-            const localizedTitle = t(`services.items.${service.id}.title`, service.title);
-            const localizedItems = t(`services.items.${service.id}.features`);
-            const itemsList = Array.isArray(localizedItems) ? localizedItems : service.items;
+            const { title: localizedTitle, items: itemsList } = getLocalizedService(service, t);
             return (
               <motion.div
-                key={service.id}
+                key={service._id || service.id}
                 variants={fadeUpVariant}
                 initial="hidden"
                 whileInView="visible"

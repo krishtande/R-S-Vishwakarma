@@ -3,6 +3,7 @@ import { Plus, Trash2, Search, X, Star, Edit } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageTestimonials = () => {
   const [testimonials, setTestimonials] = useState([]);
@@ -44,21 +45,19 @@ const ManageTestimonials = () => {
 
   const handleAddSubmit = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('adminToken');
     const url = editMode ? `/api/testimonials/${editId}` : '/api/testimonials';
     const method = editMode ? 'PUT' : 'POST';
     
     try {
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method: method,
         headers: { 
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(formData)
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success(editMode ? 'Testimonial updated successfully' : 'Testimonial added successfully');
         setShowAddForm(false);
         setEditMode(false);
@@ -68,7 +67,7 @@ const ManageTestimonials = () => {
       } else {
         toast.error(data.message || (editMode ? 'Failed to update testimonial' : 'Failed to add testimonial'));
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     }
   };
@@ -92,20 +91,18 @@ const ManageTestimonials = () => {
 
   const executeDelete = async () => {
     if (!testimonialToDelete) return;
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/testimonials/${testimonialToDelete}`, {
+      const res = await adminFetch(`/api/testimonials/${testimonialToDelete}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Testimonial deleted successfully');
         fetchTestimonials();
       } else {
-        toast.error('Failed to delete testimonial');
+        toast.error(data.message || 'Failed to delete testimonial');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);

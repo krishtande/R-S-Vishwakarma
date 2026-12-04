@@ -3,6 +3,7 @@ import { Plus, Edit, Trash2, Search, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../../components/ui/ConfirmModal';
 import SkeletonLoader from '../../components/ui/SkeletonLoader';
+import { adminFetch } from '../../utils/adminApi';
 
 const ManageProjects = () => {
   const [projects, setProjects] = useState([]);
@@ -85,8 +86,7 @@ const ManageProjects = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('adminToken');
-    
+
     let uploadedImageUrls = [];
     if (imageFiles.length > 0) {
       setUploadingImage(true);
@@ -96,20 +96,19 @@ const ManageProjects = () => {
       });
       
       try {
-        const uploadRes = await fetch('/api/upload/multiple', {
+        const uploadRes = await adminFetch('/api/upload/multiple', {
           method: 'POST',
-          headers: { 'Authorization': `Bearer ${token}` },
           body: imgData
         });
         const uploadResult = await uploadRes.json();
-        if (uploadResult.success) {
+        if (uploadRes.ok && uploadResult.success) {
           uploadedImageUrls = uploadResult.urls;
         } else {
-          toast.error('Image upload failed');
+          toast.error(uploadResult.message || 'Image upload failed');
           setUploadingImage(false);
           return;
         }
-      } catch (err) {
+      } catch {
         toast.error('Error uploading images');
         setUploadingImage(false);
         return;
@@ -119,10 +118,6 @@ const ManageProjects = () => {
     
     const finalData = { ...formData };
     if (uploadedImageUrls.length > 0) {
-      // Append new images to existing images, or replace if needed.
-      // Usually, when editing, we want to add to existing, or maybe replace?
-      // Let's replace if new images are uploaded, or concatenate depending on requirements.
-      // We will append to existing images, and cap at 20.
       finalData.images = [...(finalData.images || []), ...uploadedImageUrls].slice(0, 20);
     }
     
@@ -130,23 +125,22 @@ const ManageProjects = () => {
       const url = editMode ? `/api/projects/${editId}` : '/api/projects';
       const method = editMode ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(finalData)
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success(`Project successfully ${editMode ? 'updated' : 'added'}`);
         setShowForm(false);
         fetchProjects();
       } else {
         toast.error(data.message || `Failed to ${editMode ? 'update' : 'add'} project`);
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     }
   };
@@ -158,20 +152,18 @@ const ManageProjects = () => {
 
   const executeDelete = async () => {
     if (!projectToDelete) return;
-    const token = localStorage.getItem('adminToken');
     try {
-      const res = await fetch(`/api/projects/${projectToDelete}`, {
+      const res = await adminFetch(`/api/projects/${projectToDelete}`, {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         toast.success('Project deleted successfully');
         fetchProjects();
       } else {
-        toast.error('Failed to delete project');
+        toast.error(data.message || 'Failed to delete project');
       }
-    } catch (error) {
+    } catch {
       toast.error('Error connecting to server');
     } finally {
       setIsDeleteModalOpen(false);
@@ -298,12 +290,12 @@ const ManageProjects = () => {
           <table className="w-full text-left text-sm whitespace-nowrap">
             <thead className="bg-gray-50 dark:bg-[#161311] text-gray-500 dark:text-[#A9A197] font-bold uppercase tracking-wider text-xs border-b border-gray-100 dark:border-white/10">
               <tr>
-                <th className="px-8 py-5">Image</th>
-                <th className="px-8 py-5">Title</th>
-                <th className="px-8 py-5">Category</th>
-                <th className="px-8 py-5">Location</th>
-                <th className="px-8 py-5">Featured</th>
-                <th className="px-8 py-5 text-right">Actions</th>
+                <th className="px-5 py-4 pl-6">Image</th>
+                <th className="px-5 py-4">Title</th>
+                <th className="px-5 py-4">Category</th>
+                <th className="px-5 py-4">Location</th>
+                <th className="px-5 py-4">Featured</th>
+                <th className="px-5 py-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50 dark:divide-white/5">
@@ -318,19 +310,19 @@ const ManageProjects = () => {
               ) : (
                 filteredProjects.map((proj) => (
                 <tr key={proj._id} className="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors group">
-                  <td className="px-6 py-4 pl-8">
+                  <td className="px-5 py-4 pl-6">
                     {proj.images && proj.images[0] ? (
                       <img src={proj.images[0]} alt={proj.title} className="w-12 h-12 rounded-xl object-cover border border-gray-100 dark:border-white/10 shadow-sm" />
                     ) : (
                       <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-[#241F1B] border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 dark:text-[#8E857B] text-xs">No img</div>
                     )}
                   </td>
-                  <td className="px-6 py-4 font-medium text-dark dark:text-[#F5EFE6]">{proj.title}</td>
-                  <td className="px-6 py-4 text-gray-700 dark:text-[#D4CCC2]">{proj.category || 'N/A'}</td>
-                  <td className="px-6 py-4 text-gray-700 dark:text-[#D4CCC2]">{proj.location || 'N/A'}</td>
-                  <td className="px-6 py-4">{proj.featured ? <span className="inline-flex items-center gap-1 text-accent font-medium bg-accent/10 px-3 py-1 rounded-full text-xs">★ Yes</span> : <span className="text-gray-400 dark:text-[#8E857B]">No</span>}</td>
-                  <td className="px-6 py-4 pr-8 text-right">
-                    <div className="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                  <td className="px-5 py-4 font-medium text-dark dark:text-[#F5EFE6]">{proj.title}</td>
+                  <td className="px-5 py-4 text-gray-700 dark:text-[#D4CCC2]">{proj.category || 'N/A'}</td>
+                  <td className="px-5 py-4 text-gray-700 dark:text-[#D4CCC2]">{proj.location || 'N/A'}</td>
+                  <td className="px-5 py-4">{proj.featured ? <span className="inline-flex items-center gap-1 text-accent font-medium bg-accent/10 px-3 py-1 rounded-full text-xs">★ Yes</span> : <span className="text-gray-400 dark:text-[#8E857B]">No</span>}</td>
+                  <td className="px-5 py-4 pr-6 text-right">
+                    <div className="flex items-center justify-end gap-2">
                       <button onClick={() => handleEdit(proj)} className="p-2 text-gray-400 hover:text-primary dark:hover:text-accent hover:bg-primary/10 dark:hover:bg-accent/15 rounded-full transition-all" title="Edit"><Edit size={18} /></button>
                       <button onClick={() => confirmDelete(proj._id)} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-full transition-all" title="Delete"><Trash2 size={18} /></button>
                     </div>

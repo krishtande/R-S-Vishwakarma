@@ -1,18 +1,25 @@
 import Blog from '../models/Blog.js';
 import { isDbConnected } from '../config/db.js';
 import { mockBlogs } from '../utils/mockStore.js';
+import { isAuthenticatedAdminRequest } from '../middleware/authMiddleware.js';
 
 // @desc    Get all blogs
 // @route   GET /api/blogs
-// @access  Public
+// @access  Public (drafts require authenticated Admin session)
 export const getBlogs = async (req, res) => {
     try {
         const pageSize = Number(req.query.pageSize) || 9;
         const page = Number(req.query.pageNumber) || 1;
         const keyword = req.query.keyword ? req.query.keyword.trim().toLowerCase() : '';
+        const wantsDrafts = req.query.admin === 'true';
+        const isAdmin = wantsDrafts ? await isAuthenticatedAdminRequest(req) : false;
+
+        if (wantsDrafts && !isAdmin) {
+            return res.status(401).json({ success: false, message: 'Admin authorization required to view drafts' });
+        }
 
         if (!isDbConnected()) {
-            let filtered = [...mockBlogs];
+            let filtered = mockBlogs.filter(b => isAdmin || b.published !== false);
             if (keyword) {
                 filtered = filtered.filter(b =>
                     b.title.toLowerCase().includes(keyword) ||
@@ -33,8 +40,7 @@ export const getBlogs = async (req, res) => {
             });
         }
 
-        const isAdminQuery = req.query.admin === 'true';
-        const query = isAdminQuery ? {} : { published: true };
+        const query = isAdmin ? {} : { published: true };
         if (keyword) {
             query.title = { $regex: keyword, $options: 'i' };
         }
@@ -68,27 +74,29 @@ export const getBlogs = async (req, res) => {
 // @access  Public
 export const getBlogById = async (req, res) => {
     try {
+        const isAdmin = await isAuthenticatedAdminRequest(req);
+
         if (!isDbConnected()) {
             const blog = mockBlogs.find(b => b._id === req.params.id || b.slug === req.params.id);
-            if (blog) {
+            if (blog && (blog.published !== false || isAdmin)) {
                 return res.json({ success: true, data: blog });
             }
             return res.status(404).json({ success: false, message: 'Blog not found' });
         }
 
-        let blog = await Blog.findById(req.params.id);
+        let blog = await Blog.findById(req.params.id).catch(() => null);
         if (!blog) {
             blog = await Blog.findOne({ slug: req.params.id });
         }
 
-        if (blog) {
+        if (blog && (blog.published || isAdmin)) {
             res.json({ success: true, data: blog });
         } else {
             res.status(404).json({ success: false, message: 'Blog not found' });
         }
     } catch (error) {
         const blog = mockBlogs.find(b => b._id === req.params.id || b.slug === req.params.id);
-        if (blog) return res.json({ success: true, data: blog });
+        if (blog && blog.published !== false) return res.json({ success: true, data: blog });
         res.status(500).json({ success: false, message: 'Server Error' });
     }
 };
