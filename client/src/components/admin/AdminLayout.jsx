@@ -23,7 +23,9 @@ import LanguageSwitch from '../ui/LanguageSwitch';
 
 const AdminLayout = () => {
   const { t } = useLanguage();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [authState, setAuthState] = useState('checking'); // 'checking' | 'authenticated'
   const [adminUser, setAdminUser] = useState(null);
   const navigate = useNavigate();
@@ -108,6 +110,15 @@ const AdminLayout = () => {
 
   return (
     <div className="flex h-screen bg-gray-50 dark:bg-[#110F0D] overflow-hidden">
+      {/* Mobile Sidebar Backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[25] md:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar */}
       <aside
         className={`bg-gradient-to-b from-[#151515] to-[#0A0A0A] border-r border-gray-800 dark:border-white/10 text-white w-72 flex-shrink-0 transition-transform duration-500 ease-in-out z-30 ${
@@ -137,6 +148,11 @@ const AdminLayout = () => {
               <Link
                 key={item.key}
                 to={item.path}
+                onClick={() => {
+                  if (typeof window !== 'undefined' && window.innerWidth < 768) {
+                    setIsSidebarOpen(false);
+                  }
+                }}
                 className={`flex items-center gap-4 px-5 py-3 rounded-xl transition-all duration-300 group ${
                   isActive
                     ? 'bg-accent text-white shadow-lg shadow-accent/20 border border-accent/50'
