@@ -6,12 +6,12 @@ import { useLanguage } from '../../context/LanguageContext';
 const Footer = () => {
   const { t } = useLanguage();
   return (
-    <footer className="bg-dark dark:bg-[#0B0908] text-white pt-16 pb-8 border-t border-transparent dark:border-white/10">
-      <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 border-b border-gray-700 dark:border-white/10 pb-12">
+    <footer className="bg-dark dark:bg-[#0B0908] text-white pt-12 sm:pt-16 pb-24 md:pb-8 border-t border-transparent dark:border-white/10">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 border-b border-gray-700 dark:border-white/10 pb-10 sm:pb-12">
         {/* Brand */}
-        <div className="space-y-4">
-          <p className="text-3xl font-heading text-accent">{t('common.brandFull')}</p>
-          <p className="text-gray-400 leading-relaxed">
+        <div className="col-span-2 lg:col-span-1 space-y-4">
+          <p className="text-2xl sm:text-3xl font-heading text-accent">{t('common.brandFull')}</p>
+          <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
             {t('footer.tagline')}
           </p>
           <div className="flex gap-4 pt-2">
@@ -48,9 +48,9 @@ const Footer = () => {
         </div>
 
         {/* Contact Info */}
-        <div>
-          <h2 className="text-xl font-heading mb-6">{t('footer.contactTitle')}</h2>
-          <ul className="space-y-4 text-gray-400">
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className="text-xl font-heading mb-4 sm:mb-6">{t('footer.contactTitle')}</h2>
+          <ul className="space-y-3.5 sm:space-y-4 text-sm sm:text-base text-gray-400">
             <li className="flex items-start gap-3">
               <Building className="text-accent mt-1 flex-shrink-0" size={20} />
               <a href={CONTACT_CONFIG.office.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">{t('footer.officeLabel')} {t('contact.locations.office.address', CONTACT_CONFIG.office.address)}</a>

@@ -51,26 +51,26 @@ const Gallery = () => {
   return (
     <div className="bg-bg min-h-screen">
       {/* Header */}
-      <section className="pt-32 pb-16 relative overflow-hidden">
+      <section className="pt-24 pb-8 sm:pt-32 sm:pb-16 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[50%] h-[500px] bg-gradient-to-bl from-accent/5 to-transparent rounded-bl-full pointer-events-none"></div>
         <div className="absolute top-20 left-10 w-32 h-32 bg-primary/5 rounded-full blur-[50px] pointer-events-none"></div>
         
-        <div className="container mx-auto px-6 md:px-12 text-center relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 text-center relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-center gap-4 mb-6"
+            className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-6"
           >
-            <div className="w-12 h-[1px] bg-accent"></div>
-            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('gallery.badge')}</p>
-            <div className="w-12 h-[1px] bg-accent"></div>
+            <div className="w-8 sm:w-12 h-[1px] bg-accent"></div>
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-base md:text-lg inline-block">{t('gallery.badge')}</p>
+            <div className="w-8 sm:w-12 h-[1px] bg-accent"></div>
           </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-8 leading-[1.1]"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-3 sm:mb-8 leading-[1.1]"
           >
             {t('gallery.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('gallery.titleAccent')}</span>
           </motion.h1>
@@ -79,7 +79,7 @@ const Gallery = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-gray-500 dark:text-[#A9A197] text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed"
+            className="text-gray-500 dark:text-[#A9A197] text-sm sm:text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed"
           >
             {t('gallery.pageSubtitle')}
           </motion.p>
@@ -87,8 +87,8 @@ const Gallery = () => {
       </section>
 
       {/* Categories Filter */}
-      <section className="pb-8 px-4 md:px-8">
-        <div className="container mx-auto flex flex-wrap justify-center gap-3 md:gap-4">
+      <section className="pb-6 sm:pb-8 px-4 md:px-8">
+        <div className="container mx-auto flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4">
           {categories.map((cat, index) => (
             <motion.button
               key={cat}
@@ -96,7 +96,7 @@ const Gallery = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + index * 0.05 }}
               onClick={() => setActiveCategory(cat)}
-              className={`px-6 py-2.5 rounded-full font-medium transition-all duration-300 text-sm md:text-base border ${
+              className={`px-4 py-2 sm:px-6 sm:py-2.5 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm md:text-base border ${
                 activeCategory === cat 
                   ? 'bg-dark dark:bg-accent text-white dark:text-dark border-dark dark:border-accent shadow-lg shadow-dark/20 dark:shadow-black/30' 
                   : 'bg-white dark:bg-[#1B1714] text-gray-600 dark:text-[#D4CCC2] border-gray-200 dark:border-white/10 hover:border-dark dark:hover:border-accent hover:text-dark dark:hover:text-[#F5EFE6]'
@@ -109,12 +109,12 @@ const Gallery = () => {
       </section>
 
       {/* Masonry Grid */}
-      <section className="pb-32 px-4 md:px-8">
+      <section className="pb-20 sm:pb-32 px-3 sm:px-4 md:px-8">
         <div className="container mx-auto">
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {[1, 2, 3, 4, 5, 6].map((item) => (
-                <div key={item} className="h-80 bg-gray-200 dark:bg-[#241F1B] animate-pulse rounded-3xl"></div>
+                <div key={item} className="h-48 sm:h-80 bg-gray-200 dark:bg-[#241F1B] animate-pulse rounded-2xl sm:rounded-3xl"></div>
               ))}
             </div>
           ) : filteredItems.length === 0 ? (
@@ -125,7 +125,7 @@ const Gallery = () => {
               </p>
             </div>
           ) : (
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-auto">
+            <motion.div layout className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 auto-rows-auto">
               <AnimatePresence>
                 {filteredItems.map((item) => {
                   const localizedCaption = item._id
@@ -140,27 +140,27 @@ const Gallery = () => {
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.4 }}
                       key={item._id}
-                      className="group relative overflow-hidden rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500"
+                      className="group relative overflow-hidden rounded-2xl sm:rounded-3xl cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500"
                     >
                       <img 
                         src={item.imageUrl ? getRelativeUrl(item.imageUrl, 720) : ''} 
                         alt={localizedCaption || t('gallery.titleAccent')} 
-                        className="w-full h-auto min-h-[300px] object-cover transition-transform duration-700 group-hover:scale-105" 
+                        className="w-full h-44 sm:h-auto sm:min-h-[300px] object-cover transition-transform duration-700 group-hover:scale-105" 
                         loading="lazy"
                         decoding="async"
                         onError={handleImageFallback}
                       />
                       
                       {/* Gradient Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark/85 via-dark/15 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-500"></div>
 
                       {/* Content */}
-                      <div className="absolute inset-x-0 bottom-0 p-8 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                        <div className="inline-block px-3 py-1 bg-accent/20 backdrop-blur-md border border-accent/30 text-accent text-xs font-bold uppercase tracking-wider rounded-full mb-3">
+                      <div className="absolute inset-x-0 bottom-0 p-3 sm:p-6 md:p-8 translate-y-0 sm:translate-y-4 sm:group-hover:translate-y-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-500">
+                        <div className="inline-block px-2 py-0.5 sm:px-3 sm:py-1 bg-accent/25 backdrop-blur-md border border-accent/30 text-accent text-[10px] sm:text-xs font-bold uppercase tracking-wider rounded-full mb-1 sm:mb-3">
                           {localizedCategory}
                         </div>
                         {localizedCaption && (
-                          <h2 className="text-white text-xl font-heading font-medium drop-shadow-md">
+                          <h2 className="hidden sm:block text-white text-xl font-heading font-medium drop-shadow-md">
                             {localizedCaption}
                           </h2>
                         )}

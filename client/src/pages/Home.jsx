@@ -69,9 +69,9 @@ const Home = () => {
       <ServicesSection />
 
       {/* 3. ABOUT SECTION - Editorial Layout */}
-      <section className="py-28 overflow-hidden relative">
-        <div className="container mx-auto px-6 md:px-12">
-          <div className="flex flex-col lg:flex-row items-center gap-20">
+      <section className="py-14 sm:py-20 md:py-28 overflow-hidden relative">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-14 lg:gap-20">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -79,7 +79,7 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="w-full lg:w-1/2 relative"
             >
-              <div className="aspect-[4/5] overflow-hidden rounded-[2rem] md:rounded-[3rem] shadow-2xl relative">
+              <div className="aspect-[4/3] sm:aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] shadow-2xl relative">
                 <img
                   src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&fm=webp&w=760&q=78"
                   alt="Workshop"
@@ -109,20 +109,20 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="w-full lg:w-1/2"
             >
-              <div className="flex items-center gap-4 mb-4 sm:mb-8">
-                <div className="w-12 sm:w-16 h-[1px] bg-accent"></div>
-                <p className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-xl md:text-2xl inline-block">{t('home.story.badge')}</p>
+              <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-6">
+                <div className="w-10 sm:w-16 h-[1px] bg-accent"></div>
+                <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base inline-block">{t('home.story.badge')}</p>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-8 leading-[1.1]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4 sm:mb-8 leading-[1.1]">
                 {t('home.story.titleStart')}<br/><span className="italic font-light text-primary dark:text-accent">{t('home.story.titleAccent')}</span>
               </h2>
-              <p className="text-gray-500 dark:text-gray-300 text-lg leading-relaxed mb-6 font-light">
+              <p className="text-gray-500 dark:text-gray-300 text-sm sm:text-lg leading-relaxed mb-4 sm:mb-6 font-light">
                 {t('home.story.p1')}
               </p>
-              <p className="text-gray-500 dark:text-gray-300 text-lg leading-relaxed mb-12 font-light">
+              <p className="text-gray-500 dark:text-gray-300 text-sm sm:text-lg leading-relaxed mb-6 sm:mb-12 font-light">
                 {t('home.story.p2')}
               </p>
-              <Link to="/about" className="group relative inline-flex items-center justify-center gap-4 bg-dark dark:bg-accent text-white dark:text-dark px-10 py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20">
+              <Link to="/about" className="group relative inline-flex items-center justify-center gap-3 sm:gap-4 bg-dark dark:bg-accent text-white dark:text-dark px-7 py-3.5 sm:px-10 sm:py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl hover:shadow-accent/20 text-sm sm:text-base">
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <span className="relative z-10 font-bold tracking-wide group-hover:text-white transition-colors">{t('home.story.cta')}</span>
                 <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 group-hover:text-white transition-all" />
@@ -133,29 +133,29 @@ const Home = () => {
       </section>
 
       {/* 4. FEATURED PRODUCTS - Luxury Grid */}
-      <section className="py-28 bg-white dark:bg-[#161311] relative transition-colors duration-300">
-        <div className="container mx-auto px-6 md:px-12">
+      <section className="py-14 sm:py-20 md:py-28 bg-white dark:bg-[#161311] relative transition-colors duration-300">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8"
+            className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-14 md:mb-20 gap-4 sm:gap-8"
           >
             <div>
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-[1px] bg-accent"></div>
-                <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.featuredProducts.badge')}</p>
+              <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
+                <div className="w-10 sm:w-16 h-[1px] bg-accent"></div>
+                <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base inline-block">{t('home.featuredProducts.badge')}</p>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
                 {t('home.featuredProducts.titleStart')} <span className="italic font-light text-primary dark:text-accent">{t('home.featuredProducts.titleAccent')}</span>
               </h2>
             </div>
-            <Link to="/products" className="inline-flex items-center gap-3 font-bold text-dark dark:text-[#F5EFE6] hover:text-accent transition-colors pb-2 border-b border-dark dark:border-white/30 hover:border-accent uppercase tracking-widest text-sm">
+            <Link to="/products" className="inline-flex items-center gap-3 font-bold text-dark dark:text-[#F5EFE6] hover:text-accent transition-colors pb-1.5 border-b border-dark dark:border-white/30 hover:border-accent uppercase tracking-widest text-xs sm:text-sm self-start md:self-auto">
               {t('home.featuredProducts.viewAll')} <ArrowRight size={16} />
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 lg:gap-10">
             {(featuredProducts.length > 0 ? featuredProducts : [
               { _id: '1', name: 'Classic Wooden Sofa', description: 'Handcrafted teak wood sofa with premium upholstery.', price: 45000, images: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&fm=webp&w=720&q=78'] },
               { _id: '2', name: 'Minimalist Dining Set', description: 'Modern 6-seater dining table perfect for family gatherings.', price: 65000, images: ['https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&fm=webp&w=720&q=78'] },
@@ -169,9 +169,9 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ delay: index * 0.1, duration: 0.6 }}
-                  className="group relative bg-bg dark:bg-[#1B1714] rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700 border border-transparent dark:border-white/10"
+                  className="group relative bg-bg dark:bg-[#1B1714] rounded-2xl sm:rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700 border border-transparent dark:border-white/10"
                 >
-                  <div className="relative h-[400px] overflow-hidden">
+                  <div className="relative h-[260px] sm:h-[340px] md:h-[400px] overflow-hidden">
                     <img
                       src={product.images && product.images[0] ? resolveOptimizedImage(product.images[0], 720) : ''}
                       alt={prodName}
@@ -183,19 +183,22 @@ const Home = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     
                     {/* Floating Action */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-[2px]">
+                    <div className="hidden md:flex absolute inset-0 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-[2px]">
                       <Link to="/products" className="translate-y-8 group-hover:translate-y-0 transition-transform duration-500 bg-white/20 backdrop-blur-md border border-white/40 text-white font-bold tracking-widest uppercase text-xs px-8 py-4 rounded-full hover:bg-white hover:text-dark">
                         {t('home.featuredProducts.discover')}
                       </Link>
                     </div>
                   </div>
                   
-                  <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 z-10">
-                    <div className="bg-white/90 dark:bg-[#1B1714]/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/50 dark:border-white/15">
-                      <h3 className="text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-1 truncate">{prodName}</h3>
-                      <p className="text-accent font-bold text-lg">₹{product.price?.toLocaleString()}</p>
+                  <Link to="/products" className="block absolute bottom-0 left-0 w-full p-4 sm:p-6 md:p-8 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-transform duration-500 z-10">
+                    <div className="bg-white/95 dark:bg-[#1B1714]/95 backdrop-blur-md p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-lg border border-white/50 dark:border-white/15 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <h3 className="text-lg sm:text-2xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-0.5 truncate">{prodName}</h3>
+                        <p className="text-accent font-bold text-base sm:text-lg">₹{product.price?.toLocaleString()}</p>
+                      </div>
+                      <ArrowRight size={18} className="md:hidden text-accent shrink-0" />
                     </div>
-                  </div>
+                  </Link>
                 </motion.div>
               );
             })}
@@ -228,31 +231,31 @@ const Home = () => {
       </Suspense>
 
       {/* 7. FEATURED PROJECTS - Magazine Style */}
-      <section className="py-32 bg-dark text-white overflow-hidden relative">
+      <section className="py-14 sm:py-24 md:py-32 bg-dark text-white overflow-hidden relative">
         <div className="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')]"></div>
         <div className="absolute top-0 right-0 w-[50vw] h-full bg-gradient-to-l from-primary/20 to-transparent pointer-events-none"></div>
 
-        <div className="container mx-auto px-6 md:px-12 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8"
+            className="flex flex-col md:flex-row justify-between md:items-end mb-8 sm:mb-14 md:mb-20 gap-4 sm:gap-8"
           >
             <div className="max-w-2xl">
-              <div className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-6 flex items-center gap-4">
-                <span className="w-12 h-[1px] bg-accent inline-block"></span> {t('home.portfolioCta.badge')}
+              <div className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-3 sm:mb-5 flex items-center gap-3 sm:gap-4">
+                <span className="w-8 sm:w-12 h-[1px] bg-accent inline-block"></span> {t('home.portfolioCta.badge')}
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-white leading-tight">
                 {t('home.portfolioCta.titleStart')} <span className="italic font-light text-accent">{t('home.portfolioCta.titleAccent')}</span>
               </h2>
             </div>
-            <Link to="/projects" className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-dark transition-all duration-300">
+            <Link to="/projects" className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-bold hover:bg-white hover:text-dark transition-all duration-300 text-xs sm:text-base self-start md:self-auto">
               {t('home.portfolioCta.exploreGallery')} <ArrowRight size={18} />
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8">
             {(featuredProjects.length > 0 ? featuredProjects : [
               { _id: 'p1', title: 'Modern Villa', description: 'Custom woodwork for luxury villa.', location: 'Mumbai', images: ['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80'] },
               { _id: 'p2', title: 'Corporate HQ', description: 'Ergonomic office setup.', location: 'Pune', images: ['https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'] },
@@ -270,8 +273,8 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2, duration: 0.8 }}
-                  className={`group relative overflow-hidden rounded-[2rem] cursor-pointer ${
-                    index === 0 ? 'md:col-span-12 aspect-[21/9]' : 'md:col-span-6 aspect-[4/3]'
+                  className={`group relative overflow-hidden rounded-2xl sm:rounded-[2rem] cursor-pointer ${
+                    index === 0 ? 'md:col-span-12 aspect-[16/10] md:aspect-[21/9]' : 'md:col-span-6 aspect-[16/10] sm:aspect-[4/3]'
                   }`}
                 >
                   <img
@@ -282,13 +285,16 @@ const Home = () => {
                     onError={handleImageFallback}
                     className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-700"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-transparent opacity-80 sm:opacity-60 group-hover:opacity-80 transition-opacity duration-700"></div>
 
-                  <div className="absolute bottom-0 left-0 w-full p-10 md:p-14 translate-y-8 group-hover:translate-y-0 transition-transform duration-700">
-                    <div className="overflow-hidden mb-2">
-                      <h3 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white drop-shadow-lg">{projTitle}</h3>
+                  <div className="absolute bottom-0 left-0 w-full p-5 sm:p-10 md:p-14 translate-y-0 md:translate-y-8 md:group-hover:translate-y-0 transition-transform duration-700">
+                    <div className="overflow-hidden mb-1 sm:mb-2">
+                      <h3 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white drop-shadow-lg">{projTitle}</h3>
                     </div>
-                    <div className="overflow-hidden h-0 group-hover:h-auto opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100">
+                    {projLoc && (
+                      <span className="md:hidden inline-block text-accent text-xs font-semibold tracking-wider uppercase">{projLoc}</span>
+                    )}
+                    <div className="hidden md:block overflow-hidden h-0 group-hover:h-auto opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100">
                       <p className="text-gray-300 mt-4 mb-6 font-light max-w-xl text-lg">{projDesc}</p>
                       {projLoc && (
                         <span className="inline-block border border-accent/50 text-accent px-5 py-2 rounded-full text-sm tracking-widest uppercase font-bold">
@@ -316,14 +322,14 @@ const Home = () => {
       </Suspense>
 
       {/* 11. CONTACT CTA - Immersive Block */}
-      <section className="py-12 bg-bg relative">
-        <div className="container mx-auto px-6 md:px-12">
+      <section className="py-8 sm:py-12 bg-bg relative">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative rounded-[3rem] overflow-hidden bg-dark shadow-2xl"
+            className="relative rounded-2xl sm:rounded-[3rem] overflow-hidden bg-dark shadow-2xl"
           >
             <div className="absolute inset-0">
               <img
@@ -338,19 +344,19 @@ const Home = () => {
             </div>
 
             <div className="relative z-10 p-6 sm:p-12 md:p-20 lg:p-24 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-12">
-              <div className="md:w-2/3">
-                <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-6 text-white leading-tight">
+              <div className="md:w-2/3 text-center md:text-left">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-heading font-bold mb-3 sm:mb-6 text-white leading-tight">
                   {t('home.ctaBanner.titleLine1')}<br/>{t('home.ctaBanner.titleLine2')} <span className="italic font-light text-accent">{t('home.ctaBanner.titleAccent')}</span>
                 </h2>
-                <p className="text-gray-300 text-xl font-light max-w-2xl leading-relaxed">
+                <p className="text-gray-300 text-sm sm:text-lg md:text-xl font-light max-w-2xl leading-relaxed">
                   {t('home.ctaBanner.subtitle')}
                 </p>
               </div>
 
               <div className="md:w-1/3 flex justify-center md:justify-end w-full">
-                <Link to="/contact" className="group relative w-full md:w-auto bg-white text-dark px-10 py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl text-center">
+                <Link to="/contact" className="group relative w-full md:w-auto bg-white text-dark px-8 py-4 sm:px-10 sm:py-5 rounded-full overflow-hidden transition-all shadow-xl hover:shadow-2xl text-center">
                   <div className="absolute inset-0 w-full h-full bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <span className="relative z-10 font-bold text-lg group-hover:text-white transition-colors duration-500">{t('home.ctaBanner.contactUsToday')}</span>
+                  <span className="relative z-10 font-bold text-base sm:text-lg group-hover:text-white transition-colors duration-500">{t('home.ctaBanner.contactUsToday')}</span>
                 </Link>
               </div>
             </div>

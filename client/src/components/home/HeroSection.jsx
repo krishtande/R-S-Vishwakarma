@@ -16,7 +16,7 @@ const HeroSection = () => {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
 
   return (
-    <section ref={ref} className="relative min-h-[92vh] md:h-screen flex items-center justify-center pt-24 pb-16 md:py-20 overflow-hidden">
+    <section ref={ref} className="relative min-h-[86vh] md:h-screen flex items-center justify-center pt-20 pb-10 sm:pt-24 sm:pb-16 md:py-20 overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&fm=webp&w=1280&q=78"
@@ -73,7 +73,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 max-w-5xl mx-auto border-t border-white/10 pt-6 sm:pt-8"
+          className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6 max-w-5xl mx-auto border-t border-white/10 pt-5 sm:pt-8"
         >
           {[
             { value: t('home.hero.stats.projects.value'), label: t('home.hero.stats.projects.label') },
@@ -81,9 +81,9 @@ const HeroSection = () => {
             { value: t('home.hero.stats.experience.value'), label: t('home.hero.stats.experience.label') },
             { value: t('home.hero.stats.satisfaction.value'), label: t('home.hero.stats.satisfaction.label') }
           ].map((stat, index) => (
-            <div key={index} className="text-center group bg-white/5 backdrop-blur-sm p-3 sm:p-4 rounded-2xl border border-white/10">
-              <p className="text-2xl sm:text-3xl md:text-5xl font-heading text-accent mb-1 group-hover:scale-105 transition-transform duration-500">{stat.value}</p>
-              <p className="text-[11px] sm:text-xs md:text-base text-gray-300 uppercase tracking-wider">{stat.label}</p>
+            <div key={index} className="text-center group bg-white/8 backdrop-blur-sm p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-white/10">
+              <p className="text-xl sm:text-3xl md:text-5xl font-heading text-accent mb-0.5 sm:mb-1 group-hover:scale-105 transition-transform duration-500">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs md:text-base text-gray-300 uppercase tracking-wider">{stat.label}</p>
             </div>
           ))}
         </motion.div>

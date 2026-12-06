@@ -259,13 +259,13 @@ const About = () => {
               transition={{ duration: 0.6 }}
               className="lg:col-span-6"
             >
-              <div className="rounded-3xl overflow-hidden shadow-2xl relative group">
+              <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl relative group">
                 <img
                   src="/craftsmanship.webp"
                   alt="Precision Carpentry & Wood Finish"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-[380px] sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-1000"
+                  className="w-full h-[260px] sm:h-[380px] md:h-[480px] object-cover group-hover:scale-105 transition-transform duration-1000"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
@@ -283,19 +283,19 @@ const About = () => {
       </section>
 
       {/* Behind The Scenes - Workshop Gallery */}
-      <section className="py-20 bg-bg">
+      <section className="py-12 sm:py-20 bg-bg">
         <div className="container mx-auto px-4 sm:px-6 md:px-12">
-          <div className="text-center mb-12 sm:mb-16">
-            <p className="text-accent font-bold tracking-[0.2em] uppercase text-sm sm:text-base mb-3">
+          <div className="text-center mb-8 sm:mb-16">
+            <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-base mb-2 sm:mb-3">
               {t('about.behindBadge')}
             </p>
-            <h2 className="text-3xl sm:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6]">
               {t('about.behindTitleStart')} <span className="italic text-primary dark:text-accent">{t('about.behindTitleAccent')}</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            <div className="md:col-span-2 aspect-[16/9] md:aspect-auto md:h-80 rounded-3xl overflow-hidden relative group shadow-md">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+            <div className="col-span-2 md:col-span-2 aspect-[16/9] md:aspect-auto md:h-80 rounded-2xl sm:rounded-3xl overflow-hidden relative group shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1590494165264-1ebe3602eb80?auto=format&fit=crop&w=1200&q=80"
                 alt="Timber Joinery at R.S. Vishwakarma Workshop"
@@ -304,7 +304,7 @@ const About = () => {
               />
             </div>
 
-            <div className="aspect-square md:aspect-auto md:h-80 rounded-3xl overflow-hidden relative group shadow-md">
+            <div className="aspect-[4/3] sm:aspect-square md:aspect-auto md:h-80 rounded-2xl sm:rounded-3xl overflow-hidden relative group shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80"
                 alt="Wood Polishing & Finishing"
@@ -313,7 +313,7 @@ const About = () => {
               />
             </div>
 
-            <div className="aspect-square md:aspect-auto md:h-72 rounded-3xl overflow-hidden relative group shadow-md">
+            <div className="aspect-[4/3] sm:aspect-square md:aspect-auto md:h-72 rounded-2xl sm:rounded-3xl overflow-hidden relative group shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=800&q=80"
                 alt="Custom Interior Styling"
@@ -322,7 +322,7 @@ const About = () => {
               />
             </div>
 
-            <div className="md:col-span-2 aspect-[16/9] md:aspect-auto md:h-72 rounded-3xl overflow-hidden relative group shadow-md">
+            <div className="col-span-2 md:col-span-2 aspect-[16/9] md:aspect-auto md:h-72 rounded-2xl sm:rounded-3xl overflow-hidden relative group shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&w=1200&q=80"
                 alt="Completed Bespoke Bedroom Suite"

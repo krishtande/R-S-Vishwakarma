@@ -192,52 +192,52 @@ const Products = () => {
   };
 
   return (
-    <div className="pt-24 pb-16 bg-bg min-h-screen">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-4">{t('products.pageTitle')}</h1>
-          <p className="text-gray-600 dark:text-[#B5ADA3] max-w-2xl mx-auto">{t('products.pageSubtitle')}</p>
+    <div className="pt-20 sm:pt-24 pb-16 bg-bg min-h-screen">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12">
+        <div className="text-center mb-6 sm:mb-10">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-2 sm:mb-4">{t('products.pageTitle')}</h1>
+          <p className="text-sm sm:text-base text-gray-600 dark:text-[#B5ADA3] max-w-2xl mx-auto">{t('products.pageSubtitle')}</p>
         </div>
 
-        {/* Search & Filter Bar - Sticky Glassmorphism */}
-        <div className="bg-white/70 dark:bg-[#1B1714]/85 backdrop-blur-2xl p-4 md:p-6 rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/40 border border-white/60 dark:border-white/10 mb-12 sticky top-24 z-30 flex flex-col gap-4">
-          <div className="flex flex-col md:flex-row gap-6 justify-between items-center">
+        {/* Search & Filter Bar - Sticky on Desktop, Normal Flow on Mobile */}
+        <div className="bg-white/75 dark:bg-[#1B1714]/85 backdrop-blur-2xl p-3.5 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/40 border border-white/60 dark:border-white/10 mb-8 sm:mb-12 md:sticky md:top-24 z-30 flex flex-col gap-3 sm:gap-4">
+          <div className="flex flex-col md:flex-row gap-3 sm:gap-6 justify-between items-center">
             <form onSubmit={handleSearch} className="relative w-full md:w-1/2">
               <input 
                 type="text"
                 placeholder={t('products.searchPlaceholder')}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 text-dark dark:text-[#F5EFE6] placeholder:text-gray-400 dark:placeholder:text-[#8E857B] focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm"
+                className="w-full pl-10 sm:pl-12 pr-24 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 text-sm sm:text-base text-dark dark:text-[#F5EFE6] placeholder:text-gray-400 dark:placeholder:text-[#8E857B] focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm"
                 autoComplete="off"
                 name="mainSearchInput"
               />
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#9C9389]" size={20} />
-              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-dark dark:bg-accent text-white dark:text-dark px-6 py-2 rounded-xl text-sm font-bold tracking-wide hover:bg-accent dark:hover:bg-white hover:shadow-lg hover:shadow-accent/30 transition-all duration-300">
+              <Search className="absolute left-3.5 sm:left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#9C9389]" size={18} />
+              <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-dark dark:bg-accent text-white dark:text-dark px-4 sm:px-6 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold tracking-wide hover:bg-accent dark:hover:bg-white hover:shadow-lg hover:shadow-accent/30 transition-all duration-300">
                 {t('products.searchBtn')}
               </button>
             </form>
 
-            <div className="flex items-center gap-4 w-full md:w-auto flex-1 justify-end">
+            <div className="flex items-center gap-2.5 sm:gap-4 w-full md:w-auto flex-1 justify-end">
               <div className="relative w-full md:w-64">
                 <select 
                   value={selectedCategory}
                   onChange={handleCategoryChange}
-                  className="w-full appearance-none pl-12 pr-8 py-4 rounded-2xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm font-medium text-dark dark:text-[#F5EFE6] cursor-pointer"
+                  className="w-full appearance-none pl-10 sm:pl-12 pr-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-white/50 dark:bg-[#241F1B] border border-white dark:border-white/10 focus:bg-white dark:focus:bg-[#2C2621] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all shadow-sm text-sm sm:text-base font-medium text-dark dark:text-[#F5EFE6] cursor-pointer"
                 >
                   <option value="">{t('products.allCategories')}</option>
                   {categories.map(cat => (
                     <option key={cat._id} value={cat._id}>{t(`products.categories.${cat._id}`, cat.name)}</option>
                   ))}
                 </select>
-                <Filter className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#9C9389] pointer-events-none" size={20} />
+                <Filter className="absolute left-3.5 sm:left-5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#9C9389] pointer-events-none" size={18} />
               </div>
               <button 
                 onClick={() => setShowFilters(!showFilters)}
-                className={`p-4 rounded-2xl border transition-all flex items-center justify-center shrink-0 ${showFilters ? 'bg-accent text-white dark:text-dark border-accent shadow-lg shadow-accent/20' : 'bg-white/50 dark:bg-[#241F1B] border-white dark:border-white/10 text-gray-600 dark:text-[#D4CCC2] hover:bg-white dark:hover:bg-[#2C2621] hover:text-dark dark:hover:text-[#F5EFE6]'}`}
+                className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border transition-all flex items-center justify-center shrink-0 ${showFilters ? 'bg-accent text-white dark:text-dark border-accent shadow-lg shadow-accent/20' : 'bg-white/50 dark:bg-[#241F1B] border-white dark:border-white/10 text-gray-600 dark:text-[#D4CCC2] hover:bg-white dark:hover:bg-[#2C2621] hover:text-dark dark:hover:text-[#F5EFE6]'}`}
                 title={t('products.advancedFiltersTitle')}
               >
-                <SlidersHorizontal size={20} />
+                <SlidersHorizontal size={18} />
               </button>
             </div>
           </div>
@@ -323,7 +323,7 @@ const Products = () => {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mb-10 sm:mb-12">
               {products.map((product, index) => {
                 const prodName = product._id ? t(`products.fallbackItems.${product._id}.name`, product.name) : product.name;
                 const prodDesc = product._id ? t(`products.fallbackItems.${product._id}.description`, product.description) : product.description;

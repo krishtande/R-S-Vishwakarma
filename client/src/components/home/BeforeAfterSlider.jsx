@@ -68,14 +68,14 @@ const BeforeAfterSlider = () => {
   );
 
   return (
-    <section className="py-24 bg-white dark:bg-[#161311] relative overflow-hidden transition-colors duration-300">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center mb-16">
-          <p className="text-accent font-bold tracking-[0.2em] uppercase text-xl md:text-2xl mb-4 inline-block">{t('home.beforeAfter.badge')}</p>
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-6">
+    <section className="py-12 sm:py-20 md:py-24 bg-white dark:bg-[#161311] relative overflow-hidden transition-colors duration-300">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12">
+        <div className="text-center mb-8 sm:mb-14 md:mb-16">
+          <p className="text-accent font-bold tracking-[0.2em] uppercase text-xs sm:text-sm md:text-base mb-2 sm:mb-4 inline-block">{t('home.beforeAfter.badge')}</p>
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-heading font-bold text-dark dark:text-[#F5EFE6] mb-3 sm:mb-6">
             {t('home.beforeAfter.title')}
           </h2>
-          <p className="text-gray-500 dark:text-gray-300 max-w-2xl mx-auto text-lg font-light">
+          <p className="text-gray-500 dark:text-gray-300 max-w-2xl mx-auto text-sm sm:text-lg font-light">
             {t('home.beforeAfter.subtitle')}
           </p>
         </div>

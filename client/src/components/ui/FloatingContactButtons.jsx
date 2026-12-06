@@ -14,7 +14,7 @@ const FloatingContactButtons = () => {
 
   return (
     <div
-      className="fixed bottom-[76px] right-2.5 sm:right-4 md:bottom-8 md:right-8 z-40 flex flex-col items-end gap-2 md:gap-3 pointer-events-none"
+      className="hidden md:flex fixed bottom-8 right-8 z-40 flex-col items-end gap-3 pointer-events-none"
       aria-label={t('floating.ariaLabel')}
     >
       {/* Floating Call Now Button */}
